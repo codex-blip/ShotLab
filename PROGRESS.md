@@ -16,7 +16,7 @@
 | Create a GitHub repository and allow a push, so CI can run | Step 1 |
 | Register with StatsBomb at the address in their licence. They ask every user to. | Step 1 |
 | Confirm the name and email used for commits, before the first push | First push |
-| Optional: fill in `my_guess` in `learn/my-guesses.csv` (0 to 1), ideally before v0 exists | Any time |
+| Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008), ideally before v0 exists | Any time |
 
 ## Open questions about the plan
 

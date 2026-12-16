@@ -9,6 +9,7 @@
 | D-005 | 0 | Use Python 3.13, not the machine's default 3.15 | taken |
 | D-006 | 0 | Invent the ten guess chances and give them full coordinates | taken |
 | D-007 | 0 | Keep raw StatsBomb records out of everything we commit or publish | taken |
+| D-008 | 0 | Claude fills in the ten guesses, labelled as Claude's | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -110,3 +111,16 @@ Cost or risk:    Our reading, not legal advice. Whether Match Story may show Sta
 Would change if: StatsBomb gives written permission or changes the terms.
 In simple words: We can share what we learned from the data, but not the data itself. That includes tables
                  hiding inside notebooks.
+
+## D-008: Claude fills in the ten guesses, labelled as Claude's
+Step: 0          Status: taken
+Question:        The owner chose not to guess. Should the guess column stay empty?
+Options:         (a) leave it empty; (b) Claude fills it in under the owner's name; (c) Claude fills it in with a
+                 `guessed_by` column
+Chosen:          (c), at the owner's request.
+Evidence:        Judgement. The guesses were written before any model existed, without looking anything up.
+Why not others:  (a) is not what the owner asked for. (b) would be dishonest.
+Cost or risk:    The comparison in Step 15.3 is no longer "a fan against the models". Claude has read about
+                 expected goals, so its guesses are not an ordinary fan's gut feeling.
+Would change if: The owner writes their own guesses. Those replace the number and the name in `guessed_by`.
+In simple words: The guesses are the AI's, not mine, and the file says so.

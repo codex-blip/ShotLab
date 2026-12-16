@@ -1,11 +1,11 @@
-id,chance,shooter_x,shooter_y,body_part,situation,defenders,goalkeeper,my_guess
-1,"Tap-in, 4 metres from goal. A low cutback beats the goalkeeper, who is stuck at the left post.",115.5,41,Right Foot,Open Play,114 38,118 34.5,
-2,"One-on-one, 14 metres from goal and central. The goalkeeper has come about 5 metres off the line. One defender is chasing from behind.",104.5,40,Right Foot,Open Play,101 43,114 40,
-3,"Header from a corner, 8 metres from goal and central. Two defenders are tight on the shooter and the goalkeeper is on the line.",111.5,41.5,Head,From Corner,112.5 40.5; 111 43,119.3 40,
-4,"Long shot, 27 metres from goal and central. Four defenders are ahead of the ball and the goalkeeper is set.",90.5,42,Right Foot,Open Play,94 41; 97 39; 101 43; 103 38,117.5 40,
-5,"Tight angle on the left, 13 metres from goal and close to the byline. The goalkeeper covers the near post.",115,27,Left Foot,Open Play,114 33,118.8 36.8,
-6,"A winger cuts inside from the left onto the right foot, 22 metres from goal at the edge of the box. Two defenders are in the way.",102,24,Right Foot,Open Play,104 27; 108 34,117.5 38.5,
-7,"Direct free kick, 22 metres from goal and slightly right of centre, over a four-man wall.",96.5,46,Left Foot,Free Kick,106.4 44.5; 106.2 43.7; 106 42.9; 105.8 42.1,119 39,
-8,"Volley from a half-cleared ball, 18 metres from goal. Five defenders stand between the shooter and the goal.",100.5,38,Right Foot,Open Play,103 39; 106 37; 108 41; 110 38; 112 42,118.5 40,
-9,"Free header at the far post, 6 metres from goal. The cross came from the left and the goalkeeper is still on that side.",115.5,45,Head,Open Play,114 41,118 37,
-10,"Rebound, 10 metres from goal. The goalkeeper is on the ground after a save. One defender is on the goal line and one is close by.",109.5,43,Right Foot,Open Play,119.5 41; 108 41,117 36,
+id,chance,shooter_x,shooter_y,body_part,situation,defenders,goalkeeper,my_guess,guessed_by
+1,"Tap-in, 4 metres from goal. A low cutback beats the goalkeeper, who is stuck at the left post.",115.5,41,Right Foot,Open Play,114 38,118 34.5,0.80,Claude
+2,"One-on-one, 14 metres from goal and central. The goalkeeper has come about 5 metres off the line. One defender is chasing from behind.",104.5,40,Right Foot,Open Play,101 43,114 40,0.35,Claude
+3,"Header from a corner, 8 metres from goal and central. Two defenders are tight on the shooter and the goalkeeper is on the line.",111.5,41.5,Head,From Corner,112.5 40.5; 111 43,119.3 40,0.10,Claude
+4,"Long shot, 27 metres from goal and central. Four defenders are ahead of the ball and the goalkeeper is set.",90.5,42,Right Foot,Open Play,94 41; 97 39; 101 43; 103 38,117.5 40,0.03,Claude
+5,"Tight angle on the left, 13 metres from goal and close to the byline. The goalkeeper covers the near post.",115,27,Left Foot,Open Play,114 33,118.8 36.8,0.06,Claude
+6,"A winger cuts inside from the left onto the right foot, 22 metres from goal at the edge of the box. Two defenders are in the way.",102,24,Right Foot,Open Play,104 27; 108 34,117.5 38.5,0.04,Claude
+7,"Direct free kick, 22 metres from goal and slightly right of centre, over a four-man wall.",96.5,46,Left Foot,Free Kick,106.4 44.5; 106.2 43.7; 106 42.9; 105.8 42.1,119 39,0.07,Claude
+8,"Volley from a half-cleared ball, 18 metres from goal. Five defenders stand between the shooter and the goal.",100.5,38,Right Foot,Open Play,103 39; 106 37; 108 41; 110 38; 112 42,118.5 40,0.05,Claude
+9,"Free header at the far post, 6 metres from goal. The cross came from the left and the goalkeeper is still on that side.",115.5,45,Head,Open Play,114 41,118 37,0.50,Claude
+10,"Rebound, 10 metres from goal. The goalkeeper is on the ground after a save. One defender is on the goal line and one is close by.",109.5,43,Right Foot,Open Play,119.5 41; 108 41,117 36,0.45,Claude
