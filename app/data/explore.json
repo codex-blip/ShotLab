@@ -1,0 +1,405 @@
+{
+ "matches": 1949,
+ "total": {
+  "all": {
+   "shots": 48326,
+   "goals": 4855,
+   "value": 0.1005,
+   "low": 0.0975,
+   "high": 0.1034
+  },
+  "foot": {
+   "shots": 40635,
+   "goals": 4000,
+   "value": 0.0984,
+   "low": 0.0953,
+   "high": 0.1016
+  },
+  "head": {
+   "shots": 7578,
+   "goals": 815,
+   "value": 0.1075,
+   "low": 0.1005,
+   "high": 0.1146
+  }
+ },
+ "zones": [
+  {
+   "name": "Six-yard box",
+   "back": [
+    0,
+    6
+   ],
+   "side": [
+    0,
+    10
+   ],
+   "all": {
+    "shots": 3061,
+    "goals": 983,
+    "value": 0.3211,
+    "low": 0.3043,
+    "high": 0.338
+   },
+   "foot": {
+    "shots": 1615,
+    "goals": 659,
+    "value": 0.408,
+    "low": 0.3851,
+    "high": 0.4328
+   },
+   "head": {
+    "shots": 1394,
+    "goals": 299,
+    "value": 0.2145,
+    "low": 0.1928,
+    "high": 0.2367
+   }
+  },
+  {
+   "name": "Six-yard box to penalty spot",
+   "back": [
+    6,
+    12
+   ],
+   "side": [
+    0,
+    10
+   ],
+   "all": {
+    "shots": 9366,
+    "goals": 1670,
+    "value": 0.1783,
+    "low": 0.17,
+    "high": 0.1865
+   },
+   "foot": {
+    "shots": 4546,
+    "goals": 1196,
+    "value": 0.2631,
+    "low": 0.2498,
+    "high": 0.2762
+   },
+   "head": {
+    "shots": 4773,
+    "goals": 460,
+    "value": 0.0964,
+    "low": 0.088,
+    "high": 0.105
+   }
+  },
+  {
+   "name": "Penalty spot to edge of the box",
+   "back": [
+    12,
+    18
+   ],
+   "side": [
+    0,
+    10
+   ],
+   "all": {
+    "shots": 6178,
+    "goals": 816,
+    "value": 0.1321,
+    "low": 0.1235,
+    "high": 0.1407
+   },
+   "foot": {
+    "shots": 5078,
+    "goals": 772,
+    "value": 0.152,
+    "low": 0.1415,
+    "high": 0.1619
+   },
+   "head": {
+    "shots": 1093,
+    "goals": 44,
+    "value": 0.0403,
+    "low": 0.029,
+    "high": 0.0517
+   }
+  },
+  {
+   "name": "Sides of the box",
+   "back": [
+    0,
+    18
+   ],
+   "side": [
+    10,
+    22
+   ],
+   "all": {
+    "shots": 9051,
+    "goals": 633,
+    "value": 0.0699,
+    "low": 0.065,
+    "high": 0.0754
+   },
+   "foot": {
+    "shots": 8756,
+    "goals": 620,
+    "value": 0.0708,
+    "low": 0.0654,
+    "high": 0.0762
+   },
+   "head": {
+    "shots": 291,
+    "goals": 12,
+    "value": 0.0412,
+    "low": 0.0203,
+    "high": 0.0655
+   }
+  },
+  {
+   "name": "Just outside the box",
+   "back": [
+    18,
+    28
+   ],
+   "side": [
+    0,
+    22
+   ],
+   "all": {
+    "shots": 14394,
+    "goals": 634,
+    "value": 0.044,
+    "low": 0.0407,
+    "high": 0.0477
+   },
+   "foot": {
+    "shots": 14367,
+    "goals": 634,
+    "value": 0.0441,
+    "low": 0.0408,
+    "high": 0.0477
+   },
+   "head": {
+    "shots": 26,
+    "goals": 0,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  },
+  {
+   "name": "Out wide",
+   "back": [
+    0,
+    28
+   ],
+   "side": [
+    22,
+    40
+   ],
+   "all": {
+    "shots": 535,
+    "goals": 27,
+    "value": 0.0505,
+    "low": 0.0336,
+    "high": 0.0681
+   },
+   "foot": {
+    "shots": 534,
+    "goals": 27,
+    "value": 0.0506,
+    "low": 0.0337,
+    "high": 0.0683
+   },
+   "head": {
+    "shots": 0,
+    "goals": 0
+   }
+  },
+  {
+   "name": "Long range",
+   "back": [
+    28,
+    120
+   ],
+   "side": [
+    0,
+    40
+   ],
+   "all": {
+    "shots": 5741,
+    "goals": 92,
+    "value": 0.016,
+    "low": 0.0128,
+    "high": 0.0192
+   },
+   "foot": {
+    "shots": 5739,
+    "goals": 92,
+    "value": 0.016,
+    "low": 0.0131,
+    "high": 0.0194
+   },
+   "head": {
+    "shots": 1,
+    "goals": 0,
+    "value": 0.0,
+    "low": 0.0,
+    "high": 0.0
+   }
+  }
+ ],
+ "by_distance": {
+  "feet": [
+   {
+    "from": 0,
+    "to": 5,
+    "middle": 4.131,
+    "shots": 483,
+    "goals": 299,
+    "value": 0.619,
+    "low": 0.5749,
+    "high": 0.6604
+   },
+   {
+    "from": 5,
+    "to": 8,
+    "middle": 6.7266,
+    "shots": 1648,
+    "goals": 649,
+    "value": 0.3938,
+    "low": 0.371,
+    "high": 0.4171
+   },
+   {
+    "from": 8,
+    "to": 11,
+    "middle": 9.764,
+    "shots": 3037,
+    "goals": 702,
+    "value": 0.2311,
+    "low": 0.2161,
+    "high": 0.2461
+   },
+   {
+    "from": 11,
+    "to": 14,
+    "middle": 12.5975,
+    "shots": 4732,
+    "goals": 785,
+    "value": 0.1659,
+    "low": 0.1556,
+    "high": 0.1771
+   },
+   {
+    "from": 14,
+    "to": 17,
+    "middle": 15.5214,
+    "shots": 5518,
+    "goals": 625,
+    "value": 0.1133,
+    "low": 0.1048,
+    "high": 0.1214
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "middle": 18.4487,
+    "shots": 5471,
+    "goals": 346,
+    "value": 0.0632,
+    "low": 0.0566,
+    "high": 0.0701
+   },
+   {
+    "from": 20,
+    "to": 25,
+    "middle": 22.4122,
+    "shots": 8788,
+    "goals": 306,
+    "value": 0.0348,
+    "low": 0.031,
+    "high": 0.0387
+   },
+   {
+    "from": 25,
+    "to": 30,
+    "middle": 27.0307,
+    "shots": 5799,
+    "goals": 92,
+    "value": 0.0159,
+    "low": 0.0127,
+    "high": 0.0192
+   },
+   {
+    "from": 30,
+    "to": null,
+    "middle": 32.3689,
+    "shots": 2541,
+    "goals": 25,
+    "value": 0.0098,
+    "low": 0.0062,
+    "high": 0.0138
+   }
+  ],
+  "headers": [
+   {
+    "from": 0,
+    "to": 5,
+    "middle": 4.2987,
+    "shots": 405,
+    "goals": 153,
+    "value": 0.3778,
+    "low": 0.33,
+    "high": 0.4258
+   },
+   {
+    "from": 5,
+    "to": 8,
+    "middle": 6.8604,
+    "shots": 2338,
+    "goals": 367,
+    "value": 0.157,
+    "low": 0.1425,
+    "high": 0.1724
+   },
+   {
+    "from": 8,
+    "to": 11,
+    "middle": 9.381,
+    "shots": 2996,
+    "goals": 229,
+    "value": 0.0764,
+    "low": 0.0671,
+    "high": 0.0861
+   },
+   {
+    "from": 11,
+    "to": 14,
+    "middle": 12.0486,
+    "shots": 1444,
+    "goals": 53,
+    "value": 0.0367,
+    "low": 0.0279,
+    "high": 0.047
+   },
+   {
+    "from": 14,
+    "to": 17,
+    "middle": 14.7977,
+    "shots": 341,
+    "goals": 10,
+    "value": 0.0293,
+    "low": 0.0122,
+    "high": 0.0487
+   },
+   {
+    "from": 17,
+    "to": 20,
+    "middle": 17.8977,
+    "shots": 40,
+    "goals": 3,
+    "value": 0.075,
+    "low": 0.0,
+    "high": 0.1628
+   }
+  ]
+ }
+}

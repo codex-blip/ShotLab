@@ -1,0 +1,220 @@
+{
+  "id": "E009",
+  "date": "2026-12-16",
+  "git_commit": "6989037",
+  "data_version": "4b73468",
+  "features": "body part, position",
+  "model": "none",
+  "parameters": "squares of 5 with 20+ of each kind, 2000 redraws",
+  "seed": "0",
+  "expected_result": "Headers and feet look similar overall. From the same place, headers go in about half as often.",
+  "metrics": "open play: feet 10.1% (9.7 to 10.4), headers 10.8% (10.0 to 11.5); same squares: feet 29.6% (28.5 to 30.6), headers 10.8% (10.1 to 11.5)",
+  "conclusion": "See D-018.",
+  "details": {
+    "overall": {
+      "feet": {
+        "shots": 38017,
+        "goals": 3829,
+        "value": 0.10072,
+        "low": 0.09742,
+        "high": 0.10394
+      },
+      "headers": {
+        "shots": 7578,
+        "goals": 815,
+        "value": 0.10755,
+        "low": 0.10048,
+        "high": 0.11455
+      }
+    },
+    "overall_headers_minus_feet": {
+      "value": 0.00683,
+      "low": -0.00107,
+      "high": 0.01472
+    },
+    "average_metres": {
+      "feet": 19.23321,
+      "headers": 9.15709
+    },
+    "by_distance": {
+      "feet": [
+        {
+          "from": 0,
+          "to": 5,
+          "middle": 4.13102,
+          "shots": 483,
+          "goals": 299,
+          "value": 0.61905,
+          "low": 0.57489,
+          "high": 0.66042
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "middle": 6.72659,
+          "shots": 1648,
+          "goals": 649,
+          "value": 0.39381,
+          "low": 0.37103,
+          "high": 0.41712
+        },
+        {
+          "from": 8,
+          "to": 11,
+          "middle": 9.76398,
+          "shots": 3037,
+          "goals": 702,
+          "value": 0.23115,
+          "low": 0.2161,
+          "high": 0.24608
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "middle": 12.5975,
+          "shots": 4732,
+          "goals": 785,
+          "value": 0.16589,
+          "low": 0.15564,
+          "high": 0.17707
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "middle": 15.52138,
+          "shots": 5518,
+          "goals": 625,
+          "value": 0.11327,
+          "low": 0.10478,
+          "high": 0.1214
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "middle": 18.44869,
+          "shots": 5471,
+          "goals": 346,
+          "value": 0.06324,
+          "low": 0.05658,
+          "high": 0.07009
+        },
+        {
+          "from": 20,
+          "to": 25,
+          "middle": 22.41222,
+          "shots": 8788,
+          "goals": 306,
+          "value": 0.03482,
+          "low": 0.03101,
+          "high": 0.03865
+        },
+        {
+          "from": 25,
+          "to": 30,
+          "middle": 27.03069,
+          "shots": 5799,
+          "goals": 92,
+          "value": 0.01586,
+          "low": 0.01271,
+          "high": 0.01916
+        },
+        {
+          "from": 30,
+          "to": null,
+          "middle": 32.36886,
+          "shots": 2541,
+          "goals": 25,
+          "value": 0.00984,
+          "low": 0.00621,
+          "high": 0.01384
+        }
+      ],
+      "headers": [
+        {
+          "from": 0,
+          "to": 5,
+          "middle": 4.29865,
+          "shots": 405,
+          "goals": 153,
+          "value": 0.37778,
+          "low": 0.33005,
+          "high": 0.42585
+        },
+        {
+          "from": 5,
+          "to": 8,
+          "middle": 6.86044,
+          "shots": 2338,
+          "goals": 367,
+          "value": 0.15697,
+          "low": 0.14248,
+          "high": 0.17244
+        },
+        {
+          "from": 8,
+          "to": 11,
+          "middle": 9.38096,
+          "shots": 2996,
+          "goals": 229,
+          "value": 0.07644,
+          "low": 0.06714,
+          "high": 0.0861
+        },
+        {
+          "from": 11,
+          "to": 14,
+          "middle": 12.04859,
+          "shots": 1444,
+          "goals": 53,
+          "value": 0.0367,
+          "low": 0.02793,
+          "high": 0.04699
+        },
+        {
+          "from": 14,
+          "to": 17,
+          "middle": 14.79775,
+          "shots": 341,
+          "goals": 10,
+          "value": 0.02933,
+          "low": 0.01219,
+          "high": 0.04872
+        },
+        {
+          "from": 17,
+          "to": 20,
+          "middle": 17.89767,
+          "shots": 40,
+          "goals": 3,
+          "value": 0.075,
+          "low": 0.0,
+          "high": 0.16279
+        }
+      ]
+    },
+    "same_place": {
+      "headers": {
+        "value": 0.10803,
+        "low": 0.10081,
+        "high": 0.11539
+      },
+      "feet from the same squares": {
+        "value": 0.29567,
+        "low": 0.2845,
+        "high": 0.30649
+      },
+      "difference": {
+        "value": 0.18764,
+        "low": 0.17483,
+        "high": 0.20054
+      },
+      "headers divided by feet": {
+        "value": 0.36538,
+        "low": 0.33871,
+        "high": 0.39256
+      }
+    },
+    "squares_compared": 11,
+    "share_of_headers_compared": 0.99551
+  }
+}

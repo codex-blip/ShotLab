@@ -1,0 +1,410 @@
+{
+  "id": "E010",
+  "date": "2026-12-16",
+  "git_commit": "6989037",
+  "data_version": "4b73468",
+  "features": "-",
+  "model": "none",
+  "parameters": "2000 redraws",
+  "seed": "0",
+  "expected_result": "Later shots are taken about 1 m closer. From the same place the goal rate is unchanged; E004 already showed that v0's total is within 2%.",
+  "metrics": "average distance 18.04 m then, 17.04 m later; goals per shot above v0 -0.20% (-0.76 to 0.40)",
+  "conclusion": "See D-019.",
+  "details": {
+    "train": {
+      "matches": 1949,
+      "shots": 48326,
+      "goal rate": {
+        "value": 0.10046,
+        "low": 0.09747,
+        "high": 0.10339
+      },
+      "metres": {
+        "value": 18.03985,
+        "low": 17.94807,
+        "high": 18.12919
+      },
+      "share of headers": {
+        "value": 0.15681,
+        "low": 0.15307,
+        "high": 0.16047
+      },
+      "visible players": {
+        "value": 12.61456,
+        "low": 12.5549,
+        "high": 12.67198
+      },
+      "goals per shot above v0": {
+        "value": 0.0001,
+        "low": -0.00266,
+        "high": 0.00297
+      }
+    },
+    "validation": {
+      "matches": 436,
+      "shots": 10798,
+      "goal rate": {
+        "value": 0.10548,
+        "low": 0.09945,
+        "high": 0.11164
+      },
+      "metres": {
+        "value": 17.03788,
+        "low": 16.88373,
+        "high": 17.19675
+      },
+      "share of headers": {
+        "value": 0.15568,
+        "low": 0.14765,
+        "high": 0.16338
+      },
+      "visible players": {
+        "value": 13.89054,
+        "low": 13.77759,
+        "high": 14.00471
+      },
+      "goals per shot above v0": {
+        "value": -0.002,
+        "low": -0.00761,
+        "high": 0.00398
+      }
+    },
+    "effect_size": {
+      "metres": -0.12769,
+      "angle": 0.05934,
+      "visible": 0.36308,
+      "goal": 0.01651
+    },
+    "validation_groups": {
+      "World Cups and Euros": {
+        "matches": 230,
+        "shots": 5606,
+        "goal rate": {
+          "value": 0.09044,
+          "low": 0.08273,
+          "high": 0.09866
+        },
+        "metres": {
+          "value": 17.20555,
+          "low": 16.96433,
+          "high": 17.42179
+        },
+        "share of headers": {
+          "value": 0.18034,
+          "low": 0.1688,
+          "high": 0.19184
+        },
+        "visible players": {
+          "value": 14.06422,
+          "low": 13.91111,
+          "high": 14.21339
+        },
+        "goals per shot above v0": {
+          "value": -0.01637,
+          "low": -0.02392,
+          "high": -0.00884
+        }
+      },
+      "Bundesliga (Leverkusen)": {
+        "matches": 34,
+        "shots": 908,
+        "goal rate": {
+          "value": 0.11233,
+          "low": 0.0933,
+          "high": 0.13214
+        },
+        "metres": {
+          "value": 16.60417,
+          "low": 16.19731,
+          "high": 16.98079
+        },
+        "share of headers": {
+          "value": 0.15859,
+          "low": 0.13179,
+          "high": 0.18615
+        },
+        "visible players": {
+          "value": 14.90639,
+          "low": 14.57996,
+          "high": 15.27605
+        },
+        "goals per shot above v0": {
+          "value": -0.00042,
+          "low": -0.01813,
+          "high": 0.01879
+        }
+      },
+      "La Liga (Barcelona)": {
+        "matches": 172,
+        "shots": 4284,
+        "goal rate": {
+          "value": 0.12372,
+          "low": 0.11339,
+          "high": 0.1343
+        },
+        "metres": {
+          "value": 16.9104,
+          "low": 16.66437,
+          "high": 17.16401
+        },
+        "share of headers": {
+          "value": 0.12278,
+          "low": 0.11184,
+          "high": 0.1336
+        },
+        "visible players": {
+          "value": 13.44795,
+          "low": 13.26775,
+          "high": 13.63541
+        },
+        "goals per shot above v0": {
+          "value": 0.01647,
+          "low": 0.00632,
+          "high": 0.02664
+        }
+      }
+    },
+    "like_for_like": {
+      "train, La Liga with Barcelona": {
+        "matches": 353,
+        "shots": 8533,
+        "goal rate": {
+          "value": 0.1302,
+          "low": 0.12326,
+          "high": 0.13775
+        },
+        "metres": {
+          "value": 17.86902,
+          "low": 17.65545,
+          "high": 18.08401
+        },
+        "share of headers": {
+          "value": 0.12879,
+          "low": 0.12092,
+          "high": 0.13634
+        },
+        "visible players": {
+          "value": 11.87636,
+          "low": 11.73447,
+          "high": 12.01005
+        },
+        "goals per shot above v0": {
+          "value": 0.02878,
+          "low": 0.02211,
+          "high": 0.03622
+        }
+      },
+      "validation, La Liga with Barcelona": {
+        "matches": 172,
+        "shots": 4284,
+        "goal rate": {
+          "value": 0.12372,
+          "low": 0.11339,
+          "high": 0.1343
+        },
+        "metres": {
+          "value": 16.9104,
+          "low": 16.66437,
+          "high": 17.16401
+        },
+        "share of headers": {
+          "value": 0.12278,
+          "low": 0.11184,
+          "high": 0.1336
+        },
+        "visible players": {
+          "value": 13.44795,
+          "low": 13.26775,
+          "high": 13.63541
+        },
+        "goals per shot above v0": {
+          "value": 0.01647,
+          "low": 0.00632,
+          "high": 0.02664
+        }
+      }
+    },
+    "barcelona_by_season": [
+      {
+        "season": "1973/1974",
+        "shots": 28,
+        "matches": 1,
+        "metres": {
+          "value": 17.61783,
+          "low": 17.61783,
+          "high": 17.61783
+        }
+      },
+      {
+        "season": "2004/2005",
+        "shots": 157,
+        "matches": 7,
+        "metres": {
+          "value": 20.43715,
+          "low": 19.36228,
+          "high": 21.29909
+        }
+      },
+      {
+        "season": "2005/2006",
+        "shots": 424,
+        "matches": 17,
+        "metres": {
+          "value": 19.63938,
+          "low": 18.52558,
+          "high": 20.77393
+        }
+      },
+      {
+        "season": "2006/2007",
+        "shots": 672,
+        "matches": 26,
+        "metres": {
+          "value": 19.39666,
+          "low": 18.79349,
+          "high": 19.96275
+        }
+      },
+      {
+        "season": "2007/2008",
+        "shots": 685,
+        "matches": 27,
+        "metres": {
+          "value": 19.29053,
+          "low": 18.76741,
+          "high": 19.81285
+        }
+      },
+      {
+        "season": "2008/2009",
+        "shots": 754,
+        "matches": 31,
+        "metres": {
+          "value": 17.64666,
+          "low": 17.03135,
+          "high": 18.2486
+        }
+      },
+      {
+        "season": "2009/2010",
+        "shots": 840,
+        "matches": 35,
+        "metres": {
+          "value": 18.03005,
+          "low": 17.39613,
+          "high": 18.6529
+        }
+      },
+      {
+        "season": "2010/2011",
+        "shots": 730,
+        "matches": 33,
+        "metres": {
+          "value": 17.77201,
+          "low": 17.19008,
+          "high": 18.34138
+        }
+      },
+      {
+        "season": "2011/2012",
+        "shots": 858,
+        "matches": 37,
+        "metres": {
+          "value": 17.37762,
+          "low": 16.66891,
+          "high": 18.17348
+        }
+      },
+      {
+        "season": "2012/2013",
+        "shots": 714,
+        "matches": 32,
+        "metres": {
+          "value": 17.4749,
+          "low": 16.77326,
+          "high": 18.09944
+        }
+      },
+      {
+        "season": "2013/2014",
+        "shots": 800,
+        "matches": 31,
+        "metres": {
+          "value": 17.216,
+          "low": 16.60634,
+          "high": 17.85379
+        }
+      },
+      {
+        "season": "2014/2015",
+        "shots": 919,
+        "matches": 38,
+        "metres": {
+          "value": 16.97811,
+          "low": 16.38489,
+          "high": 17.60771
+        }
+      },
+      {
+        "season": "2015/2016",
+        "shots": 952,
+        "matches": 38,
+        "metres": {
+          "value": 16.81887,
+          "low": 16.34461,
+          "high": 17.29181
+        }
+      },
+      {
+        "season": "2016/2017",
+        "shots": 874,
+        "matches": 34,
+        "metres": {
+          "value": 16.87337,
+          "low": 16.21526,
+          "high": 17.52639
+        }
+      },
+      {
+        "season": "2017/2018",
+        "shots": 965,
+        "matches": 36,
+        "metres": {
+          "value": 16.96412,
+          "low": 16.56284,
+          "high": 17.35427
+        }
+      },
+      {
+        "season": "2018/2019",
+        "shots": 878,
+        "matches": 34,
+        "metres": {
+          "value": 17.09609,
+          "low": 16.58341,
+          "high": 17.5565
+        }
+      },
+      {
+        "season": "2019/2020",
+        "shots": 740,
+        "matches": 33,
+        "metres": {
+          "value": 17.13607,
+          "low": 16.47727,
+          "high": 17.89125
+        }
+      },
+      {
+        "season": "2020/2021",
+        "shots": 827,
+        "matches": 35,
+        "metres": {
+          "value": 16.4878,
+          "low": 15.95307,
+          "high": 17.01006
+        }
+      }
+    ]
+  }
+}

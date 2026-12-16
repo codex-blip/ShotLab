@@ -1,0 +1,136 @@
+{
+  "id": "E008",
+  "date": "2026-12-16",
+  "git_commit": "6989037",
+  "data_version": "4b73468",
+  "features": "-",
+  "model": "zones and StatsBomb",
+  "parameters": "2000 redraws",
+  "seed": "0",
+  "expected_result": "Match intervals are 10-20% wider than shot intervals for the goal rate. No interval includes zero for v0 against the average, or for StatsBomb against v0.",
+  "metrics": "v0 leads the average by 0.0352 (0.0300 to 0.0407); StatsBomb leads v0 by 0.0291 (0.0246 to 0.0333)",
+  "conclusion": "See D-017.",
+  "details": {
+    "train": {
+      "goal rate": {
+        "by_shot": {
+          "value": 0.10046,
+          "low": 0.09761,
+          "high": 0.10309
+        },
+        "by_match": {
+          "value": 0.10046,
+          "low": 0.09747,
+          "high": 0.10339
+        },
+        "match_interval_times_wider": 1.07961
+      },
+      "share of headers": {
+        "by_shot": {
+          "value": 0.15681,
+          "low": 0.1535,
+          "high": 0.16
+        },
+        "by_match": {
+          "value": 0.15681,
+          "low": 0.15307,
+          "high": 0.16047
+        },
+        "match_interval_times_wider": 1.1382
+      },
+      "average distance in metres": {
+        "by_shot": {
+          "value": 18.03985,
+          "low": 17.96399,
+          "high": 18.11305
+        },
+        "by_match": {
+          "value": 18.03985,
+          "low": 17.94807,
+          "high": 18.12919
+        },
+        "match_interval_times_wider": 1.21506
+      },
+      "share taken by Barcelona": {
+        "by_shot": {
+          "value": 0.11774,
+          "low": 0.11499,
+          "high": 0.12062
+        },
+        "by_match": {
+          "value": 0.11774,
+          "low": 0.10673,
+          "high": 0.12935
+        },
+        "match_interval_times_wider": 4.01877
+      }
+    },
+    "validation log loss": {
+      "average rate": {
+        "by_shot": {
+          "value": 0.3371,
+          "low": 0.32411,
+          "high": 0.3505
+        },
+        "by_match": {
+          "value": 0.3371,
+          "low": 0.32389,
+          "high": 0.35059
+        },
+        "match_interval_times_wider": 1.01194
+      },
+      "v0": {
+        "by_shot": {
+          "value": 0.3019,
+          "low": 0.2903,
+          "high": 0.31416
+        },
+        "by_match": {
+          "value": 0.3019,
+          "low": 0.28891,
+          "high": 0.31525
+        },
+        "match_interval_times_wider": 1.10382
+      },
+      "statsbomb": {
+        "by_shot": {
+          "value": 0.27284,
+          "low": 0.26119,
+          "high": 0.28482
+        },
+        "by_match": {
+          "value": 0.27284,
+          "low": 0.25998,
+          "high": 0.28538
+        },
+        "match_interval_times_wider": 1.07467
+      },
+      "lead of v0 over the average": {
+        "by_shot": {
+          "value": 0.0352,
+          "low": 0.02992,
+          "high": 0.04045
+        },
+        "by_match": {
+          "value": 0.0352,
+          "low": 0.02998,
+          "high": 0.04074
+        },
+        "match_interval_times_wider": 1.02228
+      },
+      "lead of statsbomb over v0": {
+        "by_shot": {
+          "value": 0.02907,
+          "low": 0.02475,
+          "high": 0.03342
+        },
+        "by_match": {
+          "value": 0.02907,
+          "low": 0.02461,
+          "high": 0.03333
+        },
+        "match_interval_times_wider": 1.00539
+      }
+    }
+  }
+}
