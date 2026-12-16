@@ -1,0 +1,8 @@
+# StatsBomb data must never be redistributed. The leading slash keeps src/shotlab/data/ tracked.
+/data/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
