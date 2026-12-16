@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore | ShotLab</title>
+  <meta name="description" content="Goal rate by zone, for feet and headers, with how sure we can be.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">ShotLab</span>
+    <nav aria-label="Pages">
+      <a href="index.html">Shot Lab</a>
+      <a href="explore.html" aria-current="page">Explore</a>
+      <a href="scoreboard.html">Scoreboard</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Where do goals come from?</h1>
+    <p class="lead" id="lead">Real shots, counted zone by zone. Pick a zone, then switch between feet and headers.</p>
+    <div class="choices" role="group" aria-label="Which shots">
+      <button type="button" data-kind="all" aria-pressed="true">All shots</button>
+      <button type="button" data-kind="foot" aria-pressed="false">Feet</button>
+      <button type="button" data-kind="head" aria-pressed="false">Headers</button>
+    </div>
+    <div class="lab">
+      <div>
+        <svg id="zones" viewBox="-1 -2 82 62.5" role="group" aria-label="Attacking half of a football pitch, in zones"></svg>
+        <div class="legend">
+          <span>Low</span><span class="ramp" id="ramp"></span><span>High goal rate</span>
+          <span class="few"><span class="unknown"></span>Too few shots to say</span>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <h2 id="zone"></h2>
+        <p class="number" id="rate">…</p>
+        <p class="plain" id="plain"></p>
+        <section>
+          <h2>How sure is that?</h2>
+          <p id="sure"></p>
+        </section>
+        <section>
+          <h2>Feet or head, from this zone</h2>
+          <p id="versus"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="finding">
+      <h2>Headers look as good as feet, until you compare the same distance</h2>
+      <p id="paradox"></p>
+      <div class="keys"><span class="key foot"></span>Feet <span class="key head"></span>Headers</div>
+      <div class="chart" id="chart"></div>
+      <p class="note">Open play only. Each dot is a distance band with at least 100 shots. The line through it shows how
+        far the rate would move if we had seen other matches (95% interval). This does not prove that a header is a
+        worse choice: headers usually come from crosses into a crowded box.</p>
+      <details>
+        <summary>Show all the numbers</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Zone</th><th class="figure">All shots</th><th class="figure">Feet</th><th class="figure">Headers</th></tr></thead>
+          <tbody id="zone-table"></tbody>
+        </table></div>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Distance, open play</th><th class="figure">Feet</th><th class="figure">Headers</th></tr></thead>
+          <tbody id="distance-table"></tbody>
+        </table></div>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.
+      Code written with Claude Code: <a href="https://github.com/codex-blip/ShotLab">see the project</a>.</p>
+    <img src="img/statsbomb.png" alt="StatsBomb" width="640" height="103">
+  </footer>
+  <script type="module" src="explore.js"></script>
+</body>
+</html>

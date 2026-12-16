@@ -3,13 +3,14 @@ import json
 from shotlab import site
 from shotlab.data.splits import ROOT
 
+DATA_FILES = ["data/v0.json", "data/explore.json", "data/versions.json"]
 RAW_FIELDS = ["statsbomb_xg", "freeze_frame", "end_location", "player", "match_id", "shot_id"]
 
 
 def test_the_site_has_every_file_it_needs(tmp_path):
     site.build(tmp_path / "site")
     built = tmp_path / "site"
-    for name in ["index.html", "scoreboard.html", "data/v0.json", "data/versions.json"]:
+    for name in ["index.html", "explore.html", "scoreboard.html", "draw.js"] + DATA_FILES:
         assert (built / name).exists()
 
 
@@ -32,3 +33,14 @@ def test_the_exported_rates_are_probabilities():
     assert all(0 <= rate <= 1 for row in model["rates"] for rate in row)
     assert len(model["rates"]) * model["square"] == 120
     assert len(model["rates"][0]) * model["square"] == 40
+
+
+def test_the_explore_page_shows_consistent_counts():
+    content = json.loads((ROOT / "app" / "data" / "explore.json").read_text(encoding="utf-8"))
+    for kind in ["all", "foot", "head"]:
+        assert sum(z[kind]["shots"] for z in content["zones"]) == content["total"][kind]["shots"]
+        for zone in content["zones"]:
+            if zone[kind]["shots"]:
+                rate = zone[kind]["goals"] / zone[kind]["shots"]
+                assert abs(rate - zone[kind]["value"]) < 0.0001
+                assert zone[kind]["low"] <= zone[kind]["value"] <= zone[kind]["high"]

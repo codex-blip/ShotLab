@@ -1,28 +1,11 @@
+import { FEW_SHOTS, RAMP_CSS, UNKNOWN, colour, draw, drawLines } from "./draw.js";
 import { metresToGoal, square } from "./model.js";
 
-const RAMP = ["#cce3fd", "#9dc8f7", "#6aabf1", "#338ced", "#2370cd", "#1757ac", "#0e3d7e"];
-const UNKNOWN = "#e7e7e7";
-const FEW_SHOTS = 30;
-const SVG = "http://www.w3.org/2000/svg";
 const pitch = document.getElementById("pitch");
 const byId = (id) => document.getElementById(id);
 
-// On screen: left to right is y, top to bottom is the distance from the goal line.
 const shooter = { x: 108, y: 40 };
 let model;
-
-function draw(name, attributes, parent = pitch) {
-  const element = document.createElementNS(SVG, name);
-  for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
-  parent.append(element);
-  return element;
-}
-
-// Goal rates bunch up near zero, so the colour follows their square root.
-function colour(rate, highest) {
-  const step = Math.floor(Math.sqrt(rate / highest) * RAMP.length);
-  return RAMP[Math.min(step, RAMP.length - 1)];
-}
 
 function drawPitch() {
   const size = model.square;
@@ -30,23 +13,21 @@ function drawPitch() {
   for (let back = 0; back < 60; back += size) {
     for (let left = 0; left < 80; left += size) {
       const { rate, shots } = square(model, 120 - back - size / 2, left + size / 2);
-      draw("rect", {
+      draw(pitch, "rect", {
         x: left, y: back, width: size + 0.05, height: size + 0.05,
         fill: shots < FEW_SHOTS ? UNKNOWN : colour(rate, highest),
       });
     }
   }
-  draw("rect", { class: "edge", x: 0, y: 0, width: 80, height: 60 });
-  draw("path", { class: "mark", d: "M18 0V18H62V0M30 0V6H50V0M32 18A10 10 0 0 0 48 18M30 60A10 10 0 0 1 50 60" });
-  draw("circle", { cx: 40, cy: 12, r: 0.4, fill: "#ffffff" });
-  draw("line", { class: "goal", x1: 36, x2: 44, y1: -0.6, y2: -0.6 });
+  drawLines(pitch);
+  draw(pitch, "circle", { cx: 40, cy: 12, r: 0.4, fill: "#ffffff" });
 
-  const group = draw("g", {
+  const group = draw(pitch, "g", {
     id: "shooter", tabindex: 0, role: "slider", "aria-label": "Shooter. Use the arrow keys to move.",
   });
-  draw("circle", { class: "halo", r: 3.4 }, group);
-  draw("circle", { class: "ball", r: 1.7 }, group);
-  byId("ramp").style.background = `linear-gradient(90deg, ${RAMP.join(",")})`;
+  draw(group, "circle", { class: "halo", r: 3.4 });
+  draw(group, "circle", { class: "ball", r: 1.7 });
+  byId("ramp").style.background = RAMP_CSS;
 }
 
 function evidence(shots) {

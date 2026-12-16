@@ -401,5 +401,30 @@
     "high": 0.1628
    }
   ]
+ },
+ "open_play": {
+  "feet": {
+   "shots": 38017,
+   "goals": 3829,
+   "value": 0.1007,
+   "low": 0.0974,
+   "high": 0.1039
+  },
+  "headers": {
+   "shots": 7578,
+   "goals": 815,
+   "value": 0.1075,
+   "low": 0.1005,
+   "high": 0.1146
+  },
+  "metres": {
+   "feet": 19.2332,
+   "headers": 9.1571
+  },
+  "same_place": {
+   "value": 0.2957,
+   "low": 0.2845,
+   "high": 0.3065
+  }
  }
 }

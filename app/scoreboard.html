@@ -13,6 +13,7 @@
     <span class="brand">ShotLab</span>
     <nav aria-label="Pages">
       <a href="index.html">Shot Lab</a>
+      <a href="explore.html">Explore</a>
       <a href="scoreboard.html" aria-current="page">Scoreboard</a>
     </nav>
   </header>
@@ -22,13 +23,14 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Version</th><th>What it knows</th><th class="figure">Log loss</th><th>Status</th></tr>
+          <tr><th>Version</th><th>What it knows</th><th class="figure">Log loss</th><th class="figure">95% interval</th><th>Status</th></tr>
         </thead>
-        <tbody id="versions"><tr><td colspan="4">Loading…</td></tr></tbody>
+        <tbody id="versions"><tr><td colspan="5">Loading…</td></tr></tbody>
       </table>
     </div>
-    <p class="note">Log loss measures how far the predicted chances were from what happened. Lower is better.
-      No version has an uncertainty interval yet, so treat small differences with care. The chart and the rule
+    <p class="note">Log loss measures how far the predicted chances were from what happened. Lower is better. The interval
+      shows how far a score would move with other matches. Most of that movement hits every model at once, because some
+      matches are harder to predict, so two models need a direct comparison on the same matches. The chart and the rule
       for promoting a version arrive in Step 5.</p>
   </main>
   <footer>

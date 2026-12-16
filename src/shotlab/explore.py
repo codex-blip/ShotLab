@@ -356,6 +356,11 @@ def export(train: pl.DataFrame, headers: dict) -> None:
         "total": {name: goal_rate(shots) for name, shots in groups.items()},
         "zones": zones,
         "by_distance": headers["by_distance"],
+        "open_play": {
+            **headers["overall"],
+            "metres": headers["average_metres"],
+            "same_place": headers["same_place"]["feet from the same squares"],
+        },
     }
     path = ROOT / "app" / "data" / "explore.json"
     text = json.dumps(rounded(content), indent=1)
