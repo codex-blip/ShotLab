@@ -5,7 +5,7 @@ StatsBomb's professional model?
 
 **Live page:** <https://codex-blip.github.io/ShotLab/>
 
-**Status:** Step 1 of 15. Version v0 knows only where a shot was taken from. See [PROGRESS.md](PROGRESS.md).
+**Status:** Step 2 of 15. Version v0 knows only where a shot was taken from. The Explore page shows which patterns are real. See [PROGRESS.md](PROGRESS.md).
 
 ## Run the checks
 
@@ -21,6 +21,7 @@ uv run ruff check .
 uv run python -m shotlab.data.download   # about 0.7 GB, training and validation matches only
 uv run python -m shotlab.data.parse
 uv run python -m shotlab.models.v0
+uv run python -m shotlab.explore
 uv run python -m shotlab.site            # then: uv run python -m http.server --directory _site
 ```
 

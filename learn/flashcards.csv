@@ -20,3 +20,15 @@ What does the strength do in our zone model?,It says how many shots the surround
 Your best setting is the largest one you tried. What now?,Search further. The real best may lie beyond the edge.,1
 Why is open_goal marked unsure?,"A person judged it and may have seen the result first. 75% of those shots went in, and we cannot tell why.",1
 Why does our data stay out of git and the app?,"The StatsBomb licence lets us share analysis, not the data itself.",1
+How does a bootstrap work?,"Draw as many matches as you have, putting each back. Compute the number. Repeat 2,000 times and keep the middle 95%.",2
+Why redraw matches and not shots?,"Shots from one match belong together. For the share of shots by Barcelona, redrawing shots gave an interval 4 times too narrow.",2
+What is the standard error of a goal rate?,sqrt(p(1-p)/n). With p = 0.1 and n = 100 it is 0.03.,2
+How much more data do you need to halve the error?,Four times as much.,2
+Headers and feet both score about 10%. What is hidden?,"Headers are taken from 9 m on average and feet from 19 m. From the same squares, feet score 30% and headers 11%.",2
+What is a confounder?,"Something else that differs between the groups and affects the result. For headers against feet, it is distance.",2
+Does our comparison prove that heading causes the lower rate?,"No. Headers often follow crosses with defenders close by, and we did not measure that yet.",2
+You test 100 useless features at 0.05. How many pass?,"About 5. We got 7. After Bonferroni (0.05 / 100), none.",2
+What is a p-value?,How often pure chance would look at least this convincing. It is not the chance that the pattern is false.,2
+What is regression to the mean? Give our numbers.,"Extremes are partly luck. The best quarter of strikers went from 21.8% in their first 50 shots to 18.0% in the next 50.",2
+Two scores have intervals that almost overlap. Can one model still be clearly better?,"Yes. Compare them on the same shots. Hard matches hurt both, and that part cancels.",2
+v0's total was almost perfect. What was wrong?,"Two errors cancelled: 1.6 goals per 100 shots too many expected in tournaments, 1.7 too few in La Liga.",2

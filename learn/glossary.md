@@ -30,3 +30,17 @@
 | Cross-validation | Hiding one part of the training data at a time and scoring the model on it (in full in Step 5) | 1 |
 | Baseline | The simplest model, used to check that anything more complicated is worth it | 1 |
 | Benchmark | A fixed outside result that we compare ourselves with, here StatsBomb's model | 1 |
+| Bootstrap | Redrawing our own data many times to see how much a number moves | 2 |
+| 95% interval | The range that holds the middle 95% of those redrawn answers | 2 |
+| Standard error | The typical error of an average; four times the data halves it | 2 |
+| Law of large numbers | An average settles at the truth as more data comes in | 2 |
+| Central limit theorem | Averages of many samples form a bell shape around the truth | 2 |
+| Confounder | Something else that differs between two groups and drives the result | 2 |
+| Simpson's paradox | A pattern that changes or flips when the data is split into groups | 2 |
+| Standardising | Comparing two groups as if both had shot from the same places | 2 |
+| p-value | How often pure chance would look at least this convincing | 2 |
+| Multiple testing | Testing so many things that some look real by chance | 2 |
+| Bonferroni correction | Dividing the limit for "significant" by the number of tests | 2 |
+| Effect size | How big a difference is, not only whether it is real | 2 |
+| Regression to the mean | Extreme results tend to be followed by more normal ones | 2 |
+| Drift | New data looks different from the data the model learned from | 2 |
