@@ -1,0 +1,63 @@
+{
+  "id": "E006",
+  "date": "2026-12-16",
+  "git_commit": "bf4e2b5",
+  "data_version": "4b73468",
+  "features": "x, y (mirrored)",
+  "model": "zones and StatsBomb",
+  "parameters": "as E004, split by kind of match",
+  "seed": "none",
+  "expected_result": "Written after seeing StatsBomb's part: La Liga is the hardest group for both models.",
+  "metrics": "World Cups and Euros: v0 0.27238, StatsBomb 0.24489; Bundesliga (Leverkusen): v0 0.31337, StatsBomb 0.28913; La Liga (Barcelona): v0 0.33811, StatsBomb 0.30595; All except La Liga: v0 0.27809, StatsBomb 0.25106",
+  "conclusion": "Without La Liga, StatsBomb scores 0.2511 on 6,514 shots, as in the plan.",
+  "details": {
+    "World Cups and Euros": {
+      "shots": 5606,
+      "goal_rate": 0.0904,
+      "v0": {
+        "log_loss": 0.27238,
+        "brier": 0.07596
+      },
+      "statsbomb": {
+        "log_loss": 0.24489,
+        "brier": 0.06791
+      }
+    },
+    "Bundesliga (Leverkusen)": {
+      "shots": 908,
+      "goal_rate": 0.1123,
+      "v0": {
+        "log_loss": 0.31337,
+        "brier": 0.08986
+      },
+      "statsbomb": {
+        "log_loss": 0.28913,
+        "brier": 0.08256
+      }
+    },
+    "La Liga (Barcelona)": {
+      "shots": 4284,
+      "goal_rate": 0.1237,
+      "v0": {
+        "log_loss": 0.33811,
+        "brier": 0.09927
+      },
+      "statsbomb": {
+        "log_loss": 0.30595,
+        "brier": 0.09002
+      }
+    },
+    "All except La Liga": {
+      "shots": 6514,
+      "goal_rate": 0.0935,
+      "v0": {
+        "log_loss": 0.27809,
+        "brier": 0.07789
+      },
+      "statsbomb": {
+        "log_loss": 0.25106,
+        "brier": 0.06995
+      }
+    }
+  }
+}
