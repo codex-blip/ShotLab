@@ -26,7 +26,19 @@ def current_commit() -> str:
 
 
 def record(run_id: str, details: dict, **row: str) -> None:
-    """Write the full result to reports/runs/ and one summary line to experiments.csv."""
+    """Write the full result to reports/runs/ and one summary line to experiments.csv.
+
+    A run id means one result for ever. Repeating a run must give the same metrics; if it does, the
+    original line stays. If it does not, something changed and needs a new id.
+    """
+    with EXPERIMENTS.open(encoding="utf-8", newline="") as handle:
+        reader = csv.DictReader(handle)
+        columns = reader.fieldnames
+        rows = list(reader)
+    if old := next((r for r in rows if r["id"] == run_id), None):
+        if old["metrics"] != row["metrics"]:
+            raise ValueError(f"{run_id} gave {row['metrics']!r}, but was {old['metrics']!r}.")
+        return
     row = {
         "id": run_id,
         "date": date.today().isoformat(),
@@ -34,10 +46,6 @@ def record(run_id: str, details: dict, **row: str) -> None:
         "data_version": DATA_VERSION[:7],
         **row,
     }
-    with EXPERIMENTS.open(encoding="utf-8", newline="") as handle:
-        reader = csv.DictReader(handle)
-        columns = reader.fieldnames
-        rows = [old for old in reader if old["id"] != run_id]
     if set(row) != set(columns):
         raise ValueError(f"Expected exactly these columns: {columns}")
     with EXPERIMENTS.open("w", encoding="utf-8", newline="") as handle:

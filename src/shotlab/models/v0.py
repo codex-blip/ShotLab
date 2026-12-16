@@ -2,7 +2,8 @@
 
 Run: uv run python -m shotlab.models.v0
 
-EXPECTED was written before the first run, so we can see where our intuition was wrong.
+EXPECTED was written before the first run, so we can see where our intuition was wrong. E005 and
+E006 were added afterwards, and say so.
 """
 
 import csv
@@ -11,16 +12,18 @@ import json
 import numpy as np
 import polars as pl
 
-from shotlab.data.download import DATA_VERSION
+from shotlab.data.download import DATA_DIR, DATA_VERSION, MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_forbidden, load_shots
 from shotlab.data.splits import ROOT
 from shotlab.evaluation.folds import match_folds
 from shotlab.evaluation.metrics import brier, log_loss
 from shotlab.evaluation.tracking import record
 from shotlab.models.zones import ZoneModel
+from shotlab.pitch import GOAL_CENTRE, METRES_PER_UNIT
 
 SIZES = [40, 20, 10, 5, 2.5, 1.25]
 STRENGTHS = [1, 3, 10, 30, 100]
+WIDER_STRENGTHS = [100, 200, 300, 500, 1000]
 FOLDS, SEED = 5, 0
 
 EXPECTED = {
@@ -28,6 +31,8 @@ EXPECTED = {
     "E002": "Cross-validated log loss under 0.15, far better than any honest model.",
     "E003": "No visible change: old matches are about 2% of the training shots.",
     "E004": "Log loss near 0.28: clearly better than the average rate, clearly behind StatsBomb.",
+    "E005": "Written after a first look: values above 100 tie or get worse.",
+    "E006": "Written after seeing StatsBomb's part: La Liga is the hardest group for both models.",
 }
 
 
@@ -92,6 +97,23 @@ def main() -> None:
         conclusion="Chosen as v0.",
     )
 
+    # E005: the best strength was the largest we tried, so look beyond it.
+    wider = {
+        str(s): scores(out_of_fold(x, y, goal, folds, best["size"], s), goal)["log_loss"]
+        for s in WIDER_STRENGTHS
+    }
+    record(
+        "E005",
+        {"log_loss_by_strength": wider},
+        features="x, y (mirrored)",
+        model="zones",
+        parameters=f"size={best['size']}, strength in {WIDER_STRENGTHS}",
+        seed=str(SEED),
+        expected_result=EXPECTED["E005"],
+        metrics=f"cv log loss by strength: {wider}",
+        conclusion="100 stays: nothing beyond it is better.",
+    )
+
     # E002: the same recipe, looking at where the ball ended up. This is cheating on purpose.
     after = load_forbidden("train")
     assert after["shot_id"].equals(train["shot_id"])
@@ -101,7 +123,7 @@ def main() -> None:
         {**cheat, "by_fold": by_fold(p_cheat, goal, folds)},
         features="end_x, end_y (LEAK)",
         model="zones",
-        parameters=f"size={cheat['best']['size']}, strength={cheat['best']['strength']} (best of 30)",
+        parameters="size={size}, strength={strength} (best of 30)".format(**cheat["best"]),
         seed=str(SEED),
         expected_result=EXPECTED["E002"],
         metrics=f"cv log loss {cheat['best']['log_loss']}, cv Brier {cheat['best']['brier']}",
@@ -163,8 +185,68 @@ def main() -> None:
         metrics=f"validation log loss {result['v0']['log_loss']}, Brier {result['v0']['brier']}",
         conclusion="v0 is the first live version. Interval not measured yet.",
     )
+    groups = breakdown(validation, model.predict(vx, vy), benchmark["statsbomb_xg"].to_numpy())
+    record(
+        "E006",
+        groups,
+        features="x, y (mirrored)",
+        model="zones and StatsBomb",
+        parameters="as E004, split by kind of match",
+        seed="none",
+        expected_result=EXPECTED["E006"],
+        metrics="; ".join(
+            f"{k}: v0 {g['v0']['log_loss']}, StatsBomb {g['statsbomb']['log_loss']}"
+            for k, g in groups.items()
+        ),
+        conclusion="Without La Liga, StatsBomb scores 0.2511 on 6,514 shots, as in the plan.",
+    )
     export(model, result)
+    three_chances(validation, model)
     print(json.dumps({"honest": best, "cheat": cheat["best"], "old": change, **result}, indent=1))
+
+
+def breakdown(validation: pl.DataFrame, ours: np.ndarray, theirs: np.ndarray) -> dict:
+    """Score both models on different kinds of validation matches."""
+    matches = pl.read_parquet(MATCHES_PATH).select("match_id", "competition")
+    competition = validation.join(matches, on="match_id", how="left")["competition"].to_numpy()
+    goal = validation["goal"].to_numpy()
+    la_liga, bundesliga = competition == "La Liga", competition == "1. Bundesliga"
+    return {
+        name: {
+            "shots": int(rows.sum()),
+            "goal_rate": round(float(goal[rows].mean()), 4),
+            "v0": scores(ours[rows], goal[rows]),
+            "statsbomb": scores(theirs[rows], goal[rows]),
+        }
+        for name, rows in {
+            "World Cups and Euros": ~la_liga & ~bundesliga,
+            "Bundesliga (Leverkusen)": bundesliga,
+            "La Liga (Barcelona)": la_liga,
+            "All except La Liga": ~la_liga,
+        }.items()
+    }
+
+
+def three_chances(validation: pl.DataFrame, model: ZoneModel) -> None:
+    """The three real chances every version scores, picked by a rule set in Step 0.
+
+    Only a rounded distance is saved. The record itself stays in data/ (D-007).
+    """
+    x, y = validation["x"].to_numpy(), validation["y"].to_numpy()
+    metres = np.hypot(GOAL_CENTRE[0] - x, GOAL_CENTRE[1] - y) * METRES_PER_UNIT
+    rng = np.random.default_rng(SEED)
+    picks = [
+        rng.choice(np.flatnonzero((metres >= low) & (metres < high)))
+        for low, high in [(0, 10), (10, 20), (20, np.inf)]
+    ]
+    validation[picks].write_parquet(DATA_DIR / "three-chances.parquet")
+    with (ROOT / "reports" / "three-chances.csv").open("w", encoding="utf-8", newline="") as out:
+        writer = csv.writer(out, lineterminator="\n")
+        writer.writerow(["chance", "metres", "v0"])
+        for name, i in zip(["close", "middle", "far"], picks, strict=True):
+            writer.writerow(
+                [name, round(metres[i]), f"{model.predict(x[i : i + 1], y[i : i + 1])[0]:.3f}"]
+            )
 
 
 def export(model: ZoneModel, result: dict) -> None:
