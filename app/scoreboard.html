@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scoreboard | ShotLab</title>
+  <meta name="description" content="Every version of the ShotLab model, scored on the same matches.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">ShotLab</span>
+    <nav aria-label="Pages">
+      <a href="index.html">Shot Lab</a>
+      <a href="scoreboard.html" aria-current="page">Scoreboard</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Is the model getting better?</h1>
+    <p class="lead" id="lead">Every version is scored on the same matches, which it never learned from.</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Version</th><th>What it knows</th><th class="figure">Log loss</th><th>Status</th></tr>
+        </thead>
+        <tbody id="versions"><tr><td colspan="4">Loading…</td></tr></tbody>
+      </table>
+    </div>
+    <p class="note">Log loss measures how far the predicted chances were from what happened. Lower is better.
+      No version has an uncertainty interval yet, so treat small differences with care. The chart and the rule
+      for promoting a version arrive in Step 5.</p>
+  </main>
+  <footer>
+    <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.
+      Code written with Claude Code: <a href="https://github.com/codex-blip/ShotLab">see the project</a>.</p>
+    <img src="img/statsbomb.png" alt="StatsBomb" width="640" height="103">
+  </footer>
+  <script type="module" src="scoreboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shot Lab | ShotLab</title>
+  <meta name="description" content="Place a shooter on the pitch and see how often shots from there become goals.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">ShotLab</span>
+    <nav aria-label="Pages">
+      <a href="index.html" aria-current="page">Shot Lab</a>
+      <a href="scoreboard.html">Scoreboard</a>
+    </nav>
+  </header>
+  <main>
+    <h1>How likely is a goal from here?</h1>
+    <p class="lead">Drag the orange dot, or tap anywhere on the pitch. You are attacking the goal at the top.</p>
+    <div class="lab">
+      <div>
+        <svg id="pitch" viewBox="-1 -2 82 62.5" aria-label="Attacking half of a football pitch"></svg>
+        <div class="legend">
+          <span>Low</span><span class="ramp" id="ramp"></span><span>High chance</span>
+          <span class="few"><span class="unknown"></span>Too few shots to say</span>
+        </div>
+      </div>
+      <div class="panel" aria-live="polite">
+        <p class="number" id="chance">…</p>
+        <p class="plain" id="plain"></p>
+        <section>
+          <h2>What this is based on</h2>
+          <p id="evidence"></p>
+        </section>
+        <section>
+          <h2>What this version cannot see</h2>
+          <p>Version v0 knows only where the shot is taken from. Defenders, the goalkeeper, headers and the
+            shooter make no difference to it yet.</p>
+          <p class="note">Penalties are left out.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.
+      Code written with Claude Code: <a href="https://github.com/codex-blip/ShotLab">see the project</a>.</p>
+    <img src="img/statsbomb.png" alt="StatsBomb" width="640" height="103">
+  </footer>
+  <script type="module" src="lab.js"></script>
+</body>
+</html>
