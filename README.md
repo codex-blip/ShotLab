@@ -3,6 +3,8 @@
 How likely is this shot to become a goal, and how close can a small open project get to
 StatsBomb's professional model?
 
+**Live page:** <https://codex-blip.github.io/ShotLab/>
+
 **Status:** Step 1 of 15. Version v0 knows only where a shot was taken from. See [PROGRESS.md](PROGRESS.md).
 
 ## Run the checks

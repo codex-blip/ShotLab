@@ -1,7 +1,7 @@
 # Progress
 
-**Current step:** 1, built and tested locally. The live page still needs two actions from the owner.
-**Next action:** publish the page, then answer questions. Step 2 starts only after the owner types `next`.
+**Current step:** 1, finished and live at <https://codex-blip.github.io/ShotLab/>.
+**Next action:** answer questions. Step 2 starts only after the owner types `next`.
 
 ## Done
 
@@ -13,8 +13,6 @@
 
 | What | Needed by |
 |---|---|
-| In the GitHub repository: Settings, Pages, Source: "GitHub Actions" | Now |
-| Allow the push that publishes the page | Now |
 | Register with StatsBomb at the address in their licence. They ask every user to. | Now |
 | Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008) | Any time |
 
@@ -39,4 +37,5 @@ Settled in Step 1: the 35 matches without a split (D-010) and the 35 from before
 - `data/` takes 0.7 GB. Raw event files stay compressed there, so later steps can read new fields without a download.
 - A run id in `reports/experiments.csv` never changes its result. Commit `src/` before recording a run.
 - The plan's trial run left La Liga out of its 6,514 test shots. Our validation set has 10,798, so our log loss is higher.
+- Every push to `main` republishes the live page, if the tests pass.
 - CI does not run notebooks or anything that needs `data/`.
