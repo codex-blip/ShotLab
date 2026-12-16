@@ -1,0 +1,11 @@
+front,back,step
+What makes learning "supervised"?,"Every training example comes with the known answer. For us: each past shot is labelled goal or no goal.",0
+What are the feature and the label in expected goals?,"Features are what was known when the ball was struck, such as distance. The label is whether it became a goal.",0
+Why predict a probability instead of goal or no goal?,"Most shots miss, so yes/no is almost always ""no"". A probability separates good chances from bad ones.",0
+Two models have equal accuracy. Can one still be better?,"Yes. Accuracy only sees which side of the threshold you are on. Brier score and log loss see the probability itself.",0
+How do you compute the Brier score?,"Average of (probability - outcome) squared, with outcome 1 for a goal and 0 otherwise. Lower is better.",0
+A 20% chance is scored. Was the model wrong?,"You cannot tell from one shot. Check whether about 20 of 100 such chances go in.",0
+Parameter or hyperparameter: the goal rate inside a zone?,"Parameter. It is learned from the data.",0
+Parameter or hyperparameter: the number of zones?,"Hyperparameter. We choose it before learning.",0
+Why not choose the hyperparameter with the lowest training error?,"Training error rewards memorising. In our simulation it kept falling up to 128 zones while error on new shots was lowest at 8.",0
+Why can even a perfect model not reach an error of zero?,"The result is partly chance. A true 20% shot still ends as 0 or 1.",0
