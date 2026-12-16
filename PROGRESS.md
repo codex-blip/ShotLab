@@ -1,22 +1,22 @@
 # Progress
 
-**Current step:** 0, finished. Waiting for the owner's questions.
-**Next action:** Step 1, only after the owner types `next`.
+**Current step:** 1, built and tested locally. The live page still needs two actions from the owner.
+**Next action:** publish the page, then answer questions. Step 2 starts only after the owner types `next`.
 
 ## Done
 
-- **Step 0:** skeleton, tests, CI file, problem statement, concept map, decisions D-001 to D-007, ten guess
-  chances, notebook and debrief.
+- **Step 0:** skeleton, tests, CI, problem statement, concept map, decisions, guess chances, debrief.
+- **Step 1:** pinned download, strict parser, leakage audit, match splits, final-test lock, leakage demo, v0, Shot Lab
+  page, Scoreboard page, decisions D-009 to D-016, notebook and debrief.
 
 ## Needed from the owner
 
 | What | Needed by |
 |---|---|
-| Approve a hosting choice for the live page and create the account | Step 1 |
-| Create a GitHub repository and allow a push, so CI can run | Step 1 |
-| Register with StatsBomb at the address in their licence. They ask every user to. | Step 1 |
-| Confirm the name and email used for commits, before the first push | First push |
-| Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008), ideally before v0 exists | Any time |
+| In the GitHub repository: Settings, Pages, Source: "GitHub Actions" | Now |
+| Allow the push that publishes the page | Now |
+| Register with StatsBomb at the address in their licence. They ask every user to. | Now |
+| Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008) | Any time |
 
 ## Open questions about the plan
 
@@ -24,18 +24,19 @@
 |---|---|---|---|
 | 1 | v0 knows position, v1 knows only distance, so v1 may lose to v0 and fail the gate | Treat v0 and v1 as reference points; the gate starts at v2 | Step 4 |
 | 2 | The version slider arrives in Step 4, the gate in Step 5 | Label versions "provisional" until Step 5 | Step 4 |
-| 3 | 206 of 436 validation matches are Barcelona's (172) or Leverkusen's (34) | Keep the gate on all matches, and show a breakdown beside it | Step 5 |
+| 3 | 206 of 436 validation matches are Barcelona's or Leverkusen's, and La Liga has the highest log loss (E006) | Keep the gate on all matches, and show a breakdown beside it | Step 5 |
 | 4 | Ligue 1 2022/23 in the final test is 32 matches, all PSG's | Call it a PSG test in every write-up | Step 13 |
-| 5 | 35 men's matches belong to no split: Ligue 1 2021/22 (26), MLS 2023 (6), Champions League finals 2017-2019 (3) | Leave them out and log it | Step 1 |
-| 6 | May Match Story show StatsBomb's xG for single shots? (licence clause 1.2.1) | Show only match totals for StatsBomb, per-shot numbers for our own model | Step 11 |
-| 7 | Step 3.3 uses StatsBomb xG as a predictor, but rule 3 forbids it | Allow it as a one-off analysis that never feeds the shot model | Step 3 |
-| 8 | Step 10.4 needs separate calibration data and no split provides it | Hold out whole matches from train | Step 10 |
-| 9 | 35 training matches are from 1958-1999, one of them under-20s | Compare them with the rest, then decide | Step 1 |
+| 5 | May Match Story show StatsBomb's xG for single shots? (licence clause 1.2.1) | Show only match totals for StatsBomb, per-shot numbers for our own model | Step 11 |
+| 6 | Step 3.3 uses StatsBomb xG as a predictor, but rule 3 forbids it | Allow it as a one-off analysis that never feeds the shot model | Step 3 |
+| 7 | Step 10.4 needs separate calibration data and no split provides it | Hold out whole matches from train | Step 10 |
 
-The match counts come from a one-off script on 2026-12-16. Step 1 recounts them with committed code.
+Settled in Step 1: the 35 matches without a split (D-010) and the 35 from before 2000 (D-011).
 
 ## Notes for the next session
 
-- Event files average about 3 MB, so the men's matches are roughly 8 GB (estimated from 20 files). Download one
-  file at a time, keep the shots, and do not clone the repository.
-- CI does not run notebooks. They are executed locally before each commit.
+- The data repository moved from `statsbomb/open-data` to `hudl/open-data`. Files and licence are identical. The version is
+  pinned in `src/shotlab/data/download.py`.
+- `data/` takes 0.7 GB. Raw event files stay compressed there, so later steps can read new fields without a download.
+- A run id in `reports/experiments.csv` never changes its result. Commit `src/` before recording a run.
+- The plan's trial run left La Liga out of its 6,514 test shots. Our validation set has 10,798, so our log loss is higher.
+- CI does not run notebooks or anything that needs `data/`.

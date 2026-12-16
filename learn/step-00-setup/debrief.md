@@ -233,3 +233,7 @@ There is no model, so there is no before and after. Model quality: **not measure
 5. Why does even a perfect expected-goals model have an error above zero?
 
 Answers on request.
+
+---
+
+**Added on 2026-12-16, after the debrief:** the GitHub repository now exists and the first CI run passed.

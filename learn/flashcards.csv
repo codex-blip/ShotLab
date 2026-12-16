@@ -9,3 +9,14 @@ Parameter or hyperparameter: the goal rate inside a zone?,"Parameter. It is lear
 Parameter or hyperparameter: the number of zones?,"Hyperparameter. We choose it before learning.",0
 Why not choose the hyperparameter with the lowest training error?,"Training error rewards memorising. In our simulation it kept falling up to 128 zones while error on new shots was lowest at 8.",0
 Why can even a perfect model not reach an error of zero?,"The result is partly chance. A true 20% shot still ends as 0 or 1.",0
+What is leakage?,The model sees information it would not have in real use. It looks great in tests and fails in practice.,1
+Why is end_location forbidden?,"It describes where the ball ended, so it is only known after the strike. All our training goals ended in one strip at the goal mouth.",1
+Name three kinds of leakage.,"Target (a field describes the result), group (related rows on both sides of a split), time (learning from the future).",1
+Why split by match and not by shot?,"Shots from one match share teams, weather and scoreline. Splitting them would make the test less new than it looks.",1
+What is selection bias? Give our example.,The data is not a fair sample. 79% of our training shots come from 2015/16 and 12% are Barcelona's.,1
+Which kind of missing data is dangerous?,"Missing not at random: the value is missing because of what it would have been, like a goalkeeper too far out to be in the picture.",1
+A square has 2 shots and 2 goals. Its area scores 10% and the strength is 100. What is the smoothed rate?,(2 + 100 x 0.10) / (2 + 100) = 11.8%,1
+What does the strength do in our zone model?,It says how many shots the surrounding area's opinion is worth. It is a hyperparameter.,1
+Your best setting is the largest one you tried. What now?,Search further. The real best may lie beyond the edge.,1
+Why is open_goal marked unsure?,"A person judged it and may have seen the result first. 75% of those shots went in, and we cannot tell why.",1
+Why does our data stay out of git and the app?,"The StatsBomb licence lets us share analysis, not the data itself.",1

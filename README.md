@@ -3,7 +3,7 @@
 How likely is this shot to become a goal, and how close can a small open project get to
 StatsBomb's professional model?
 
-**Status:** Step 0 of 15, setup. There is no model and no live app yet. See [PROGRESS.md](PROGRESS.md).
+**Status:** Step 1 of 15. Version v0 knows only where a shot was taken from. See [PROGRESS.md](PROGRESS.md).
 
 ## Run the checks
 
@@ -11,6 +11,15 @@ StatsBomb's professional model?
 uv sync
 uv run pytest
 uv run ruff check .
+```
+
+## Rebuild everything
+
+```
+uv run python -m shotlab.data.download   # about 0.7 GB, training and validation matches only
+uv run python -m shotlab.data.parse
+uv run python -m shotlab.models.v0
+uv run python -m shotlab.site            # then: uv run python -m http.server --directory _site
 ```
 
 ## How this was made
@@ -22,5 +31,7 @@ listed here.
 
 ## Data
 
-Data source: StatsBomb, [Open Data](https://github.com/statsbomb/open-data), used under its public
+Data source: StatsBomb, [Open Data](https://github.com/hudl/open-data), used under its public
 data user agreement for research and non-commercial purposes. The raw data is not included here.
+
+![StatsBomb](app/img/statsbomb.png)

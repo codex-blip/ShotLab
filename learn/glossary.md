@@ -18,3 +18,15 @@
 | Underfitting | Being too simple to catch the real pattern | 0 |
 | Validation data | Examples kept away from training and used to compare models | 0 |
 | Noise | The part of the result that the features cannot explain | 0 |
+| Leakage | The model sees information it would not have in real use | 1 |
+| Target leakage | A field that describes the result is used to predict the result | 1 |
+| Group leakage | Things that belong together, such as shots of one match, land on both sides of a split | 1 |
+| Time leakage | The model learns from things that happened after the moment it predicts | 1 |
+| Selection bias | The data is not a fair sample, because something decided what got in | 1 |
+| Missing completely at random | A value is missing by pure accident | 1 |
+| Missing at random | Whether a value is missing depends only on things we can see | 1 |
+| Missing not at random | A value is missing because of what it would have been | 1 |
+| Smoothing | Mixing a small sample with a bigger, steadier one so that it stops jumping around | 1 |
+| Cross-validation | Hiding one part of the training data at a time and scoring the model on it (in full in Step 5) | 1 |
+| Baseline | The simplest model, used to check that anything more complicated is worth it | 1 |
+| Benchmark | A fixed outside result that we compare ourselves with, here StatsBomb's model | 1 |
