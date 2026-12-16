@@ -18,6 +18,12 @@
 | D-014 | 1 | Build v0 from nested squares that borrow from their surroundings | taken |
 | D-015 | 1 | Grey out squares with fewer than 30 shots in the app | taken |
 | D-016 | 1 | Host a static site on GitHub Pages and compute in the browser | taken |
+| D-017 | 2 | Redraw whole matches, not shots, for every interval | taken |
+| D-018 | 2 | Body part must be in the model from v2, with its own effect of distance | taken |
+| D-019 | 2 | Do not reweight the training data for drift; report every kind of match | taken |
+| D-020 | 2 | Rate no player's finishing before Step 11 | taken |
+| D-021 | 2 | Show seven named zones with plain counts and intervals; keep the 30-shot rule | taken |
+| D-022 | 2 | Do not choose features by p-value | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -234,3 +240,76 @@ Why not others:  (b) needs another account, may cost money or sleep, and adds no
 Cost or risk:    Every model must exist twice, in Python and in JavaScript, until an API arrives. Large models may not fit.
 Would change if: A later model is too big or too complicated for the browser. Step 14 needs the API anyway.
 In simple words: The first model is just a table of numbers, so a simple free web page is enough.
+
+## D-017: Redraw whole matches, not shots, for every interval
+Step: 2          Status: taken
+Question:        Every number needs an interval. What do we treat as one independent piece of evidence?
+Options:         (a) a formula; (b) bootstrap over shots; (c) bootstrap over matches; (d) bootstrap over teams or seasons
+Chosen:          (c), 2,000 redraws, the middle 95%.
+Evidence:        Run E008. For the goal rate, matches give an interval 1.08 times as wide as shots. For the share of shots taken
+                 by Barcelona, 4.0 times. A test shows that copied shots fool (b) and not (c).
+Why not others:  (a) needs a new formula for every number. (b) is too sure of itself when shots in a match are alike, and we cannot
+                 know in advance when that is. (d) has too few units, and is stricter than (c).
+Cost or risk:    Matches of one team are still treated as independent, so intervals may be a little too narrow.
+Would change if: A check by team gave clearly wider intervals.
+In simple words: Shots from one match belong together, so we redraw matches. For goals it hardly matters. For other numbers it matters a
+                 lot.
+
+## D-018: Body part must be in the model from v2, with its own effect of distance
+Step: 2          Status: taken, to be tested in Step 4
+Question:        Headers and feet score equally often overall. Can we ignore the difference?
+Options:         (a) ignore it; (b) one fixed penalty for headers; (c) let distance work differently for headers
+Chosen:          Use body part, and test (b) against (c) in Step 4.
+Evidence:        Run E009, open play. Overall: headers 10.8%, feet 10.1%, a difference that could be luck. From the same squares: headers
+                 10.8%, feet 29.6%. Headers are far behind in every distance band with 100 or more shots.
+Why not others:  (a) trusts the overall number, which hides the gap.
+Cost or risk:    It is a pattern, not a cause. Crosses and crowded boxes may explain part of it.
+Would change if: Player positions in Step 9 explain the gap.
+In simple words: Headers look fine only because they are taken from close to the goal.
+
+## D-019: Do not reweight the training data for drift; report every kind of match
+Step: 2          Status: taken
+Question:        Validation matches are later and of other kinds. Should training be adjusted to look like them?
+Options:         (a) leave it; (b) weight modern shots more; (c) drop Barcelona's matches; (d) a separate model per competition
+Chosen:          (a), and show every result per kind of match as well as in total.
+Evidence:        Run E010. Later shots are 1.0 m closer (18.04 to 17.04), 0.13 standard deviations. Over all validation shots v0 is off by
+                 -0.2 goals per 100 shots, and the interval includes zero. World Cups and Euros: -1.6. La Liga: +1.7. Both exclude zero.
+Why not others:  (b) and (c) tune the training data to the validation set, and throw away evidence. (d) leaves too few shots each.
+Cost or risk:    Known errors of about 1.6 goals per 100 shots stay in v0 for both groups.
+Would change if: Better features do not shrink these group errors by Step 9.
+In simple words: The total looked perfect because two mistakes cancelled out. So we always look at the parts.
+
+## D-020: Rate no player's finishing before Step 11
+Step: 2          Status: taken
+Question:        Can we already say who finishes well?
+Options:         (a) publish conversion rates; (b) publish goals minus expected goals; (c) wait
+Chosen:          (c)
+Evidence:        Runs E011 and E013, 41 players with 100 or more shots. First 50 against next 50 shots: correlation 0.44 for the goal rate.
+                 After taking away v0's expected goals it is 0.24, with an interval from -0.02 to 0.48.
+Why not others:  (a) mixes up where a player shoots from with how well. (b) cannot be told apart from luck with this many shots.
+Cost or risk:    The app shows nothing about players yet.
+Would change if: Step 11's method gives honest intervals per player.
+In simple words: After 100 shots, a good record is still partly luck and partly good positions.
+
+## D-021: Show seven named zones with plain counts and intervals; keep the 30-shot rule
+Step: 2          Status: taken
+Question:        What does the Explore page show, and do intervals replace the rule from D-015?
+Options:         (a) small squares again; (b) seven zones a fan would name; and: keep the 30-shot limit, or use interval width
+Chosen:          (b), left and right added together, with the 30-shot limit.
+Evidence:        Run E014. Squares with under 30 shots have *narrower* intervals (median 105% of the rate) than squares with 30 to 99 shots
+                 (141%), because they copy the area around them. Width would call our weakest squares reliable.
+Why not others:  (a) leaves too few headers per square. Interval width fails for the reason above.
+Cost or risk:    The zone borders and the number 30 are judgement.
+Would change if: A model appears whose intervals grow where data is missing.
+In simple words: A number that copies its neighbours looks steady. Steady is not the same as right.
+
+## D-022: Do not choose features by p-value
+Step: 2          Status: taken
+Question:        How do we decide later which features stay?
+Options:         (a) keep every feature with p below 0.05; (b) the same with Bonferroni; (c) keep what improves the score on unseen matches
+Chosen:          (c), through the gate in Step 5.
+Evidence:        Run E012. Of 100 columns of pure noise, 7 were below 0.05 and 0 survived Bonferroni. None of the 7 repeated on validation.
+Why not others:  (a) lets noise in. (b) keeps noise out, but with 48,326 shots it also passes real effects too small to matter.
+Cost or risk:    Every candidate needs a full training run.
+Would change if: We had too many candidates to train.
+In simple words: Try enough useless things and some will look useful. So we ask whether they help on new matches.
