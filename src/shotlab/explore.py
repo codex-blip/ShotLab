@@ -12,7 +12,7 @@ from math import erfc, sqrt
 import numpy as np
 import polars as pl
 
-from shotlab.data.download import MATCHES_PATH
+from shotlab.data.download import DATA_DIR, MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_shots
 from shotlab.data.splits import ROOT
 from shotlab.evaluation.bootstrap import bootstrap, interval, mean_interval, totals
@@ -41,6 +41,8 @@ EXPECTED = {
     "E012": "About 5 of 100 random features look significant, and none after Bonferroni.",
     "E013": "Written after E011: part of that correlation is where players shoot from, so it "
     "drops once v0's expected goals are taken away.",
+    "E014": "Written before this run: squares with few shots get a narrow interval, because they "
+    "copy the area around them. So the interval cannot replace the 30-shot rule (D-015).",
 }
 
 
@@ -300,6 +302,41 @@ def first_and_next(train: pl.DataFrame, value: np.ndarray) -> dict:
     }
 
 
+def how_sure_is_v0(train: pl.DataFrame, repeats: int = 500) -> dict:
+    """E014: refit v0 on redrawn matches and see how far each square's number moves."""
+    x, y, goal = (train[c].to_numpy() for c in ("x", "y", "goal"))
+    _, which = np.unique(train["match_id"].to_numpy(), return_inverse=True)
+    order = np.argsort(which, kind="stable")
+    ends = np.cumsum(np.bincount(which))
+    rows_of = np.split(order, ends[:-1])
+    rng, fits = np.random.default_rng(SEED), []
+    for _ in range(repeats):
+        rows = np.concatenate([rows_of[m] for m in rng.integers(0, len(rows_of), len(rows_of))])
+        fits.append(ZoneModel(2.5, 100).fit(x[rows], y[rows], goal[rows]).rates)
+    low, high = np.percentile(fits, [2.5, 97.5], axis=0)
+    model = v0_model(train)
+    half = np.s_[: int(60 / model.smallest)]  # the attacking half only
+    groups = []
+    for least, most in [(0, 30), (30, 100), (100, 300), (300, np.inf)]:
+        here = (model.shots[half] >= least) & (model.shots[half] < most)
+        width = ((high - low) / model.rates)[half][here]
+        groups.append(
+            {
+                "shots_from": least,
+                "shots_below": None if most == np.inf else most,
+                "squares": int(here.sum()),
+                "median_interval_width_as_share_of_rate": float(np.median(width)),
+            }
+        )
+    picks = pl.read_parquet(DATA_DIR / "three-chances.parquet")
+    row, column = square_index(picks["x"].to_numpy(), picks["y"].to_numpy(), model.smallest)
+    chances = [
+        {"chance": n, "value": model.rates[i, j], "low": low[i, j], "high": high[i, j]}
+        for n, i, j in zip(["close", "middle", "far"], row, column, strict=True)
+    ]
+    return {"by_shots_in_square": groups, "three_chances": chances}
+
+
 def correlation(sums: np.ndarray) -> np.ndarray:
     n, a, b, aa, bb, ab = sums.T
     return (n * ab - a * b) / np.sqrt((n * aa - a**2) * (n * bb - b**2))
@@ -463,6 +500,20 @@ def main() -> None:
         "Dropped: the features are noise by construction.",
         features="100 random columns",
         parameters="correlation test, limit 0.05",
+    )
+    sure = how_sure_is_v0(train)
+    widths = {
+        g["shots_from"]: round(g["median_interval_width_as_share_of_rate"], 2)
+        for g in sure["by_shots_in_square"]
+    }
+    save(
+        "E014",
+        sure,
+        f"median interval width as a share of the rate, by shots in the square: {widths}",
+        "See D-021.",
+        features="x, y (mirrored)",
+        model="zones",
+        parameters="size=2.5, strength=100, refitted on 500 redraws of the matches",
     )
     export(train, headers)
 
