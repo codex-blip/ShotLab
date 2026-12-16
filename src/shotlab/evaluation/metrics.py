@@ -8,11 +8,16 @@ def brier(p: np.ndarray, y: np.ndarray) -> float:
     return float(np.mean((np.asarray(p) - np.asarray(y)) ** 2))
 
 
-def log_loss(p: np.ndarray, y: np.ndarray) -> float:
-    """Average of -ln(the probability given to what really happened). Punishes confident mistakes.
+def losses(p: np.ndarray, y: np.ndarray) -> np.ndarray:
+    """-ln(the probability given to what really happened), for every single shot.
 
     Probabilities are kept a hair away from 0 and 1, because ln(0) is minus infinity.
     """
     p = np.clip(np.asarray(p, dtype=float), 1e-15, 1 - 1e-15)
     y = np.asarray(y)
-    return float(-np.mean(y * np.log(p) + (1 - y) * np.log(1 - p)))
+    return -(y * np.log(p) + (1 - y) * np.log(1 - p))
+
+
+def log_loss(p: np.ndarray, y: np.ndarray) -> float:
+    """The average of those losses. Punishes confident mistakes."""
+    return float(np.mean(losses(p, y)))

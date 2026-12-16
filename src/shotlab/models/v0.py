@@ -15,8 +15,9 @@ import polars as pl
 from shotlab.data.download import DATA_DIR, DATA_VERSION, MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_forbidden, load_shots
 from shotlab.data.splits import ROOT
+from shotlab.evaluation.bootstrap import mean_interval
 from shotlab.evaluation.folds import match_folds
-from shotlab.evaluation.metrics import brier, log_loss
+from shotlab.evaluation.metrics import brier, log_loss, losses
 from shotlab.evaluation.tracking import record
 from shotlab.models.zones import ZoneModel
 from shotlab.pitch import GOAL_CENTRE, METRES_PER_UNIT
@@ -200,7 +201,12 @@ def main() -> None:
         ),
         conclusion="Without La Liga, StatsBomb scores 0.2511 on 6,514 shots, as in the plan.",
     )
-    export(model, result)
+    seen = validation["match_id"].to_numpy()
+    intervals = {
+        "v0": score_interval(model.predict(vx, vy), vgoal, seen),
+        "statsbomb": score_interval(benchmark["statsbomb_xg"].to_numpy(), vgoal, seen),
+    }
+    export(model, result, intervals)
     three_chances(validation, model)
     print(json.dumps({"honest": best, "cheat": cheat["best"], "old": change, **result}, indent=1))
 
@@ -249,7 +255,13 @@ def three_chances(validation: pl.DataFrame, model: ZoneModel) -> None:
             )
 
 
-def export(model: ZoneModel, result: dict) -> None:
+def score_interval(p: np.ndarray, goal: np.ndarray, matches: np.ndarray) -> list[float]:
+    """95% interval of the log loss, redrawing whole matches. The same numbers as run E008."""
+    result = mean_interval(losses(p, goal), matches)
+    return [round(result["low"], 5), round(result["high"], 5)]
+
+
+def export(model: ZoneModel, result: dict, intervals: dict) -> None:
     save_json(
         ROOT / "app" / "data" / "v0.json",
         {
@@ -264,7 +276,7 @@ def export(model: ZoneModel, result: dict) -> None:
         {
             "data_version": DATA_VERSION[:7],
             "validation": {k: result["validation"][k] for k in ("matches", "shots")},
-            "statsbomb": result["statsbomb"],
+            "statsbomb": {**result["statsbomb"], "interval": intervals["statsbomb"]},
             "versions": [
                 {
                     "id": "v0",
@@ -273,7 +285,7 @@ def export(model: ZoneModel, result: dict) -> None:
                     "status": "reference",
                     "run": "E004",
                     **result["v0"],
-                    "interval": None,
+                    "interval": intervals["v0"],
                     "gap_closed": None,
                 }
             ],

@@ -1,6 +1,7 @@
 """Step 2: which patterns in the shots are real? Run: uv run python -m shotlab.explore
 
-EXPECTED was written before the first run. Validation shots are used twice here: to put an interval
+EXPECTED was written before the first run. E013 and the overall difference in E009 were added after
+a first look, and say so. Validation shots are used twice here: to put an interval
 on v0's score (E008) and to check whether shots changed over the years (E010). Nothing is chosen
 or tuned on them.
 """
@@ -15,6 +16,7 @@ from shotlab.data.download import MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_shots
 from shotlab.data.splits import ROOT
 from shotlab.evaluation.bootstrap import bootstrap, interval, mean_interval, totals
+from shotlab.evaluation.metrics import losses
 from shotlab.evaluation.tracking import record
 from shotlab.features.geometry import ZONES, goal_angle, metres, zone_index
 from shotlab.models.zones import ZoneModel, square_index
@@ -37,6 +39,8 @@ EXPECTED = {
     "E011": "Hundreds of shots. The first 50 shots say little about the next 50: correlation "
     "below 0.3.",
     "E012": "About 5 of 100 random features look significant, and none after Bonferroni.",
+    "E013": "Written after E011: part of that correlation is where players shoot from, so it "
+    "drops once v0's expected goals are taken away.",
 }
 
 
@@ -99,12 +103,6 @@ def patterns(train: pl.DataFrame) -> dict:
 
 
 KINDS = ["foot", "head", "other"]
-
-
-def losses(p: np.ndarray, goal: np.ndarray) -> np.ndarray:
-    """Log loss of every single shot."""
-    p = np.clip(p, 1e-15, 1 - 1e-15)
-    return -(goal * np.log(p) + (1 - goal) * np.log(1 - p))
 
 
 def both_intervals(values: np.ndarray, matches: np.ndarray) -> dict:
@@ -181,8 +179,13 @@ def headers_or_feet(train: pl.DataFrame) -> dict:
         low, high = interval(samples[:, i])
         same_place[name] = {"value": point[i], "low": low, "high": high}
     feet, heads = play.filter(pl.col("kind") == "foot"), play.filter(pl.col("kind") == "head")
+    everywhere = totals(play["match_id"].to_numpy(), head, head * goal, ~head, ~head * goal)
+    gaps = bootstrap(everywhere, lambda s: s[:, 1] / s[:, 0] - s[:, 3] / s[:, 2], seed=SEED)
+    low, high = interval(gaps)
+    gap = {"value": heads["goal"].mean() - feet["goal"].mean(), "low": low, "high": high}
     return {
         "overall": {"feet": goal_rate(feet), "headers": goal_rate(heads)},
+        "overall_headers_minus_feet": gap,
         "average_metres": {"feet": feet["metres"].mean(), "headers": heads["metres"].mean()},
         "by_distance": {
             "feet": in_bands(feet, "metres", DISTANCE_BANDS),
@@ -242,50 +245,58 @@ def then_and_now(train: pl.DataFrame, validation: pl.DataFrame) -> dict:
     }
 
 
-def striker(train: pl.DataFrame) -> dict:
-    """E011: how many shots before a conversion rate means anything?"""
+def luck_alone() -> list[dict]:
+    """Simulated strikers: how far off is a 10% striker's record, and does a 13% one lead him?"""
     rng = np.random.default_rng(SEED)
-    luck = []
+    rows = []
     for n in [10, 25, 50, 100, 200, 500, 1000]:
         rates = rng.binomial(n, 0.10, 100_000) / n
         good, average = rng.binomial(n, 0.13, 100_000), rng.binomial(n, 0.10, 100_000)
         low, high = np.percentile(rates, [2.5, 97.5])
-        better = float(np.mean(good > average) + 0.5 * np.mean(good == average))
-        luck.append({"shots": n, "low": low, "high": high, "better_striker_ahead": better})
+        ahead = float(np.mean(good > average) + 0.5 * np.mean(good == average))
+        rows.append({"shots": n, "low": low, "high": high, "better_striker_ahead": ahead})
+    return rows
 
-    # Real players: the first 50 shots against the next 50. load_shots is in date order.
+
+def first_and_next(train: pl.DataFrame, value: np.ndarray) -> dict:
+    """E011 and E013: each player's first 50 shots against the next 50, in date order.
+
+    `equal_weight_shots`: how many shots until a player's own record deserves as much trust as the
+    average player's. If two sets of 50 shots agree with correlation r, it is 50 (1 - r) / r.
+    """
+    number = pl.col("number")
     players = (
-        train.filter(pl.len().over("player_id") >= 2 * HALF)
+        train.select("player_id", pl.Series("value", value, dtype=pl.Float64))
+        .filter(pl.len().over("player_id") >= 2 * HALF)
         .with_columns(pl.int_range(pl.len()).over("player_id").alias("number"))
         .group_by("player_id", maintain_order=True)
         .agg(
-            pl.col("goal").filter(pl.col("number") < HALF).mean().alias("first"),
-            pl.col("goal")
-            .filter(pl.col("number").is_between(HALF, 2 * HALF - 1))
-            .mean()
-            .alias("next"),
+            pl.col("value").filter(number < HALF).mean().alias("first"),
+            pl.col("value").filter(number.is_between(HALF, 2 * HALF - 1)).mean().alias("next"),
         )
         .sort("first", descending=True, maintain_order=True)
     )
-    first, following = players["first"].to_numpy(), players["next"].to_numpy()
-    n = len(players)
-    samples = bootstrap(
-        totals(None, np.ones(n), first, following, first**2, following**2, first * following),
-        correlation,
-        seed=SEED,
-    )
-    quarter = n // 4
+    a, b = players["first"].to_numpy(), players["next"].to_numpy()
+    n, quarter = len(players), max(1, len(players) // 4)
+    samples = bootstrap(totals(None, np.ones(n), a, b, a**2, b**2, a * b), correlation, seed=SEED)
+    low, high = interval(samples)
+    r = float(np.corrcoef(a, b)[0, 1])
+
+    def shots_needed(r: float) -> float | None:
+        return round(HALF * (1 - r) / r) if r > 0 else None
+
     return {
-        "luck_for_a_10_percent_striker": luck,
         "players": n,
-        "correlation": float(np.corrcoef(first, following)[0, 1]),
-        "correlation_interval": interval(samples),
-        "all_players": {"first": first.mean(), "next": following.mean()},
-        "best_quarter": {"first": first[:quarter].mean(), "next": following[:quarter].mean()},
-        "worst_quarter": {"first": first[-quarter:].mean(), "next": following[-quarter:].mean()},
-        "pairs_without_names": [
-            [float(a), float(b)] for a, b in zip(first, following, strict=True)
-        ],
+        "correlation": {"value": r, "low": low, "high": high},
+        "equal_weight_shots": {
+            "value": shots_needed(r),
+            "low": shots_needed(high),
+            "high": shots_needed(low),
+        },
+        "all_players": {"first": a.mean(), "next": b.mean()},
+        "best_quarter": {"first": a[:quarter].mean(), "next": b[:quarter].mean()},
+        "worst_quarter": {"first": a[-quarter:].mean(), "next": b[-quarter:].mean()},
+        "pairs_without_names": [[float(i), float(j)] for i, j in zip(a, b, strict=True)],
     }
 
 
@@ -373,7 +384,7 @@ def main() -> None:
         found,
         f"goal rate {percent(found['all'])}; closest band {percent(near)}; "
         f"farthest {percent(far)}; feet {percent(kinds['foot'])}; headers {percent(kinds['head'])}",
-        "Distance and angle both matter.",
+        "Distance and angle both matter. Body part needs a fair comparison, see E009.",
         features="distance, angle, body part",
     )
 
@@ -411,15 +422,31 @@ def main() -> None:
         "See D-019.",
     )
 
-    luck = striker(train)
+    def agreement(result: dict) -> str:
+        r, needed = result["correlation"], result["equal_weight_shots"]["value"]
+        return (
+            f"{result['players']} players, first {HALF} shots against next {HALF}: correlation "
+            f"{r['value']:.2f} ({r['low']:.2f} to {r['high']:.2f}), equal weight at {needed} shots"
+        )
+
+    goal = train["goal"].to_numpy()
+    records = first_and_next(train, goal)
     save(
         "E011",
-        luck,
-        f"{luck['players']} players, first {HALF} shots against next {HALF}: correlation "
-        f"{luck['correlation']:.2f} ({luck['correlation_interval'][0]:.2f} to "
-        f"{luck['correlation_interval'][1]:.2f})",
-        "See D-020.",
+        {"luck_for_a_10_percent_striker": luck_alone(), **records},
+        agreement(records),
+        "Less noisy than expected, but not yet a measure of finishing. See E013 and D-020.",
         parameters=f"players with {2 * HALF}+ shots; 100,000 simulated strikers",
+    )
+    above = first_and_next(train, goal - v0_model(train).predict(train["x"], train["y"]))
+    save(
+        "E013",
+        above,
+        agreement(above),
+        "Once position is taken away, 100 shots cannot show that finishing lasts. See D-020.",
+        features="goals minus v0's expected goals",
+        model="zones",
+        parameters=f"players with {2 * HALF}+ shots",
     )
 
     noise = random_features(train, validation)
