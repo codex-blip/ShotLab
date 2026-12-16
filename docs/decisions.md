@@ -10,6 +10,14 @@
 | D-006 | 0 | Invent the ten guess chances and give them full coordinates | taken |
 | D-007 | 0 | Keep raw StatsBomb records out of everything we commit or publish | taken |
 | D-008 | 0 | Claude fills in the ten guesses, labelled as Claude's | taken |
+| D-009 | 1 | Do not even download the final test's events | taken |
+| D-010 | 1 | Leave out the 35 men's matches that fit no split | taken |
+| D-011 | 1 | Keep the 35 training matches from before 2000 | taken |
+| D-012 | 1 | Treat every "unsure" field as forbidden | taken |
+| D-013 | 1 | Drop `end_location` as an input | dropped |
+| D-014 | 1 | Build v0 from nested squares that borrow from their surroundings | taken |
+| D-015 | 1 | Grey out squares with fewer than 30 shots in the app | taken |
+| D-016 | 1 | Host a static site on GitHub Pages and compute in the browser | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -124,3 +132,105 @@ Cost or risk:    The comparison in Step 15.3 is no longer "a fan against the mod
                  expected goals, so its guesses are not an ordinary fan's gut feeling.
 Would change if: The owner writes their own guesses. Those replace the number and the name in `guessed_by`.
 In simple words: The guesses are the AI's, not mine, and the file says so.
+
+## D-009: Do not even download the final test's events
+Step: 1          Status: taken
+Question:        How do we make sure nobody peeks at the final test before Step 13?
+Options:         (a) download it and promise not to look; (b) download it behind a code lock; (c) do not download it
+Chosen:          (c) and (b) together. The downloader, parser and loaders all refuse the split, and match scores are
+                 dropped from every match list. The lock opens only when `reports/final-exam.json` exists.
+Evidence:        Tests check that the downloader and all three loaders raise an error.
+Why not others:  (a) relies on discipline. (b) alone leaves the answers on the disk.
+Cost or risk:    StatsBomb could withdraw the data before Step 13. We also cannot confirm the plan's "about 5,800
+                 shots" yet, only the 231 matches.
+Would change if: StatsBomb announced that the data was going away.
+In simple words: The exam paper is not hidden in a drawer. It is not in the building.
+
+## D-010: Leave out the 35 men's matches that fit no split
+Step: 1          Status: taken
+Question:        Ligue 1 2021/22 (26), MLS 2023 (6) and three Champions League finals fit no split. Use them?
+Options:         (a) leave out; (b) add to validation; (c) add to train
+Chosen:          (a), as proposed in PROGRESS.md.
+Evidence:        Judgement.
+Why not others:  (b) would add 32 more matches of one or two star teams. (c) would train on matches later than the
+                 validation ones, which breaks "learn from the past, predict the future".
+Cost or risk:    A few hundred shots unused.
+Would change if: We needed more recent data for a drift check in Step 10.
+In simple words: They did not fit the plan, and squeezing them in would have made the test less fair.
+
+## D-011: Keep the 35 training matches from before 2000
+Step: 1          Status: taken
+Question:        Football in 1958 was different. Do old matches hurt the model?
+Options:         (a) keep; (b) drop
+Chosen:          (a)
+Evidence:        Run E003. Without them, the cross-validated log loss on modern shots changes by between -0.00008 and
+                 +0.00014 per fold, with no consistent direction. They hold 1,198 of 48,326 shots.
+Why not others:  (b) makes no measurable difference, and the plan includes them.
+Cost or risk:    Tested only with v0. A richer model could react differently.
+Would change if: Step 2 or a later model shows that they behave differently.
+In simple words: We tested it. They are too few to matter either way, so we kept to the plan.
+
+## D-012: Treat every "unsure" field as forbidden
+Step: 1          Status: taken
+Question:        Some fields may have been filled in after seeing the result. Can we use them?
+Options:         (a) allow; (b) forbid; (c) forbid until tested
+Chosen:          (c), for `technique`, `one_on_one`, `open_goal`, `under_pressure` and `off_camera`.
+Evidence:        The official documentation (v4.0.0) defines "Lob" by the ball's flight, defines pressure by overlapping
+                 events, and does not describe `one_on_one`. Shots marked `open_goal` went in 75% of the time (notebook,
+                 section 2), which fits a real open goal and also fits a biased judgement.
+Why not others:  (a) risks a hidden leak. (b) may throw away useful, honest information.
+Cost or risk:    Early versions ignore details a fan would mention.
+Would change if: Step 9 can rebuild the same facts from player positions, which do not depend on the result.
+In simple words: If we cannot show that we knew it before the kick, we do not use it.
+
+## D-013: Drop `end_location` as an input
+Step: 1          Status: dropped
+Question:        What happens if a model may look at where the ball ended up?
+Options:         (a) use it; (b) drop it
+Chosen:          (b). It was tried only to demonstrate leakage.
+Evidence:        Runs E001 and E002, same recipe. Log loss falls from 0.2873 to 0.1672, far below anything honest. All
+                 4,855 training goals ended in one strip at the goal mouth (notebook, section 3).
+Why not others:  (a) is impossible in real use: nobody knows where the ball will end before it is struck.
+Cost or risk:    None.
+Would change if: Never, for this question.
+In simple words: It got a brilliant score by reading the answer. That is the kind of score to be afraid of.
+
+## D-014: Build v0 from nested squares that borrow from their surroundings
+Step: 1          Status: taken
+Question:        How do we give a goal rate for every position when many squares have few shots?
+Options:         (a) plain counting; (b) pull every square towards the overall average; (c) pull each square towards the
+                 bigger square around it; (d) a smooth curve
+Chosen:          (c), squares of 2.5 units, strength 100, left and right mirrored.
+Evidence:        Runs E001 and E005, five folds of whole training matches. 2.5 with strength 100 had the lowest log loss
+                 (0.28727). Strength 200 ties, and larger values are worse. 2.5 with strength 1, close to (a), scores
+                 0.29012. Mirroring and (b) were not tested.
+Why not others:  (a) says 0% or 100% where shots are rare. (b) ignores that a square's neighbours know more than the
+                 whole pitch does. (d) is Step 4.
+Cost or risk:    Where a whole region is empty, it repeats the average of a huge square. Near the corner flag v0 says 9.2%,
+                 more than is believable.
+Would change if: v1 or v2 replaces it.
+In simple words: A square with many shots speaks for itself. A square with few asks the area around it.
+
+## D-015: Grey out squares with fewer than 30 shots in the app
+Step: 1          Status: taken
+Question:        The map showed corner-flag areas as more dangerous than the edge of the box. What do we show?
+Options:         (a) show everything; (b) hide weak squares and label the number a weak guess; (c) adjust the model by hand
+Chosen:          (b)
+Evidence:        Only 45 of 48,326 training shots came from near a corner flag. Squares with 30 or more shots hold 98.1% of
+                 all shots (notebook, section 4).
+Why not others:  (a) misleads visitors. (c) would be painting the result we want.
+Cost or risk:    The limit of 30 is a judgement.
+Would change if: Step 2's intervals give a better rule for "too few".
+In simple words: Where the model does not know, the app says so.
+
+## D-016: Host a static site on GitHub Pages and compute in the browser
+Step: 1          Status: taken
+Question:        Where does the live page run?
+Options:         (a) GitHub Pages, static; (b) FastAPI on a hosting service; (c) wait until there is a better model
+Chosen:          (a). Python exports the model as a small file and the browser looks up the answer.
+Evidence:        In a one-off check at 2,004 positions, browser and Python differed by at most 0.00005, which is rounding.
+Why not others:  (b) needs another account, may cost money or sleep, and adds nothing for a lookup table. (c) breaks the
+                 plan's "live from Step 1".
+Cost or risk:    Every model must exist twice, in Python and in JavaScript, until an API arrives. Large models may not fit.
+Would change if: A later model is too big or too complicated for the browser. Step 14 needs the API anyway.
+In simple words: The first model is just a table of numbers, so a simple free web page is enough.
