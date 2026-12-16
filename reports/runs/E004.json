@@ -1,0 +1,38 @@
+{
+  "id": "E004",
+  "date": "2026-12-16",
+  "git_commit": "9811e5b",
+  "data_version": "4b73468",
+  "features": "x, y (mirrored)",
+  "model": "zones",
+  "parameters": "size=2.5, strength=100",
+  "seed": "none",
+  "expected_result": "Log loss near 0.28: clearly better than the average rate, clearly behind StatsBomb.",
+  "metrics": "validation log loss 0.3019, Brier 0.08638",
+  "conclusion": "v0 is the first live version. Interval not measured yet.",
+  "details": {
+    "v0": {
+      "log_loss": 0.3019,
+      "brier": 0.08638
+    },
+    "average_rate": {
+      "log_loss": 0.3371,
+      "brier": 0.09438
+    },
+    "statsbomb": {
+      "log_loss": 0.27284,
+      "brier": 0.07791
+    },
+    "validation": {
+      "matches": 436,
+      "shots": 10798,
+      "goals": 1139,
+      "goals_predicted_by_v0": 1160.6
+    },
+    "train": {
+      "matches": 1949,
+      "shots": 48326,
+      "goals": 4855
+    }
+  }
+}

@@ -1,0 +1,210 @@
+{
+  "id": "E002",
+  "date": "2026-12-16",
+  "git_commit": "9811e5b",
+  "data_version": "4b73468",
+  "features": "end_x, end_y (LEAK)",
+  "model": "zones",
+  "parameters": "size=1.25, strength=1 (best of 30)",
+  "seed": "0",
+  "expected_result": "Cross-validated log loss under 0.15, far better than any honest model.",
+  "metrics": "cv log loss 0.16723, cv Brier 0.05815",
+  "conclusion": "Dropped: end_location is only known after the strike.",
+  "details": {
+    "best": {
+      "size": 1.25,
+      "strength": 1,
+      "log_loss": 0.16723,
+      "brier": 0.05815
+    },
+    "table": [
+      {
+        "size": 40,
+        "strength": 1,
+        "log_loss": 0.32609,
+        "brier": 0.09037
+      },
+      {
+        "size": 40,
+        "strength": 3,
+        "log_loss": 0.32609,
+        "brier": 0.09037
+      },
+      {
+        "size": 40,
+        "strength": 10,
+        "log_loss": 0.3261,
+        "brier": 0.09037
+      },
+      {
+        "size": 40,
+        "strength": 30,
+        "log_loss": 0.3261,
+        "brier": 0.09037
+      },
+      {
+        "size": 40,
+        "strength": 100,
+        "log_loss": 0.3261,
+        "brier": 0.09037
+      },
+      {
+        "size": 20,
+        "strength": 1,
+        "log_loss": 0.31904,
+        "brier": 0.08968
+      },
+      {
+        "size": 20,
+        "strength": 3,
+        "log_loss": 0.31906,
+        "brier": 0.08968
+      },
+      {
+        "size": 20,
+        "strength": 10,
+        "log_loss": 0.31912,
+        "brier": 0.08968
+      },
+      {
+        "size": 20,
+        "strength": 30,
+        "log_loss": 0.31924,
+        "brier": 0.08968
+      },
+      {
+        "size": 20,
+        "strength": 100,
+        "log_loss": 0.31957,
+        "brier": 0.08969
+      },
+      {
+        "size": 10,
+        "strength": 1,
+        "log_loss": 0.29254,
+        "brier": 0.08665
+      },
+      {
+        "size": 10,
+        "strength": 3,
+        "log_loss": 0.29256,
+        "brier": 0.08665
+      },
+      {
+        "size": 10,
+        "strength": 10,
+        "log_loss": 0.29263,
+        "brier": 0.08665
+      },
+      {
+        "size": 10,
+        "strength": 30,
+        "log_loss": 0.29283,
+        "brier": 0.08665
+      },
+      {
+        "size": 10,
+        "strength": 100,
+        "log_loss": 0.29349,
+        "brier": 0.08666
+      },
+      {
+        "size": 5,
+        "strength": 1,
+        "log_loss": 0.24363,
+        "brier": 0.07894
+      },
+      {
+        "size": 5,
+        "strength": 3,
+        "log_loss": 0.24365,
+        "brier": 0.07894
+      },
+      {
+        "size": 5,
+        "strength": 10,
+        "log_loss": 0.24374,
+        "brier": 0.07894
+      },
+      {
+        "size": 5,
+        "strength": 30,
+        "log_loss": 0.24399,
+        "brier": 0.07894
+      },
+      {
+        "size": 5,
+        "strength": 100,
+        "log_loss": 0.24486,
+        "brier": 0.07895
+      },
+      {
+        "size": 2.5,
+        "strength": 1,
+        "log_loss": 0.22227,
+        "brier": 0.07452
+      },
+      {
+        "size": 2.5,
+        "strength": 3,
+        "log_loss": 0.22229,
+        "brier": 0.07452
+      },
+      {
+        "size": 2.5,
+        "strength": 10,
+        "log_loss": 0.22238,
+        "brier": 0.07452
+      },
+      {
+        "size": 2.5,
+        "strength": 30,
+        "log_loss": 0.22264,
+        "brier": 0.07452
+      },
+      {
+        "size": 2.5,
+        "strength": 100,
+        "log_loss": 0.22361,
+        "brier": 0.07454
+      },
+      {
+        "size": 1.25,
+        "strength": 1,
+        "log_loss": 0.16723,
+        "brier": 0.05815
+      },
+      {
+        "size": 1.25,
+        "strength": 3,
+        "log_loss": 0.16729,
+        "brier": 0.05815
+      },
+      {
+        "size": 1.25,
+        "strength": 10,
+        "log_loss": 0.16749,
+        "brier": 0.05816
+      },
+      {
+        "size": 1.25,
+        "strength": 30,
+        "log_loss": 0.16805,
+        "brier": 0.05816
+      },
+      {
+        "size": 1.25,
+        "strength": 100,
+        "log_loss": 0.17009,
+        "brier": 0.05824
+      }
+    ],
+    "by_fold": [
+      0.16472,
+      0.16936,
+      0.16928,
+      0.16961,
+      0.16324
+    ]
+  }
+}

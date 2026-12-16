@@ -1,0 +1,24 @@
+{
+ "data_version": "4b73468",
+ "validation": {
+  "matches": 436,
+  "shots": 10798
+ },
+ "statsbomb": {
+  "log_loss": 0.27284,
+  "brier": 0.07791
+ },
+ "versions": [
+  {
+   "id": "v0",
+   "name": "Average goal rate by position",
+   "step": 1,
+   "status": "reference",
+   "run": "E004",
+   "log_loss": 0.3019,
+   "brier": 0.08638,
+   "interval": null,
+   "gap_closed": null
+  }
+ ]
+}

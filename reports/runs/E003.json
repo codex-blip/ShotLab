@@ -1,0 +1,31 @@
+{
+  "id": "E003",
+  "date": "2026-12-16",
+  "git_commit": "9811e5b",
+  "data_version": "4b73468",
+  "features": "x, y (mirrored)",
+  "model": "zones",
+  "parameters": "as E001, trained without matches before 2000",
+  "seed": "0",
+  "expected_result": "No visible change: old matches are about 2% of the training shots.",
+  "metrics": "change in cv log loss on modern shots, by fold: [3e-05, -8e-05, 0.00014, -3e-05, 1e-05]",
+  "conclusion": "See D-011.",
+  "details": {
+    "old_shots": 1198,
+    "with_old": {
+      "log_loss": 0.28844,
+      "brier": 0.08243
+    },
+    "without_old": {
+      "log_loss": 0.28845,
+      "brier": 0.08244
+    },
+    "change_by_fold": [
+      3e-05,
+      -8e-05,
+      0.00014,
+      -3e-05,
+      1e-05
+    ]
+  }
+}
