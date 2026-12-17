@@ -9,3 +9,15 @@ models learn from 48,326 real shots. Goals are rare, though, so that is 4,855 go
 **Can't we just get more data from Kaggle?**
 We could, but the useful part of our data is where the defenders and goalkeeper stood, and shot collections from elsewhere usually lack
 it (from memory, not checked). More rows only help if they record the same things in the same way. Step 5 measures whether more data would still help.
+
+## Step 2
+
+**Why does the bootstrap put each match back after drawing it?**
+Take three invented cards: v0 wins match A by 5, wins B by 1 and loses C by 3. Without putting cards back you always draw all three, and the
+total is always 3. With putting back you may get A, A, C (7) or C, C, B (-5). That movement shows how much the answer depends on which
+matches we happened to have. If v0 sometimes loses, its win may be luck. The line is `rng.integers(0, n, n)` in
+`src/shotlab/evaluation/bootstrap.py`.
+
+**Why can a useless feature look useful?**
+Check enough things and one will match by accident, like a website that checks 200 habits and reports only the red socks. Of our 100 random
+columns, 7 looked significant and none did so again on new matches (run E012).
