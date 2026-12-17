@@ -21,3 +21,15 @@ matches we happened to have. If v0 sometimes loses, its win may be luck. The lin
 **Why can a useless feature look useful?**
 Check enough things and one will match by accident, like a website that checks 200 habits and reports only the red socks. Of our 100 random
 columns, 7 looked significant and none did so again on new matches (run E012).
+
+## Step 3
+
+**Where do the 0.402 and the 0.0626 come from?**
+They are the bottom of a bowl. Write the total squared miss as a formula in the two numbers and look for the place where its slope is
+zero in both directions. That gives two equations with two unknowns. For three invented matches (5, 10 and 15 shots; 0, 2 and 1
+goals) they are `3a + 30b = 3` and `30a + 350b = 35`, so `a = 0` and `b = 0.1`. Our data gives the same two equations with bigger totals.
+The line is `np.linalg.solve` in `src/shotlab/scratch/linear.py`.
+
+**Does a team with 0 shots really get 0.4 goals?**
+No. We count only goals from shots, so it must be 0. Teams almost always shoot several times, and the line is only good there.
+Stretching it to 0 shots is extrapolation.
