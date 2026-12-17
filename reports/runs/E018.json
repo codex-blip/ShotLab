@@ -1,0 +1,177 @@
+{
+  "id": "E018",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "features": "distance, angle, back, side",
+  "model": "least squares and ridge",
+  "parameters": "500 fits on 20 random matches, penalty in [0.0, 0.01, 0.1, 1.0, 10.0]",
+  "seed": "0",
+  "expected_result": "Distance, angle and the two position numbers are strongly related. Fitted on 20 matches, plain coefficients jump around and some change sign. Ridge calms them, and the Brier score on other matches hardly changes.",
+  "metrics": "Brier on other matches by penalty: 0: 0.08285, 0.01: 0.08273, 0.1: 0.08270, 1: 0.08370, 10: 0.08782",
+  "conclusion": "See D-026.",
+  "details": {
+    "correlations": {
+      "distance and angle": -0.75062,
+      "distance and back": 0.93881,
+      "distance and side": 0.43238,
+      "angle and back": -0.59253,
+      "angle and side": -0.57789,
+      "back and side": 0.12246
+    },
+    "condition_number": 367.1739,
+    "shots_per_small_sample": 495.90559,
+    "by_penalty": [
+      {
+        "penalty": 0.0,
+        "brier_on_other_matches": 0.08285,
+        "coefficients": {
+          "distance": {
+            "all_matches": 0.0405,
+            "low": -0.14339,
+            "high": 0.25827,
+            "share_above_zero": 0.644
+          },
+          "angle": {
+            "all_matches": 0.09019,
+            "low": 0.02297,
+            "high": 0.14528,
+            "share_above_zero": 0.99
+          },
+          "back": {
+            "all_matches": -0.04866,
+            "low": -0.2477,
+            "high": 0.10501,
+            "share_above_zero": 0.282
+          },
+          "side": {
+            "all_matches": -0.00365,
+            "low": -0.05547,
+            "high": 0.04418,
+            "share_above_zero": 0.48
+          }
+        }
+      },
+      {
+        "penalty": 0.01,
+        "brier_on_other_matches": 0.08273,
+        "coefficients": {
+          "distance": {
+            "all_matches": 0.01198,
+            "low": -0.06439,
+            "high": 0.1125,
+            "share_above_zero": 0.578
+          },
+          "angle": {
+            "all_matches": 0.08597,
+            "low": 0.02503,
+            "high": 0.13628,
+            "share_above_zero": 0.996
+          },
+          "back": {
+            "all_matches": -0.02499,
+            "low": -0.10687,
+            "high": 0.03501,
+            "share_above_zero": 0.232
+          },
+          "side": {
+            "all_matches": 0.00332,
+            "low": -0.02591,
+            "high": 0.02897,
+            "share_above_zero": 0.6
+          }
+        }
+      },
+      {
+        "penalty": 0.1,
+        "brier_on_other_matches": 0.0827,
+        "coefficients": {
+          "distance": {
+            "all_matches": -0.00951,
+            "low": -0.02878,
+            "high": 0.01122,
+            "share_above_zero": 0.142
+          },
+          "angle": {
+            "all_matches": 0.0698,
+            "low": 0.02334,
+            "high": 0.10646,
+            "share_above_zero": 0.996
+          },
+          "back": {
+            "all_matches": -0.01313,
+            "low": -0.03242,
+            "high": 0.00251,
+            "share_above_zero": 0.048
+          },
+          "side": {
+            "all_matches": 0.00168,
+            "low": -0.01815,
+            "high": 0.0217,
+            "share_above_zero": 0.596
+          }
+        }
+      },
+      {
+        "penalty": 1.0,
+        "brier_on_other_matches": 0.0837,
+        "coefficients": {
+          "distance": {
+            "all_matches": -0.01648,
+            "low": -0.02334,
+            "high": -0.01002,
+            "share_above_zero": 0.0
+          },
+          "angle": {
+            "all_matches": 0.03253,
+            "low": 0.01514,
+            "high": 0.0478,
+            "share_above_zero": 1.0
+          },
+          "back": {
+            "all_matches": -0.01438,
+            "low": -0.02179,
+            "high": -0.00736,
+            "share_above_zero": 0.0
+          },
+          "side": {
+            "all_matches": -0.00826,
+            "low": -0.01696,
+            "high": 0.00168,
+            "share_above_zero": 0.052
+          }
+        }
+      },
+      {
+        "penalty": 10.0,
+        "brier_on_other_matches": 0.08782,
+        "coefficients": {
+          "distance": {
+            "all_matches": -0.00571,
+            "low": -0.00762,
+            "high": -0.00381,
+            "share_above_zero": 0.0
+          },
+          "angle": {
+            "all_matches": 0.00742,
+            "low": 0.00409,
+            "high": 0.01093,
+            "share_above_zero": 1.0
+          },
+          "back": {
+            "all_matches": -0.00494,
+            "low": -0.00675,
+            "high": -0.00309,
+            "share_above_zero": 0.0
+          },
+          "side": {
+            "all_matches": -0.00335,
+            "low": -0.0051,
+            "high": -0.00123,
+            "share_above_zero": 0.004
+          }
+        }
+      }
+    ]
+  }
+}

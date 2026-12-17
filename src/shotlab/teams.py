@@ -70,6 +70,7 @@ def team_matches() -> pl.DataFrame:
             pl.Series("v0", out_of_fold(x, y, goal, folds, 2.5, 100)), benchmark["statsbomb_xg"]
         )
         .with_columns((pl.col("statsbomb_xg") * (1 - pl.col("statsbomb_xg"))).alias("noise"))
+        .with_columns((pl.col("v0") * (1 - pl.col("v0"))).alias("v0_noise"))
         .with_columns(pl.col("team").replace(SAME_CLUB))
         .group_by("match_id", "team")
         .agg(
@@ -77,7 +78,7 @@ def team_matches() -> pl.DataFrame:
             pl.col("goal").sum().alias("goals"),
             pl.col("v0").sum(),
             pl.col("statsbomb_xg").sum().alias("statsbomb"),
-            pl.col("noise").sum(),
+            pl.col("noise", "v0_noise").sum(),
         )
     )
     matches = pl.read_parquet(MATCHES_PATH).filter(
@@ -94,7 +95,7 @@ def team_matches() -> pl.DataFrame:
     if table["shots"].count() != len(inside):
         raise ValueError("Some shots belong to a team that is not in the match list.")
     return table.with_columns(
-        pl.col("shots", "goals", "v0", "statsbomb", "noise").fill_null(0)
+        pl.col("shots", "goals", "v0", "statsbomb", "noise", "v0_noise").fill_null(0)
     ).sort("match_date", "match_id", "team")
 
 
@@ -325,7 +326,12 @@ def counts(table: pl.DataFrame) -> dict:
 
 
 def export(table: pl.DataFrame) -> None:
-    """Season totals per team for the Teams page: our own chances, never StatsBomb's."""
+    """Season totals per team for the Teams page: our own chances, never StatsBomb's.
+
+    If the chances were right, luck alone would give a team with C chances a variance of about
+    noise_per_chance * C goals. The page draws its band from that.
+    """
+    share = round(table["v0_noise"].sum() / table["v0"].sum(), 3)
     season = (
         table.group_by("competition", "team")
         .agg(pl.len().alias("matches"), *(pl.col(c).sum() for c in ("shots", "goals", "v0")))
@@ -335,7 +341,7 @@ def export(table: pl.DataFrame) -> None:
         {**row, "chances": round(row["chances"], 1)}
         for row in season.rename({"competition": "league", "v0": "chances"}).to_dicts()
     ]
-    content = {"season": "2015/16", "leagues": LEAGUES, "teams": rows}
+    content = {"season": "2015/16", "leagues": LEAGUES, "noise_per_chance": share, "teams": rows}
     path = ROOT / "app" / "data" / "teams.json"
     path.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8", newline="\n")
 

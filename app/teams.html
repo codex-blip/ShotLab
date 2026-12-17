@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Teams | ShotLab</title>
+  <meta name="description" content="Goals against chances for 80 teams in 2015/16, and how much could be luck.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <span class="brand">ShotLab</span>
+    <nav aria-label="Pages">
+      <a href="index.html">Shot Lab</a>
+      <a href="explore.html">Explore</a>
+      <a href="teams.html" aria-current="page">Teams</a>
+      <a href="scoreboard.html">Scoreboard</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Do better chances lead to more goals?</h1>
+    <p class="lead">Every team of four leagues, season 2015/16. Further right means better chances, higher up means more goals.
+      Pick a league, then tap a dot.</p>
+    <div class="choices" id="leagues" role="group" aria-label="League"></div>
+    <div class="chart wide" id="chart"></div>
+    <p class="plain" id="team" aria-live="polite">Tap a dot to see the team.</p>
+    <section class="finding">
+      <h2>How to read this</h2>
+      <p><strong>On the line,</strong> a team scored exactly what its chances were worth. <strong>Inside the grey band,</strong>
+        the difference could easily be luck. <strong>Outside it,</strong> luck alone is an unlikely answer: good finishing is one
+        explanation, and chances that our model misjudges are another.</p>
+      <p>Our first model only knows where each shot was taken. It sees no defenders, no goalkeeper and no headers. In these
+        leagues it also expects slightly too many goals overall, so more teams sit below the line than above it.</p>
+      <p class="note">Penalties and own goals are left out. The data is missing three matches of Ligue 1.</p>
+      <details>
+        <summary>Show all the numbers</summary>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Team</th><th>League</th><th class="figure">Shots</th><th class="figure">Goals</th>
+            <th class="figure">Expected goals</th><th class="figure">Difference</th></tr></thead>
+          <tbody id="table"></tbody>
+        </table></div>
+      </details>
+    </section>
+  </main>
+  <footer>
+    <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.
+      Code written with Claude Code: <a href="https://github.com/codex-blip/ShotLab">see the project</a>.</p>
+    <img src="img/statsbomb.png" alt="StatsBomb" width="640" height="103">
+  </footer>
+  <script type="module" src="teams.js"></script>
+</body>
+</html>

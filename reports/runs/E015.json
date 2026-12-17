@@ -1,0 +1,165 @@
+{
+  "id": "E015",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "About 0.1 goals per extra shot. On unseen matches shots explain about 10% of the ups and downs in goals, v0's chances about 15%, StatsBomb's about 30%.",
+  "features": "shots or expected goals per team and match",
+  "model": "least squares",
+  "parameters": "5 folds of whole matches",
+  "metrics": "R squared on unseen matches: shots 0.07 (0.05 to 0.09), v0 chances 0.14 (0.11 to 0.16), StatsBomb chances 0.32 (0.28 to 0.35), shots and StatsBomb chances 0.34 (0.30 to 0.37)",
+  "conclusion": "See D-023 and D-024.",
+  "details": {
+    "team_matches": 3034,
+    "average_goals": 1.17633,
+    "average_shots": 12.35597,
+    "rmse_of_always_the_average": 1.16935,
+    "lines": {
+      "shots": {
+        "intercept": 0.40246,
+        "goals_per_unit": {
+          "shots": 0.06263
+        },
+        "mae": 0.87299,
+        "rmse": 1.12721,
+        "r_squared": {
+          "value": 0.07078,
+          "low": 0.05175,
+          "high": 0.08789
+        }
+      },
+      "v0 chances": {
+        "intercept": 0.31165,
+        "goals_per_unit": {
+          "v0": 0.69309
+        },
+        "mae": 0.8472,
+        "rmse": 1.08495,
+        "r_squared": {
+          "value": 0.13915,
+          "low": 0.11256,
+          "high": 0.16309
+        }
+      },
+      "StatsBomb chances": {
+        "intercept": 0.07317,
+        "goals_per_unit": {
+          "statsbomb": 0.97482
+        },
+        "mae": 0.75668,
+        "rmse": 0.96632,
+        "r_squared": {
+          "value": 0.31711,
+          "low": 0.28152,
+          "high": 0.35101
+        }
+      },
+      "shots and StatsBomb chances": {
+        "intercept": 0.37576,
+        "goals_per_unit": {
+          "shots": -0.04425,
+          "statsbomb": 1.19053
+        },
+        "mae": 0.74526,
+        "rmse": 0.95203,
+        "r_squared": {
+          "value": 0.33716,
+          "low": 0.30047,
+          "high": 0.37262
+        }
+      }
+    },
+    "gain_in_r_squared": {
+      "v0 chances over shots": {
+        "value": 0.06837,
+        "low": 0.0528,
+        "high": 0.08355
+      },
+      "StatsBomb chances over v0 chances": {
+        "value": 0.17796,
+        "low": 0.15818,
+        "high": 0.19748
+      },
+      "shots and StatsBomb chances over StatsBomb chances": {
+        "value": 0.02005,
+        "low": 0.01151,
+        "high": 0.02902
+      }
+    },
+    "walking_downhill": {
+      "raw shots": {
+        "largest_safe_rate": 0.0056,
+        "exact_slope": 0.06263,
+        "tries": [
+          {
+            "share_of_limit": 0.01,
+            "rate": 6e-05,
+            "steps_needed": null,
+            "slope_after_5000": 0.08813
+          },
+          {
+            "share_of_limit": 0.1,
+            "rate": 0.00056,
+            "steps_needed": null,
+            "slope_after_5000": 0.07523
+          },
+          {
+            "share_of_limit": 0.5,
+            "rate": 0.0028,
+            "steps_needed": null,
+            "slope_after_5000": 0.06318
+          },
+          {
+            "share_of_limit": 0.95,
+            "rate": 0.00532,
+            "steps_needed": 3278,
+            "slope_after_5000": 0.06265
+          },
+          {
+            "share_of_limit": 1.05,
+            "rate": 0.00588,
+            "steps_needed": null,
+            "slope_after_5000": -8.292668415186536e+205
+          }
+        ]
+      },
+      "standardised shots": {
+        "largest_safe_rate": 1.0,
+        "exact_slope": 0.31286,
+        "tries": [
+          {
+            "share_of_limit": 0.01,
+            "rate": 0.01,
+            "steps_needed": 346,
+            "slope_after_5000": 0.31286
+          },
+          {
+            "share_of_limit": 0.1,
+            "rate": 0.1,
+            "steps_needed": 32,
+            "slope_after_5000": 0.31286
+          },
+          {
+            "share_of_limit": 0.5,
+            "rate": 0.5,
+            "steps_needed": 1,
+            "slope_after_5000": 0.31286
+          },
+          {
+            "share_of_limit": 0.95,
+            "rate": 0.95,
+            "steps_needed": 67,
+            "slope_after_5000": 0.31286
+          },
+          {
+            "share_of_limit": 1.05,
+            "rate": 1.05,
+            "steps_needed": null,
+            "slope_after_5000": -2.8759095413470198e+206
+          }
+        ]
+      }
+    }
+  }
+}

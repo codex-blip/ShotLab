@@ -81,13 +81,13 @@ th { color: var(--muted); font-weight: 500; font-size: 14px; }
 td.figure, th.figure { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.target td { border-top: 2px solid var(--line); }
 
-.choices { display: inline-flex; margin: 0 0 18px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 18px; }
 .choices button {
-  font: inherit; color: var(--ink); background: var(--card); border: 0; padding: 8px 16px; cursor: pointer;
+  font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  padding: 7px 14px; cursor: pointer;
 }
-.choices button + button { border-left: 1px solid var(--line); }
 .choices button[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
-.choices button:focus-visible { outline: 2px solid var(--link); outline-offset: -2px; }
+.choices button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 #zones { display: block; width: 100%; height: auto; }
 #zones .mark { fill: none; stroke: #ffffff; stroke-width: 0.3; pointer-events: none; }
@@ -120,6 +120,16 @@ tr.target td { border-top: 2px solid var(--line); }
 .chart .dot.foot { fill: var(--foot); }
 .chart .dot.head { fill: var(--head); }
 .chart .target { fill: transparent; }
+.chart.wide { max-width: none; }
+.chart .band { fill: var(--hairline); }
+.chart .even { stroke: var(--muted); stroke-width: 1.5; }
+.chart .team { fill: var(--foot); stroke: var(--page); stroke-width: 2; }
+.chart .team.quiet { fill: var(--line); }
+.chart .team.picked { fill: var(--accent); }
+.chart .target { cursor: pointer; outline: none; }
+.chart .target:focus-visible { stroke: var(--ink); stroke-width: 2; }
+.chart .name { fill: var(--ink); paint-order: stroke; stroke: var(--page); stroke-width: 3px; }
+
 .tip {
   position: absolute; width: max-content; max-width: 230px; padding: 6px 10px; border-radius: 6px;
   background: var(--ink); color: #ffffff; font-size: 13px; pointer-events: none;

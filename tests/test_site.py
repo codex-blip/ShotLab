@@ -3,14 +3,20 @@ import json
 from shotlab import site
 from shotlab.data.splits import ROOT
 
-DATA_FILES = ["data/v0.json", "data/explore.json", "data/versions.json"]
+DATA_FILES = ["data/v0.json", "data/explore.json", "data/teams.json", "data/versions.json"]
 RAW_FIELDS = ["statsbomb_xg", "freeze_frame", "end_location", "player", "match_id", "shot_id"]
 
 
 def test_the_site_has_every_file_it_needs(tmp_path):
     site.build(tmp_path / "site")
     built = tmp_path / "site"
-    for name in ["index.html", "explore.html", "scoreboard.html", "draw.js"] + DATA_FILES:
+    for name in [
+        "index.html",
+        "explore.html",
+        "teams.html",
+        "scoreboard.html",
+        "draw.js",
+    ] + DATA_FILES:
         assert (built / name).exists()
 
 

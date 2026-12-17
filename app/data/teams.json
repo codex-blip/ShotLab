@@ -1,0 +1,652 @@
+{
+ "season": "2015/16",
+ "leagues": [
+  "Premier League",
+  "La Liga",
+  "Serie A",
+  "Ligue 1"
+ ],
+ "noise_per_chance": 0.819,
+ "teams": [
+  {
+   "league": "La Liga",
+   "team": "Athletic Club",
+   "matches": 38,
+   "shots": 460,
+   "goals": 54,
+   "chances": 51.3
+  },
+  {
+   "league": "La Liga",
+   "team": "Atl\u00e9tico Madrid",
+   "matches": 38,
+   "shots": 481,
+   "goals": 61,
+   "chances": 53.1
+  },
+  {
+   "league": "La Liga",
+   "team": "Barcelona",
+   "matches": 38,
+   "shots": 585,
+   "goals": 98,
+   "chances": 69.3
+  },
+  {
+   "league": "La Liga",
+   "team": "Celta Vigo",
+   "matches": 38,
+   "shots": 441,
+   "goals": 47,
+   "chances": 42.3
+  },
+  {
+   "league": "La Liga",
+   "team": "Eibar",
+   "matches": 38,
+   "shots": 416,
+   "goals": 42,
+   "chances": 46.8
+  },
+  {
+   "league": "La Liga",
+   "team": "Espanyol",
+   "matches": 38,
+   "shots": 396,
+   "goals": 37,
+   "chances": 45.5
+  },
+  {
+   "league": "La Liga",
+   "team": "Getafe",
+   "matches": 38,
+   "shots": 434,
+   "goals": 35,
+   "chances": 42.5
+  },
+  {
+   "league": "La Liga",
+   "team": "Granada",
+   "matches": 38,
+   "shots": 427,
+   "goals": 38,
+   "chances": 38.1
+  },
+  {
+   "league": "La Liga",
+   "team": "Las Palmas",
+   "matches": 38,
+   "shots": 418,
+   "goals": 38,
+   "chances": 37.1
+  },
+  {
+   "league": "La Liga",
+   "team": "Levante UD",
+   "matches": 38,
+   "shots": 441,
+   "goals": 34,
+   "chances": 42.1
+  },
+  {
+   "league": "La Liga",
+   "team": "M\u00e1laga",
+   "matches": 38,
+   "shots": 452,
+   "goals": 35,
+   "chances": 45.8
+  },
+  {
+   "league": "La Liga",
+   "team": "RC Deportivo La Coru\u00f1a",
+   "matches": 38,
+   "shots": 456,
+   "goals": 40,
+   "chances": 40.0
+  },
+  {
+   "league": "La Liga",
+   "team": "Rayo Vallecano",
+   "matches": 38,
+   "shots": 498,
+   "goals": 50,
+   "chances": 51.3
+  },
+  {
+   "league": "La Liga",
+   "team": "Real Betis",
+   "matches": 38,
+   "shots": 401,
+   "goals": 31,
+   "chances": 42.1
+  },
+  {
+   "league": "La Liga",
+   "team": "Real Madrid",
+   "matches": 38,
+   "shots": 708,
+   "goals": 102,
+   "chances": 75.6
+  },
+  {
+   "league": "La Liga",
+   "team": "Real Sociedad",
+   "matches": 38,
+   "shots": 465,
+   "goals": 43,
+   "chances": 50.2
+  },
+  {
+   "league": "La Liga",
+   "team": "Sevilla",
+   "matches": 38,
+   "shots": 465,
+   "goals": 44,
+   "chances": 61.9
+  },
+  {
+   "league": "La Liga",
+   "team": "Sporting Gij\u00f3n",
+   "matches": 38,
+   "shots": 378,
+   "goals": 38,
+   "chances": 39.8
+  },
+  {
+   "league": "La Liga",
+   "team": "Valencia",
+   "matches": 38,
+   "shots": 405,
+   "goals": 39,
+   "chances": 43.3
+  },
+  {
+   "league": "La Liga",
+   "team": "Villarreal",
+   "matches": 38,
+   "shots": 344,
+   "goals": 39,
+   "chances": 33.7
+  },
+  {
+   "league": "Ligue 1",
+   "team": "AS Monaco",
+   "matches": 38,
+   "shots": 420,
+   "goals": 48,
+   "chances": 51.0
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Angers",
+   "matches": 38,
+   "shots": 402,
+   "goals": 36,
+   "chances": 38.1
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Bastia",
+   "matches": 37,
+   "shots": 325,
+   "goals": 30,
+   "chances": 28.5
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Bordeaux",
+   "matches": 37,
+   "shots": 428,
+   "goals": 44,
+   "chances": 45.7
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Gaz\u00e9lec Ajaccio",
+   "matches": 37,
+   "shots": 426,
+   "goals": 32,
+   "chances": 41.3
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Guingamp",
+   "matches": 38,
+   "shots": 393,
+   "goals": 44,
+   "chances": 42.7
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Lille",
+   "matches": 38,
+   "shots": 486,
+   "goals": 35,
+   "chances": 44.2
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Lorient",
+   "matches": 38,
+   "shots": 414,
+   "goals": 39,
+   "chances": 41.2
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Lyon",
+   "matches": 38,
+   "shots": 556,
+   "goals": 63,
+   "chances": 57.5
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Montpellier",
+   "matches": 38,
+   "shots": 390,
+   "goals": 44,
+   "chances": 42.6
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Nantes",
+   "matches": 38,
+   "shots": 440,
+   "goals": 30,
+   "chances": 42.1
+  },
+  {
+   "league": "Ligue 1",
+   "team": "OGC Nice",
+   "matches": 38,
+   "shots": 395,
+   "goals": 50,
+   "chances": 39.3
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Olympique de Marseille",
+   "matches": 38,
+   "shots": 481,
+   "goals": 46,
+   "chances": 50.6
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Paris Saint-Germain",
+   "matches": 37,
+   "shots": 546,
+   "goals": 93,
+   "chances": 67.1
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Rennes",
+   "matches": 38,
+   "shots": 419,
+   "goals": 46,
+   "chances": 41.2
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Saint-\u00c9tienne",
+   "matches": 37,
+   "shots": 431,
+   "goals": 36,
+   "chances": 43.5
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Stade Malherbe Caen",
+   "matches": 38,
+   "shots": 475,
+   "goals": 33,
+   "chances": 43.5
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Stade de Reims",
+   "matches": 38,
+   "shots": 437,
+   "goals": 41,
+   "chances": 45.3
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Toulouse",
+   "matches": 38,
+   "shots": 429,
+   "goals": 39,
+   "chances": 45.0
+  },
+  {
+   "league": "Ligue 1",
+   "team": "Troyes",
+   "matches": 37,
+   "shots": 430,
+   "goals": 23,
+   "chances": 33.2
+  },
+  {
+   "league": "Premier League",
+   "team": "AFC Bournemouth",
+   "matches": 38,
+   "shots": 474,
+   "goals": 40,
+   "chances": 45.8
+  },
+  {
+   "league": "Premier League",
+   "team": "Arsenal",
+   "matches": 38,
+   "shots": 581,
+   "goals": 61,
+   "chances": 70.8
+  },
+  {
+   "league": "Premier League",
+   "team": "Aston Villa",
+   "matches": 38,
+   "shots": 390,
+   "goals": 23,
+   "chances": 38.4
+  },
+  {
+   "league": "Premier League",
+   "team": "Chelsea",
+   "matches": 38,
+   "shots": 530,
+   "goals": 51,
+   "chances": 54.0
+  },
+  {
+   "league": "Premier League",
+   "team": "Crystal Palace",
+   "matches": 38,
+   "shots": 472,
+   "goals": 34,
+   "chances": 49.4
+  },
+  {
+   "league": "Premier League",
+   "team": "Everton",
+   "matches": 38,
+   "shots": 493,
+   "goals": 52,
+   "chances": 52.6
+  },
+  {
+   "league": "Premier League",
+   "team": "Leicester City",
+   "matches": 38,
+   "shots": 512,
+   "goals": 57,
+   "chances": 60.2
+  },
+  {
+   "league": "Premier League",
+   "team": "Liverpool",
+   "matches": 38,
+   "shots": 633,
+   "goals": 60,
+   "chances": 58.3
+  },
+  {
+   "league": "Premier League",
+   "team": "Manchester City",
+   "matches": 38,
+   "shots": 606,
+   "goals": 66,
+   "chances": 62.5
+  },
+  {
+   "league": "Premier League",
+   "team": "Manchester United",
+   "matches": 38,
+   "shots": 428,
+   "goals": 43,
+   "chances": 41.9
+  },
+  {
+   "league": "Premier League",
+   "team": "Newcastle United",
+   "matches": 38,
+   "shots": 401,
+   "goals": 40,
+   "chances": 45.0
+  },
+  {
+   "league": "Premier League",
+   "team": "Norwich City",
+   "matches": 38,
+   "shots": 423,
+   "goals": 37,
+   "chances": 45.9
+  },
+  {
+   "league": "Premier League",
+   "team": "Southampton",
+   "matches": 38,
+   "shots": 523,
+   "goals": 54,
+   "chances": 60.3
+  },
+  {
+   "league": "Premier League",
+   "team": "Stoke City",
+   "matches": 38,
+   "shots": 420,
+   "goals": 35,
+   "chances": 39.1
+  },
+  {
+   "league": "Premier League",
+   "team": "Sunderland",
+   "matches": 38,
+   "shots": 448,
+   "goals": 41,
+   "chances": 44.3
+  },
+  {
+   "league": "Premier League",
+   "team": "Swansea City",
+   "matches": 38,
+   "shots": 443,
+   "goals": 36,
+   "chances": 44.5
+  },
+  {
+   "league": "Premier League",
+   "team": "Tottenham Hotspur",
+   "matches": 38,
+   "shots": 651,
+   "goals": 63,
+   "chances": 58.2
+  },
+  {
+   "league": "Premier League",
+   "team": "Watford",
+   "matches": 38,
+   "shots": 443,
+   "goals": 30,
+   "chances": 42.9
+  },
+  {
+   "league": "Premier League",
+   "team": "West Bromwich Albion",
+   "matches": 38,
+   "shots": 391,
+   "goals": 31,
+   "chances": 46.2
+  },
+  {
+   "league": "Premier League",
+   "team": "West Ham United",
+   "matches": 38,
+   "shots": 555,
+   "goals": 60,
+   "chances": 61.0
+  },
+  {
+   "league": "Serie A",
+   "team": "AC Milan",
+   "matches": 38,
+   "shots": 558,
+   "goals": 43,
+   "chances": 53.3
+  },
+  {
+   "league": "Serie A",
+   "team": "AS Roma",
+   "matches": 38,
+   "shots": 588,
+   "goals": 79,
+   "chances": 59.4
+  },
+  {
+   "league": "Serie A",
+   "team": "Atalanta",
+   "matches": 38,
+   "shots": 464,
+   "goals": 34,
+   "chances": 42.0
+  },
+  {
+   "league": "Serie A",
+   "team": "Bologna",
+   "matches": 38,
+   "shots": 392,
+   "goals": 31,
+   "chances": 34.0
+  },
+  {
+   "league": "Serie A",
+   "team": "Carpi",
+   "matches": 38,
+   "shots": 425,
+   "goals": 28,
+   "chances": 40.4
+  },
+  {
+   "league": "Serie A",
+   "team": "Chievo",
+   "matches": 38,
+   "shots": 423,
+   "goals": 37,
+   "chances": 40.7
+  },
+  {
+   "league": "Serie A",
+   "team": "Empoli",
+   "matches": 38,
+   "shots": 487,
+   "goals": 38,
+   "chances": 36.7
+  },
+  {
+   "league": "Serie A",
+   "team": "Fiorentina",
+   "matches": 38,
+   "shots": 573,
+   "goals": 50,
+   "chances": 49.8
+  },
+  {
+   "league": "Serie A",
+   "team": "Frosinone",
+   "matches": 38,
+   "shots": 489,
+   "goals": 31,
+   "chances": 38.8
+  },
+  {
+   "league": "Serie A",
+   "team": "Genoa",
+   "matches": 38,
+   "shots": 469,
+   "goals": 40,
+   "chances": 46.0
+  },
+  {
+   "league": "Serie A",
+   "team": "Hellas Verona",
+   "matches": 38,
+   "shots": 462,
+   "goals": 28,
+   "chances": 49.3
+  },
+  {
+   "league": "Serie A",
+   "team": "Inter Milan",
+   "matches": 38,
+   "shots": 527,
+   "goals": 47,
+   "chances": 55.5
+  },
+  {
+   "league": "Serie A",
+   "team": "Juventus",
+   "matches": 38,
+   "shots": 599,
+   "goals": 64,
+   "chances": 57.5
+  },
+  {
+   "league": "Serie A",
+   "team": "Lazio",
+   "matches": 38,
+   "shots": 509,
+   "goals": 43,
+   "chances": 48.3
+  },
+  {
+   "league": "Serie A",
+   "team": "Napoli",
+   "matches": 38,
+   "shots": 656,
+   "goals": 71,
+   "chances": 56.7
+  },
+  {
+   "league": "Serie A",
+   "team": "Palermo",
+   "matches": 38,
+   "shots": 415,
+   "goals": 36,
+   "chances": 40.4
+  },
+  {
+   "league": "Serie A",
+   "team": "Sampdoria",
+   "matches": 38,
+   "shots": 436,
+   "goals": 42,
+   "chances": 39.3
+  },
+  {
+   "league": "Serie A",
+   "team": "Sassuolo",
+   "matches": 38,
+   "shots": 488,
+   "goals": 44,
+   "chances": 44.8
+  },
+  {
+   "league": "Serie A",
+   "team": "Torino",
+   "matches": 38,
+   "shots": 467,
+   "goals": 40,
+   "chances": 45.7
+  },
+  {
+   "league": "Serie A",
+   "team": "Udinese",
+   "matches": 38,
+   "shots": 450,
+   "goals": 32,
+   "chances": 49.6
+  }
+ ]
+}

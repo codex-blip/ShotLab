@@ -1,0 +1,24 @@
+{
+  "id": "E016",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Even perfect probabilities would explain less than 40%, and miss by about 1 goal.",
+  "features": "StatsBomb xG",
+  "model": "none",
+  "parameters": "pretend that StatsBomb xG is exactly right",
+  "metrics": "best possible R squared 0.35, best possible RMSE 0.92",
+  "conclusion": "Most of what is left is luck, not a missing feature.",
+  "details": {
+    "variance_of_goals": 1.36739,
+    "variance_of_chances": 0.45947,
+    "unavoidable_variance": 0.84428,
+    "best_possible_rmse": 0.91885,
+    "best_possible_r_squared": 0.35242,
+    "statsbomb_chances_as_they_are": {
+      "rmse": 0.96595,
+      "r_squared": 0.31764
+    }
+  }
+}

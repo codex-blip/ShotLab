@@ -1,0 +1,137 @@
+{
+  "id": "E017",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "StatsBomb's chances predict the second half of the season best, shots worst. With 80 teams the differences are not certain.",
+  "features": "first-half averages per team",
+  "model": "least squares",
+  "parameters": "80 teams, 2000 redraws of teams",
+  "metrics": "correlation with second-half goals: goals 0.67 (0.42 to 0.80), shots 0.65 (0.48 to 0.76), v0 chances 0.71 (0.55 to 0.81), StatsBomb chances 0.76 (0.59 to 0.86)",
+  "conclusion": "See D-025.",
+  "details": {
+    "matches_per_half": [
+      18,
+      20
+    ],
+    "all_teams": {
+      "teams": 80,
+      "goals": {
+        "correlation": {
+          "value": 0.66862,
+          "low": 0.42147,
+          "high": 0.79813
+        }
+      },
+      "shots": {
+        "correlation": {
+          "value": 0.65427,
+          "low": 0.48226,
+          "high": 0.76107
+        },
+        "lead_over_goals": {
+          "value": -0.01435,
+          "low": -0.14844,
+          "high": 0.17562
+        }
+      },
+      "v0 chances": {
+        "correlation": {
+          "value": 0.71027,
+          "low": 0.54774,
+          "high": 0.80823
+        },
+        "lead_over_goals": {
+          "value": 0.04165,
+          "low": -0.05331,
+          "high": 0.18584
+        }
+      },
+      "StatsBomb chances": {
+        "correlation": {
+          "value": 0.76036,
+          "low": 0.5851,
+          "high": 0.85529
+        },
+        "lead_over_goals": {
+          "value": 0.09174,
+          "low": 0.00989,
+          "high": 0.21464
+        }
+      }
+    },
+    "without_giants": {
+      "left_out": [
+        "Barcelona",
+        "Real Madrid",
+        "Paris Saint-Germain"
+      ],
+      "teams": 77,
+      "goals": {
+        "correlation": {
+          "value": 0.45453,
+          "low": 0.25906,
+          "high": 0.62435
+        }
+      },
+      "shots": {
+        "correlation": {
+          "value": 0.56174,
+          "low": 0.40139,
+          "high": 0.68392
+        },
+        "lead_over_goals": {
+          "value": 0.10721,
+          "low": -0.08155,
+          "high": 0.30784
+        }
+      },
+      "v0 chances": {
+        "correlation": {
+          "value": 0.57603,
+          "low": 0.45248,
+          "high": 0.69015
+        },
+        "lead_over_goals": {
+          "value": 0.1215,
+          "low": -0.04382,
+          "high": 0.30698
+        }
+      },
+      "StatsBomb chances": {
+        "correlation": {
+          "value": 0.61862,
+          "low": 0.48999,
+          "high": 0.73178
+        },
+        "lead_over_goals": {
+          "value": 0.16409,
+          "low": 0.03241,
+          "high": 0.31778
+        }
+      }
+    },
+    "miss_on_a_team_left_out": {
+      "goals": {
+        "mae": 0.29748,
+        "rmse": 0.3805
+      },
+      "shots": {
+        "mae": 0.29963,
+        "rmse": 0.38534
+      },
+      "v0 chances": {
+        "mae": 0.28184,
+        "rmse": 0.36103
+      },
+      "StatsBomb chances": {
+        "mae": 0.25513,
+        "rmse": 0.33304
+      }
+    },
+    "miss_of_always_the_average": {
+      "rmse": 0.49384
+    }
+  }
+}

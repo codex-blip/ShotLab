@@ -1,0 +1,59 @@
+{
+  "id": "E020",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Poisson and the straight line miss by the same amount on average, but Poisson is much closer on how often a team scores 0, 1, 2 or 3 goals.",
+  "features": "StatsBomb xG per team and match",
+  "model": "Poisson regression against least squares",
+  "parameters": "5 folds of whole matches",
+  "metrics": "RMSE 0.9663 straight line, 0.9966 Poisson",
+  "conclusion": "The line gives the better average, Poisson the better chances of 0 to 4 goals.",
+  "details": {
+    "rmse": {
+      "straight_line": 0.96632,
+      "poisson": 0.99657
+    },
+    "goals_multiply_by_per_extra_chance": 1.85896,
+    "how_often": [
+      {
+        "goals": "0",
+        "really": 0.32927,
+        "line_with_bell": 0.21639,
+        "poisson": 0.35462,
+        "poisson_around_line": 0.36699
+      },
+      {
+        "goals": "1",
+        "really": 0.35531,
+        "line_with_bell": 0.33628,
+        "poisson": 0.33747,
+        "poisson_around_line": 0.31668
+      },
+      {
+        "goals": "2",
+        "really": 0.18688,
+        "line_with_bell": 0.24997,
+        "poisson": 0.18122,
+        "poisson_around_line": 0.17805
+      },
+      {
+        "goals": "3",
+        "really": 0.08635,
+        "line_with_bell": 0.09853,
+        "poisson": 0.07589,
+        "poisson_around_line": 0.08267
+      },
+      {
+        "goals": "4 or more",
+        "really": 0.04219,
+        "line_with_bell": 0.02914,
+        "poisson": 0.0508,
+        "poisson_around_line": 0.0556
+      }
+    ],
+    "bell_below_zero_goals": 0.06969,
+    "lowest_straight_line": 0.0467
+  }
+}

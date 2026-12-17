@@ -1,0 +1,45 @@
+{
+  "id": "E019",
+  "date": "2026-12-17",
+  "git_commit": "042ece9",
+  "data_version": "4b73468",
+  "features": "distance, or all four",
+  "model": "least squares",
+  "parameters": "5 folds of whole matches",
+  "seed": "0",
+  "expected_result": "More than 5% of the predicted chances are below zero, all from far out. The Brier score is a little worse than v0's 0.0821.",
+  "metrics": "below zero: 8.8% with distance, 1.4% with all four; Brier 0.08483 and 0.08192",
+  "conclusion": "Dropped for single shots, see D-027.",
+  "details": {
+    "brier_v0": 0.08208,
+    "brier_average": 0.09037,
+    "distance only": {
+      "intercept": 0.26732,
+      "coefficients": [
+        -0.00925
+      ],
+      "brier": 0.08483,
+      "share_below_zero": 0.08792,
+      "goals_called_impossible": 74,
+      "share_above_one": 0.0,
+      "lowest": -0.48123,
+      "highest": 0.26233,
+      "zero_at_metres": 28.90143
+    },
+    "all four": {
+      "intercept": -0.03747,
+      "coefficients": [
+        0.00503,
+        0.00589,
+        -0.00546,
+        -0.00063
+      ],
+      "brier": 0.08192,
+      "share_below_zero": 0.01415,
+      "goals_called_impossible": 10,
+      "share_above_one": 6e-05,
+      "lowest": -0.08238,
+      "highest": 1.04326
+    }
+  }
+}
