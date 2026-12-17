@@ -10,7 +10,11 @@ dependencies = [
 ]
 
 [dependency-groups]
-dev = ["pytest", "ruff"]
+dev = [
+    "pytest",
+    "ruff",
+    "scikit-learn>=1.10.0",
+]
 learn = ["ipykernel", "matplotlib", "nbconvert", "numpy"]
 
 [build-system]
