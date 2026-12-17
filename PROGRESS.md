@@ -1,7 +1,7 @@
 # Progress
 
-**Current step:** 2, built, tested and committed, not pushed. Step 1 is live at <https://codex-blip.github.io/ShotLab/>.
-**Next action:** answer questions, push when the owner allows it. Step 3 starts only after the owner types `next`.
+**Current step:** 2, finished and live at <https://codex-blip.github.io/ShotLab/>.
+**Next action:** answer questions. Step 3 starts only after the owner types `next`.
 
 ## Done
 
@@ -15,7 +15,6 @@
 
 | What | Needed by |
 |---|---|
-| Allow the push that publishes the Explore page | Now |
 | Register with StatsBomb at the address in their licence. They ask every user to. | Now |
 | Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008) | Any time |
 
