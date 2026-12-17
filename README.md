@@ -5,8 +5,8 @@ StatsBomb's professional model?
 
 **Live page:** <https://codex-blip.github.io/ShotLab/>
 
-**Status:** Step 3 of 15. Version v0 knows only where a shot was taken from. The Explore page shows which patterns are real,
-and the Teams page compares goals with chances. See [PROGRESS.md](PROGRESS.md).
+**Status:** Step 4 of 15. Version v2 knows the distance, the angle and how the ball is struck. On 436 matches it never saw, it
+closes 44% (37% to 52%) of the gap between a distance-only model and StatsBomb's. It is provisional until our promotion test. See [PROGRESS.md](PROGRESS.md).
 
 ## Run the checks
 
@@ -25,6 +25,7 @@ uv run python -m shotlab.models.v0
 uv run python -m shotlab.explore
 uv run python -m shotlab.teams
 uv run python -m shotlab.models.linear_shot
+uv run python -m shotlab.models.v2       # about 10 minutes
 uv run python -m shotlab.site            # then: uv run python -m http.server --directory _site
 ```
 

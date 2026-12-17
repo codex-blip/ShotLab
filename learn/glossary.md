@@ -59,3 +59,16 @@
 | Ridge (L2 penalty) | Adding a cost for large coefficients | 3 |
 | Maximum likelihood | Choosing the numbers that make the data we saw most probable | 3 |
 | Poisson distribution | The chances of 0, 1, 2... events when we know the average | 3 |
+| Logistic regression | A straight line for log-odds, bent so that the answer is always a chance between 0% and 100% | 4 |
+| Odds | Goals per miss: a chance of 20% is odds of 1 to 4, or 0.25 | 4 |
+| Log-odds | The logarithm of the odds; it can be any number, so a straight line can predict it | 4 |
+| Sigmoid | The S-shaped curve that turns log-odds back into a chance | 4 |
+| Cross-entropy | Another name for log loss | 4 |
+| Odds ratio | What a clue multiplies the odds by, with everything else the same | 4 |
+| Newton's method | Finding the bottom with big jumps, using how the valley bends | 4 |
+| Convex | Shaped like one bowl, so walking downhill cannot get stuck in a wrong valley | 4 |
+| Lasso (L1 penalty) | A cost for the size of each coefficient that can push useless ones to exactly zero | 4 |
+| Perfect separation | A clue splits goals and misses without any mistake, so the coefficient grows for ever | 4 |
+| Generalised linear model | A straight line plus a bend: linear, logistic and Poisson regression are all examples | 4 |
+| Pipeline | Preparing the data and fitting the model as one object, so nothing from new data leaks into the preparation | 4 |
+| Gap closed | How far we are from distance-only (0%) to StatsBomb (100%), in log loss | 4 |

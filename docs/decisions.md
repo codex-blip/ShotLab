@@ -19,7 +19,7 @@
 | D-015 | 1 | Grey out squares with fewer than 30 shots in the app | taken |
 | D-016 | 1 | Host a static site on GitHub Pages and compute in the browser | taken |
 | D-017 | 2 | Redraw whole matches, not shots, for every interval | taken |
-| D-018 | 2 | Body part must be in the model from v2, with its own effect of distance | taken |
+| D-018 | 2 | Body part must be in the model from v2, with its own effect of distance | taken; the distance part replaced by D-031 |
 | D-019 | 2 | Do not reweight the training data for drift; report every kind of match | taken |
 | D-020 | 2 | Rate no player's finishing before Step 11 | taken |
 | D-021 | 2 | Show seven named zones with plain counts and intervals; keep the 30-shot rule | taken |
@@ -30,6 +30,12 @@
 | D-026 | 3 | Keep related features, use a small penalty, do not read single coefficients | taken |
 | D-027 | 3 | Drop linear regression for single shots | dropped |
 | D-028 | 3 | For teams, count goals from shots only, and merge two club spellings | taken |
+| D-029 | 4 | v0 and v1 are reference points; the promotion gate starts at v2 | taken |
+| D-030 | 4 | v2 is provisional, and the app opens on v0 until v2 passes the gate | taken |
+| D-031 | 4 | Add clues one at a time; drop "after a dribble" and the separate distance effect for headers | taken |
+| D-032 | 4 | Use a small ridge penalty of 0.0001, not lasso | taken |
+| D-033 | 4 | Do not claim to beat StatsBomb on free kicks | taken |
+| D-034 | 4 | scikit-learn fits the official version, the browser repeats the sum, and a test compares them | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -262,7 +268,7 @@ In simple words: Shots from one match belong together, so we redraw matches. For
                  lot.
 
 ## D-018: Body part must be in the model from v2, with its own effect of distance
-Step: 2          Status: taken, to be tested in Step 4
+Step: 2          Status: taken; the separate effect of distance was tested in Step 4 and replaced by D-031
 Question:        Headers and feet score equally often overall. Can we ignore the difference?
 Options:         (a) ignore it; (b) one fixed penalty for headers; (c) let distance work differently for headers
 Chosen:          Use body part, and test (b) against (c) in Step 4.
@@ -355,7 +361,7 @@ Would change if: More full seasons were available. The open data has only these 
 In simple words: Good chances look like the better guide to the future, but 80 teams are too few to be sure.
 
 ## D-026: Keep related features, use a small penalty, do not read single coefficients
-Step: 3          Status: taken, to be tested again in Step 4
+Step: 3          Status: taken, tested again and confirmed in D-032
 Question:        Distance, angle and position say nearly the same thing. Is that a problem?
 Options:         (a) keep only one; (b) keep all, no penalty; (c) keep all with a small ridge penalty
 Chosen:          (c)
@@ -391,3 +397,73 @@ Cost or risk:    Totals differ from league tables. In 20 team-matches the event 
                  club name. Our check stopped the run, and we now merge the names.
 Would change if: The app shows real results in Step 11.
 In simple words: We compare goals from chances with the chances themselves.
+
+## D-029: v0 and v1 are reference points; the promotion gate starts at v2
+Step: 4          Status: taken
+Question:        The plan makes distance-only v1 the 0% mark. But v0 knows the position, so v1 could lose to it. Does v1 then fail the gate?
+Options:         (a) put v1 through the gate and reject it; (b) treat v0 and v1 as fixed marks; (c) make v0 the 0% mark
+Chosen:          (b)
+Evidence:        Run E022: v1 is worse than v0 by 0.0026 log loss (0.0016 to 0.0034) in cross-validation. Run E026: 0.0048 (0.0029 to 0.0069) on validation.
+Why not others:  (a) would reject a version that was never meant to be live. (c) would change the headline number of the plan after seeing results.
+Cost or risk:    v0 sits at 14% on the scale, so "0%" is not our very first model. The Scoreboard explains it.
+Would change if: Nothing. A ruler that moves is not a ruler.
+In simple words: One model marks the bottom of the ruler. It does not need to win.
+
+## D-030: v2 is provisional, and the app opens on v0 until v2 passes the gate
+Step: 4          Status: taken
+Question:        The version slider arrives now, the promotion gate in Step 5. What does a visitor see first?
+Options:         (a) v2 at once; (b) v0 first, with v2 on the slider and marked "provisional"; (c) hide v2
+Chosen:          (b)
+Evidence:        Judgement. v2's lead over v0 looks clear (E026: -0.0101, -0.0134 to -0.0069), but the tested gate does not exist yet.
+Why not others:  (a) breaks our own rule the first time it matters. (c) hides the work.
+Cost or risk:    For one step the page opens on a worse model.
+Would change if: v2 passes in Step 5. Then the page opens on it.
+In simple words: The new player looks better in training, but the manager has not picked the team yet.
+
+## D-031: Add clues one at a time; drop "after a dribble" and the separate distance effect for headers
+Step: 4          Status: taken; replaces the distance part of D-018
+Question:        Which simple facts about a shot belong in v2?
+Options:         Angle, header, separate distance effect for headers, direct free kick, first-time shot, counter-attack, duel won in the air, after a dribble
+Chosen:          All except the separate distance effect and the dribble. Rule, written before the run: keep a clue only if the 95% interval of its gain
+                 on matches not seen, redrawing whole matches, stays clear of zero.
+Evidence:        Run E023, log loss saved: header 0.0104, angle 0.0026, duel 0.0011, free kick 0.0010, counter 0.0008, first time 0.0004 (0.0001 to 0.0006).
+                 Dropped: distance for headers 0.00003 (-0.00006 to 0.00013), dribble -0.00001 (-0.00003 to 0.00001).
+Why not others:  Only 35 training shots are marked as coming after a dribble. And for headers, one metre costs about the same share of the odds as for feet.
+Cost or risk:    The order matters: a later clue gets credit only for what the earlier ones missed. We tried one order. The first-time clue only just passed.
+Would change if: Player positions (Step 9) take over the credit of some clues.
+In simple words: Every clue has to earn its place on matches the model has not seen. Six did, two did not.
+
+## D-032: Use a small ridge penalty of 0.0001, not lasso
+Step: 4          Status: taken; confirms D-026
+Question:        How much should large knobs cost, and which kind of penalty?
+Options:         (a) none; (b) ridge (L2); (c) lasso (L1)
+Chosen:          (b) with 0.0001, the largest value tried that costs less than 0.00001 log loss. Rule written before the run.
+Evidence:        Run E024. All matches: 0.27355 without and with it, 0.27630 with 0.01. Samples of 20 matches: 43 of 200 had no answer without a penalty.
+                 Lasso removed the dribble and a random column first, then good clues, and never scored better.
+Why not others:  (a) can fail when a clue separates goals from misses perfectly. (c) is for throwing out clues, and D-031 already did that.
+Cost or risk:    None that we can measure.
+Would change if: We had hundreds of clues. Then lasso earns its place.
+In simple words: A safety belt. We hardly feel it with 48,000 shots, and it saves us with few.
+
+## D-033: Do not claim to beat StatsBomb on free kicks
+Step: 4          Status: taken
+Question:        v2 scored better than StatsBomb on the 557 direct free kicks in validation. Real, luck or leak?
+Options:         (a) announce it; (b) investigate and report the uncertainty
+Chosen:          (b)
+Evidence:        Run E027. v2 minus StatsBomb: -0.0057 (-0.0198 to 0.0057), so it could be luck. Barcelona scored 24 of the 41 goals, and for everyone else the
+                 difference is +0.0009 (-0.0187 to 0.0146). Without Barcelona's shots in training, the free-kick odds stay at 2.56 instead of 2.60.
+Why not others:  (a) is how people fool themselves: we looked at five groups, and one looked good.
+Cost or risk:    None.
+Would change if: Many more free kicks were available.
+In simple words: When something looks too good, look again. This lead is too small to tell from luck.
+
+## D-034: scikit-learn fits the official version, the browser repeats the sum, and a test compares them
+Step: 4          Status: taken
+Question:        There are now three places that can compute a chance: our own code, scikit-learn and the app. Which one counts?
+Options:         (a) our own code everywhere; (b) a scikit-learn pipeline for training, published as a few weights; (c) a server for the app
+Chosen:          (b). Our own code stays as the proof that we understand it, and tests hold all three together.
+Evidence:        Tests: our weights are within 0.0001 of scikit-learn's, and the browser is within 0.000000001 of Python on 505 invented shots.
+Why not others:  (a) is slower to extend. (c) costs money and upkeep for a sum of eight numbers.
+Cost or risk:    A tree model (Step 6) will be more than eight numbers, so this must be looked at again.
+Would change if: A later model is too large for the browser.
+In simple words: One model, three calculators, and a test that shouts if they ever disagree.

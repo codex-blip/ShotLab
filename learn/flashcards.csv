@@ -43,3 +43,15 @@ What does ridge do?,"It adds a cost for large coefficients, so related features 
 Why not use linear regression for the chance of a goal?,"It gives values below 0%. Ours did from 29 metres on, for 8.8% of shots, and 74 of those were goals.",3
 Why Poisson for goals?,"Goals are counts. A bell curve gave 7% to fewer than zero goals.",3
 How much is one extra shot worth to a team?,About 0.06 goals. The quality of the chances says far more than the number of shots.,3
+What does logistic regression predict with its straight line?,Log-odds: ln(chance / (1 - chance)). The sigmoid then turns them into a chance.,4
+A chance is 20%. What are the odds?,"0.2 / 0.8 = 0.25, or 1 goal for every 4 misses.",4
+What is the slope of the log loss for one clue?,The average of (predicted chance - what happened) times the clue. The same form as for least squares.,4
+A clue has coefficient -1.13. What does it do to the odds?,It multiplies them by e^-1.13 = 0.32.,4
+Does 'odds times 0.32' mean the chance is 0.32 times as large?,"Only roughly, for small chances. From 23.3% a header falls to 8.9%, which is 0.38 times.",4
+Why does Newton need fewer steps than gradient descent?,It also uses how the valley bends. 8 jumps against 38 steps on standardised distance.,4
+Why does lasso create exact zeros and ridge does not?,Lasso pulls with the same force however small the knob is. Ridge's pull fades as the knob gets small.,4
+What is perfect separation?,"A clue splits goals and misses without a mistake. The knob then grows for ever, until a penalty stops it.",4
+First-time shots score more often. Why does v2 lower their odds?,They are taken from closer: 16.3 against 21.2 metres. From the same spot they are harder.,4
+How does our ridge penalty translate to scikit-learn?,alpha = 2 x shots x ridge. In older versions C = 1 / alpha.,4
+What does '44% of the gap closed' mean?,v2 covers 44% of the way in log loss from distance-only (0%) to StatsBomb (100%).,4
+v2 looked better than StatsBomb on free kicks. Why not announce it?,"The interval included zero, and it was one of five groups we looked at.",4
