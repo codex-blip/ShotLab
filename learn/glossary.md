@@ -44,3 +44,18 @@
 | Effect size | How big a difference is, not only whether it is real | 2 |
 | Regression to the mean | Extreme results tend to be followed by more normal ones | 2 |
 | Drift | New data looks different from the data the model learned from | 2 |
+| Linear regression | Predicting an amount with a starting value plus a fixed bit per feature | 3 |
+| Least squares | Choosing the line with the smallest average squared miss | 3 |
+| Coefficient | How much the prediction changes when one feature goes up by 1 | 3 |
+| Residual | What really happened minus what the model said | 3 |
+| MAE | The average size of a miss | 3 |
+| RMSE | Like MAE, but big misses count more | 3 |
+| R squared | The share of the ups and downs that the model explains | 3 |
+| Gradient descent | Finding the best numbers by taking small steps downhill | 3 |
+| Learning rate | How big those steps are | 3 |
+| Standardised feature | A feature shifted and scaled to average 0 and spread 1 | 3 |
+| Condition number | How stretched the valley is; a large one means slow steps and shaky coefficients | 3 |
+| Collinearity | Features that say nearly the same thing | 3 |
+| Ridge (L2 penalty) | Adding a cost for large coefficients | 3 |
+| Maximum likelihood | Choosing the numbers that make the data we saw most probable | 3 |
+| Poisson distribution | The chances of 0, 1, 2... events when we know the average | 3 |

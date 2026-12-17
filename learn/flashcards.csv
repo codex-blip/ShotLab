@@ -32,3 +32,14 @@ What is a p-value?,How often pure chance would look at least this convincing. It
 What is regression to the mean? Give our numbers.,"Extremes are partly luck. The best quarter of strikers went from 21.8% in their first 50 shots to 18.0% in the next 50.",2
 Two scores have intervals that almost overlap. Can one model still be clearly better?,"Yes. Compare them on the same shots. Hard matches hurt both, and that part cancels.",2
 v0's total was almost perfect. What was wrong?,"Two errors cancelled: 1.6 goals per 100 shots too many expected in tournaments, 1.7 too few in La Liga.",2
+What does least squares minimise?,The average squared miss between the line and the real values.,3
+How do you recognise the best line from its misses?,"The misses add up to zero, and misses times any feature also add up to zero.",3
+"What is the difference between MAE, RMSE and R squared?","MAE: average size of a miss. RMSE: the same with big misses counting more. R squared: share of the ups and downs explained.",3
+Is an R squared of 0.3 for goals in one match bad?,"No. Even perfect chances would stop at about 0.35, because most of the rest is luck.",3
+What happens when the learning rate is too large?,"Each step jumps over the valley, the error grows and gradient descent explodes.",3
+Why standardise features before gradient descent?,"It makes the valley rounder. For shots, our steps fell from 3,278 to 1.",3
+What does collinearity do?,"The predictions stay good, but the coefficients become unstable. ""Further away"" looked good for scoring in 64% of small samples.",3
+What does ridge do?,"It adds a cost for large coefficients, so related features share the credit.",3
+Why not use linear regression for the chance of a goal?,"It gives values below 0%. Ours did from 29 metres on, for 8.8% of shots, and 74 of those were goals.",3
+Why Poisson for goals?,"Goals are counts. A bell curve gave 7% to fewer than zero goals.",3
+How much is one extra shot worth to a team?,About 0.06 goals. The quality of the chances says far more than the number of shots.,3
