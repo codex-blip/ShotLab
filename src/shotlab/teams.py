@@ -4,7 +4,8 @@ Everything here is about teams in the four full leagues of 2015/16, all training
 goals from shots: penalties and own goals are left out, because our chances leave them out too.
 StatsBomb's xG is used to describe teams (D-023). It never reaches our own shot model.
 
-EXPECTED was written before the first run.
+EXPECTED was written before the first run. "poisson_around_line" in E020 was added after a first
+look: plain Poisson regression curved upwards too fast for teams with many chances.
 """
 
 import json
@@ -33,6 +34,8 @@ from shotlab.scratch.linear import (
 LEAGUES = ["Premier League", "La Liga", "Serie A", "Ligue 1"]
 SEASON = "2015/2016"
 FOLDS, SEED = 5, 0
+# Two clubs are spelled differently in some event files than in the match list.
+SAME_CLUB = {"Caen": "Stade Malherbe Caen", "Marseille": "Olympique de Marseille"}
 # What each line may look at. v0 and statsbomb are expected goals, added up per team and match.
 INPUTS = {
     "shots": ["shots"],
@@ -67,6 +70,7 @@ def team_matches() -> pl.DataFrame:
             pl.Series("v0", out_of_fold(x, y, goal, folds, 2.5, 100)), benchmark["statsbomb_xg"]
         )
         .with_columns((pl.col("statsbomb_xg") * (1 - pl.col("statsbomb_xg"))).alias("noise"))
+        .with_columns(pl.col("team").replace(SAME_CLUB))
         .group_by("match_id", "team")
         .agg(
             pl.len().alias("shots"),
@@ -293,23 +297,30 @@ def counts(table: pl.DataFrame) -> dict:
     rows, factorial = [], 1.0
     for goals in range(4):
         factorial *= max(goals, 1)
+
+        def poisson(average: np.ndarray, goals=goals, factorial=factorial) -> float:
+            return float((np.exp(-average) * average**goals / factorial).mean())
+
         rows.append(
             {
                 "goals": str(goals),
                 "really": float((y == goals).mean()),
-                "poisson": float((np.exp(-expected) * expected**goals / factorial).mean()),
                 "line_with_bell": float((bell(goals + 0.5) - bell(goals - 0.5)).mean()),
+                "poisson": poisson(expected),
+                "poisson_around_line": poisson(straight),
             }
         )
     last = {"goals": "4 or more", "really": float((y >= 4).mean())}
-    last["poisson"] = 1 - sum(r["poisson"] for r in rows)
     last["line_with_bell"] = float((1 - bell(3.5)).mean())
+    for name in ["poisson", "poisson_around_line"]:
+        last[name] = 1 - sum(row[name] for row in rows)
     model = poisson_regression(table.select(columns).to_numpy(), y)
     return {
         "rmse": {"straight_line": rmse(straight, y), "poisson": rmse(expected, y)},
         "goals_multiply_by_per_extra_chance": exp(model.coef[0]),
         "how_often": [*rows, last],
         "bell_below_zero_goals": float(bell(-0.5).mean()),
+        "lowest_straight_line": float(straight.min()),
     }
 
 
@@ -394,7 +405,7 @@ def main() -> None:
         parameters="5 folds of whole matches",
         metrics=f"RMSE {poisson['rmse']['straight_line']:.4f} straight line, "
         f"{poisson['rmse']['poisson']:.4f} Poisson",
-        conclusion="See the table of how often 0 to 4 goals happen.",
+        conclusion="The line gives the better average, Poisson the better chances of 0 to 4 goals.",
     )
     export(table)
 
