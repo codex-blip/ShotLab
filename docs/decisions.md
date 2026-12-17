@@ -24,6 +24,12 @@
 | D-020 | 2 | Rate no player's finishing before Step 11 | taken |
 | D-021 | 2 | Show seven named zones with plain counts and intervals; keep the 30-shot rule | taken |
 | D-022 | 2 | Do not choose features by p-value | taken |
+| D-023 | 3 | Allow StatsBomb xG to describe teams, never near the shot model | taken |
+| D-024 | 3 | Judge teams by our own chances, and draw a band for luck | taken |
+| D-025 | 3 | Do not rank teams or inputs from one season | taken |
+| D-026 | 3 | Keep related features, use a small penalty, do not read single coefficients | taken |
+| D-027 | 3 | Drop linear regression for single shots | dropped |
+| D-028 | 3 | For teams, count goals from shots only, and merge two club spellings | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -313,3 +319,75 @@ Why not others:  (a) lets noise in. (b) keeps noise out, but with 48,326 shots i
 Cost or risk:    Every candidate needs a full training run.
 Would change if: We had too many candidates to train.
 In simple words: Try enough useless things and some will look useful. So we ask whether they help on new matches.
+
+## D-023: Allow StatsBomb xG to describe teams, never near the shot model
+Step: 3          Status: taken
+Question:        Step 3.3 of the plan asks us to compare goals, shots and StatsBomb xG as predictors. Rule 3 says it is a benchmark only.
+Options:         (a) skip it; (b) use it only to describe teams; (c) use it freely
+Chosen:          (b). It is added up per team and match, and used as a comparison. The model of a single shot never sees it.
+Evidence:        Judgement. `load_shots`, the only source for shot models, does not return the field.
+Why not others:  (a) drops a question the plan asks. (c) would mean copying StatsBomb's model instead of building ours.
+Cost or risk:    StatsBomb may have learned from these matches, so its team results may be flattering.
+Would change if: The licence or the plan said otherwise.
+In simple words: We may compare teams with the professional numbers. Our own model must not learn from them.
+
+## D-024: Judge teams by our own chances, and draw a band for luck
+Step: 3          Status: taken
+Question:        What does the Teams page show?
+Options:         (a) goals against shots; (b) goals against StatsBomb's chances; (c) goals against v0's chances
+Chosen:          (c), with a band for what luck alone would give, and totals per season only.
+Evidence:        Run E015, R squared on unseen matches: shots 0.07, v0 0.14, StatsBomb 0.32. v0 beats shots by 0.068 (0.053 to 0.084).
+Why not others:  (a) explains less. (b) explains most, but would publish StatsBomb's model instead of ours.
+Cost or risk:    v0 sees only positions and expects about 6% too many goals in these leagues (3,785 against 3,569).
+Would change if: A better version of our model is promoted. The page then uses that one.
+In simple words: Chances tell us more than shots, and the grey band stops us from calling luck a talent.
+
+## D-025: Do not rank teams or inputs from one season
+Step: 3          Status: taken
+Question:        Which first-half number predicts second-half goals best, and how firmly do we say so?
+Options:         (a) announce a ranking; (b) report correlations with intervals and say what is uncertain
+Chosen:          (b)
+Evidence:        Run E017, 80 teams. StatsBomb chances 0.76, goals 0.67. Lead 0.09 (0.01 to 0.21). v0's chances and shots do not clearly beat
+                 goals. Leaving out the three giants lowers every number and keeps StatsBomb first.
+Why not others:  (a) says more than 80 teams can show. Three inputs were compared with goals, so one may clear zero by luck.
+Cost or risk:    A less exciting headline.
+Would change if: More full seasons were available. The open data has only these four leagues in full before our split date.
+In simple words: Good chances look like the better guide to the future, but 80 teams are too few to be sure.
+
+## D-026: Keep related features, use a small penalty, do not read single coefficients
+Step: 3          Status: taken, to be tested again in Step 4
+Question:        Distance, angle and position say nearly the same thing. Is that a problem?
+Options:         (a) keep only one; (b) keep all, no penalty; (c) keep all with a small ridge penalty
+Chosen:          (c)
+Evidence:        Run E018. Without a penalty, "further away" looked good for scoring in 64% of 500 fits on 20 matches. With penalty 0.1 it was
+                 14%. Brier on other matches: 0.0828 without, 0.0827 with 0.1, and 0.0837 with 1.
+Why not others:  (a) loses information: with all four the Brier score is 0.0819, with distance alone 0.0848 (E019). (b) predicts well but
+                 its coefficients mean nothing.
+Cost or risk:    One more hyperparameter. Too large a penalty hurts.
+Would change if: Step 4 finds no difference with far more matches.
+In simple words: Features that repeat each other do not spoil the prediction. They spoil the explanation.
+
+## D-027: Drop linear regression for single shots
+Step: 3          Status: dropped
+Question:        Can a straight line give the chance of a goal?
+Options:         (a) yes; (b) yes, cut off at 0% and 100%; (c) no, use a curve that stays between them
+Chosen:          (c), Step 4.
+Evidence:        Run E019. On distance alone, 8.8% of shots got a chance below 0%, and 74 of those were goals. With four features it was 1.4% and 10
+                 goals, with a Brier score of 0.0819, about the same as v0's 0.0821.
+Why not others:  (a) gives impossible answers. (b) would say exactly 0% for shots that do go in, which log loss punishes without limit.
+Cost or risk:    None. The features move on to Step 4.
+Would change if: Never, for single shots.
+In simple words: The right clues with the wrong shape: a straight line does not know that a chance cannot be below zero.
+
+## D-028: For teams, count goals from shots only, and merge two club spellings
+Step: 3          Status: taken
+Question:        Which goals belong to a team's chances?
+Options:         (a) final scores; (b) goals from shots, without penalties and own goals
+Chosen:          (b)
+Evidence:        Judgement. v0 gives no chance to penalties and own goals, so counting them would compare different things. We also never store
+                 match scores (D-009).
+Why not others:  (a) mixes in goals that no chance in our table explains.
+Cost or risk:    Totals differ from league tables. In 20 team-matches the event files say "Marseille" or "Caen" while the match list uses the full
+                 club name. Our check stopped the run, and we now merge the names.
+Would change if: The app shows real results in Step 11.
+In simple words: We compare goals from chances with the chances themselves.
