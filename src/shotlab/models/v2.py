@@ -57,6 +57,9 @@ EXPECTED = {
     "E025": "A metre further away cuts the odds by about 10%. A header has about half the odds of "
     "a foot. A counter and a first-time shot raise the odds.",
     "E026": "v2 closes 30 to 40% of the gap and clearly beats v0. v1 is worse than v0.",
+    "E027": "Written after E026, where v2 scored better than StatsBomb on direct free kicks: our "
+    "data is full of Barcelona matches. Without Barcelona's shots the free-kick odds fall from 2.6 "
+    "to about 2, and the lead over StatsBomb is within the noise.",
 }
 
 
@@ -307,6 +310,45 @@ def final_scores(shots: pl.DataFrame, chances: dict[str, np.ndarray]) -> dict:
     }
 
 
+def free_kicks(train, validation, kept, ridge, v2, statsbomb) -> dict:
+    """E027: is v2 really better than StatsBomb on direct free kicks, or is it Barcelona?"""
+    odds = {}
+    for name, shots in {
+        "all shots": train,
+        "without Barcelona's shots": train.filter(pl.col("team") != "Barcelona"),
+    }.items():
+        found = odds_with_intervals(
+            feature_matrix(shots, kept),
+            kept,
+            shots["goal"].to_numpy(),
+            shots["match_id"].to_numpy(),
+            ridge,
+        )
+        kicks = shots.filter(pl.col("shot_type") == "Free Kick")
+        odds[name] = {
+            "free_kicks": len(kicks),
+            "goals": int(kicks["goal"].sum()),
+            "odds": found["direct free kick"],
+        }
+    goal, matches = validation["goal"].to_numpy(), validation["match_id"].to_numpy()
+    kick = (validation["shot_type"] == "Free Kick").to_numpy()
+    barcelona = (validation["team"] == "Barcelona").to_numpy()
+    on_validation = {}
+    for name, rows in {
+        "all": kick,
+        "Barcelona": kick & barcelona,
+        "everyone else": kick & ~barcelona,
+    }.items():
+        on_validation[name] = {
+            "free_kicks": int(rows.sum()),
+            "goals": int(goal[rows].sum()),
+            "expected_by_v2": float(v2[rows].sum()),
+            "expected_by_statsbomb": float(statsbomb[rows].sum()),
+            "v2_minus_statsbomb": gain(v2[rows], statsbomb[rows], goal[rows], matches[rows]),
+        }
+    return {"training": odds, "validation": on_validation}
+
+
 def add_column(path, name: str, values) -> None:
     """Put one version's chances in a small CSV, replacing them if they are already there."""
     with path.open(encoding="utf-8", newline="") as handle:
@@ -342,7 +384,13 @@ def invented_chances() -> pl.DataFrame:
     )
 
 
-def export(models: dict, scores: dict, kept: list[str]) -> None:
+def export(models: dict, scores: dict, shots: pl.DataFrame) -> None:
+    """Write the weights for the app, and the new rows and columns of the score tables.
+
+    headers_within is the distance that 99% of the training headers stayed inside. Beyond it the app
+    says that the number is a guess.
+    """
+    heads = feature_matrix(shots.filter(pl.col("body_part") == "Head"), ["distance"])
     board_path = ROOT / "scoreboard" / "versions.json"
     board = json.loads(board_path.read_text(encoding="utf-8"))
     board["versions"] = [v for v in board["versions"] if v["id"] == "v0"]
@@ -357,6 +405,8 @@ def export(models: dict, scores: dict, kept: list[str]) -> None:
             ROOT / "app" / "data" / f"{version}.json",
             {
                 "version": version,
+                "shots": len(shots),
+                "headers_within": round(float(np.percentile(heads, 99)), 1),
                 "start": round(intercept, 6),
                 "weights": {n: round(float(c), 6) for n, c in zip(names, coef, strict=True)},
             },
@@ -490,8 +540,28 @@ def main() -> None:
         + f"; v2 closes {scores['versions']['v2']['gap_closed']['value']:.1%} of the gap",
         conclusion="Provisional until the gate of Step 5.",
     )
-    export(models, scores, kept)
-    for part in (found, ladder, strength, odds, scores):
+    kicks = free_kicks(shots, validation, kept, ridge, chances["v2"], chances["statsbomb"])
+    record(
+        "E027",
+        rounded(kicks, 5),
+        **common,
+        expected_result=EXPECTED["E027"],
+        features=", ".join(kept),
+        model="logistic regression (v2) and StatsBomb",
+        parameters=f"ridge {ridge}, with and without Barcelona's shots",
+        metrics="free-kick odds: "
+        + ", ".join(
+            f"{k} {v['odds']['odds_times']:.2f} ({v['odds']['low']:.2f} to {v['odds']['high']:.2f})"
+            for k, v in kicks["training"].items()
+        )
+        + "; v2 minus StatsBomb on free kicks: "
+        + ", ".join(
+            f"{k} {shown(v['v2_minus_statsbomb'])}" for k, v in kicks["validation"].items()
+        ),
+        conclusion="See D-033.",
+    )
+    export(models, scores, shots)
+    for part in (found, ladder, strength, odds, scores, kicks):
         print(json.dumps(rounded(part, 5), indent=1))
 
 
