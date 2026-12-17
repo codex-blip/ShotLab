@@ -1,0 +1,28 @@
+{
+  "id": "E022",
+  "date": "2026-12-17",
+  "git_commit": "d62dc22",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "v1 loses to v0 by about 0.003: it does not know about the angle.",
+  "features": "distance",
+  "model": "logistic regression (v1) against zones (v0)",
+  "parameters": "no penalty, 5 folds of whole matches",
+  "metrics": "cv log loss v1 0.2898, v0 0.2873, difference 0.0026 (0.0016 to 0.0034)",
+  "conclusion": "v1 is the 0% mark, not a candidate for the live page.",
+  "details": {
+    "v1": {
+      "log_loss": 0.289828,
+      "brier": 0.082935
+    },
+    "v0": {
+      "log_loss": 0.287274,
+      "brier": 0.082076
+    },
+    "v1_minus_v0": {
+      "value": 0.002555,
+      "low": 0.001603,
+      "high": 0.003428
+    }
+  }
+}

@@ -74,6 +74,14 @@ h2 { font-size: 17px; margin: 0 0 6px; }
 .panel p { margin: 0 0 8px; }
 .note { color: var(--muted); font-size: 14px; }
 
+#version { width: 100%; margin: 4px 0 0; accent-color: var(--accent); cursor: pointer; }
+.stops { display: flex; justify-content: space-between; margin-bottom: 10px; color: var(--muted); font-size: 14px; }
+.stops span { font-variant-numeric: tabular-nums; }
+.stops .chosen { color: var(--ink); font-weight: 600; }
+.tick { display: inline-flex; align-items: center; gap: 8px; margin-bottom: 8px; cursor: pointer; }
+.tick input { width: 18px; height: 18px; margin: 0; accent-color: var(--ink); }
+.tick:has(input:disabled) { color: var(--muted); cursor: default; }
+
 .table-wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; background: var(--card); }
 th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
@@ -87,6 +95,7 @@ tr.target td { border-top: 2px solid var(--line); }
   padding: 7px 14px; cursor: pointer;
 }
 .choices button[aria-pressed="true"] { background: var(--ink); color: #ffffff; }
+.choices button:disabled { color: var(--muted); background: var(--page); border-color: var(--hairline); cursor: default; }
 .choices button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
 
 #zones { display: block; width: 100%; height: auto; }

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shot Lab | ShotLab</title>
-  <meta name="description" content="Place a shooter on the pitch and see how often shots from there become goals.">
+  <meta name="description" content="Place a shooter on the pitch, choose how the ball is struck, and see the chance of a goal.">
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css">
 </head>
@@ -20,7 +20,8 @@
   </header>
   <main>
     <h1>How likely is a goal from here?</h1>
-    <p class="lead">Drag the orange dot, or tap anywhere on the pitch. You are attacking the goal at the top.</p>
+    <p class="lead">Drag the orange dot, or tap anywhere on the pitch. You are attacking the goal at the top.
+      Then slide from the first model to the newest one.</p>
     <div class="lab">
       <div>
         <svg id="pitch" viewBox="-1 -2 82 62.5" aria-label="Attacking half of a football pitch"></svg>
@@ -29,18 +30,27 @@
           <span class="few"><span class="unknown"></span>Too few shots to say</span>
         </div>
       </div>
-      <div class="panel" aria-live="polite">
-        <p class="number" id="chance">…</p>
-        <p class="plain" id="plain"></p>
+      <div class="panel">
+        <div aria-live="polite">
+          <p class="number" id="chance">…</p>
+          <p class="plain" id="plain"></p>
+        </div>
+        <section>
+          <h2 id="versionLabel">Model version</h2>
+          <input type="range" id="version" min="0" max="2" step="1" value="0" aria-labelledby="versionLabel">
+          <div class="stops" id="stops" aria-hidden="true"></div>
+          <p id="about"></p>
+        </section>
+        <section>
+          <h2 id="struckLabel">How is it struck?</h2>
+          <div class="choices" id="struck" role="group" aria-labelledby="struckLabel"></div>
+          <label class="tick"><input type="checkbox" id="counter"> On a counter-attack</label>
+          <p class="note" id="ignored"></p>
+        </section>
         <section>
           <h2>What this is based on</h2>
           <p id="evidence"></p>
-        </section>
-        <section>
-          <h2>What this version cannot see</h2>
-          <p>Version v0 knows only where the shot is taken from. Defenders, the goalkeeper, headers and the
-            shooter make no difference to it yet.</p>
-          <p class="note">Penalties are left out.</p>
+          <p class="note">No version sees defenders or the goalkeeper yet. Penalties are left out.</p>
         </section>
       </div>
     </div>

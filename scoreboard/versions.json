@@ -25,7 +25,44 @@
     0.28891,
     0.31525
    ],
-   "gap_closed": null
+   "gap_closed": 0.14271,
+   "gap_interval": [
+    0.08748,
+    0.19907
+   ]
+  },
+  {
+   "id": "v1",
+   "name": "Distance only",
+   "step": 4,
+   "status": "reference",
+   "run": "E026",
+   "log_loss": 0.30674,
+   "brier": 0.08783,
+   "interval": [
+    0.29386,
+    0.31991
+   ],
+   "gap_closed": 0.0,
+   "gap_interval": null
+  },
+  {
+   "id": "v2",
+   "name": "Distance, angle and how the shot is struck",
+   "step": 4,
+   "status": "provisional",
+   "run": "E026",
+   "log_loss": 0.29176,
+   "brier": 0.08372,
+   "interval": [
+    0.27873,
+    0.30447
+   ],
+   "gap_closed": 0.44175,
+   "gap_interval": [
+    0.36547,
+    0.52253
+   ]
   }
  ]
 }

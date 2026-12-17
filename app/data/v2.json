@@ -1,0 +1,15 @@
+{
+ "version": "v2",
+ "shots": 48326,
+ "headers_within": 16.5,
+ "start": -0.784788,
+ "weights": {
+  "distance": -0.126038,
+  "angle": 0.026508,
+  "header": -1.129938,
+  "free_kick": 0.955864,
+  "first_time": -0.218034,
+  "counter": 0.591091,
+  "aerial_won": -0.812667
+ }
+}

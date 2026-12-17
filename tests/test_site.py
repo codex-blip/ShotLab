@@ -3,7 +3,14 @@ import json
 from shotlab import site
 from shotlab.data.splits import ROOT
 
-DATA_FILES = ["data/v0.json", "data/explore.json", "data/teams.json", "data/versions.json"]
+DATA_FILES = [
+    "data/v0.json",
+    "data/v1.json",
+    "data/v2.json",
+    "data/explore.json",
+    "data/teams.json",
+    "data/versions.json",
+]
 RAW_FIELDS = ["statsbomb_xg", "freeze_frame", "end_location", "player", "match_id", "shot_id"]
 
 
@@ -50,3 +57,16 @@ def test_the_explore_page_shows_consistent_counts():
                 rate = zone[kind]["goals"] / zone[kind]["shots"]
                 assert abs(rate - zone[kind]["value"]) < 0.0001
                 assert zone[kind]["low"] <= zone[kind]["value"] <= zone[kind]["high"]
+
+
+def test_the_scoreboard_lists_every_version_the_app_offers():
+    board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
+    versions = {v["id"]: v for v in board["versions"]}
+    assert list(versions) == ["v0", "v1", "v2"]
+    assert versions["v1"]["gap_closed"] == 0
+    for version in versions.values():
+        low, high = version["interval"]
+        assert low < version["log_loss"] < high
+        lead = versions["v1"]["log_loss"] - version["log_loss"]
+        whole = versions["v1"]["log_loss"] - board["statsbomb"]["log_loss"]
+        assert abs(lead / whole - version["gap_closed"]) < 0.001

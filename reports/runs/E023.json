@@ -1,0 +1,168 @@
+{
+  "id": "E023",
+  "date": "2026-12-17",
+  "git_commit": "d62dc22",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Angle and header help most. First time, free kick and counter help a little. Winning the duel and dribbling first add nothing (dribbling has only 35 shots).",
+  "features": "distance, angle, header, header_distance, free_kick, first_time, counter, aerial_won, dribble",
+  "model": "logistic regression",
+  "parameters": "no penalty, 5 folds of whole matches, added one at a time",
+  "metrics": "change in cv log loss: angle -0.00261 (-0.00322 to -0.00201), header -0.01042 (-0.01164 to -0.00917), header_distance -0.00003 (-0.00013 to 0.00006), free_kick -0.00100 (-0.00144 to -0.00056), first_time -0.00036 (-0.00063 to -0.00009), counter -0.00077 (-0.00114 to -0.00040), aerial_won -0.00111 (-0.00153 to -0.00069), dribble 0.00001 (-0.00001 to 0.00003)",
+  "conclusion": "Kept: distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "details": {
+    "steps": [
+      {
+        "added": [
+          "angle"
+        ],
+        "log_loss": 0.287217,
+        "change": {
+          "value": -0.002612,
+          "low": -0.003221,
+          "high": -0.002007
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "header"
+        ],
+        "log_loss": 0.276793,
+        "change": {
+          "value": -0.010423,
+          "low": -0.011637,
+          "high": -0.00917
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "header_distance"
+        ],
+        "log_loss": 0.276759,
+        "change": {
+          "value": -3.4e-05,
+          "low": -0.000131,
+          "high": 6.2e-05
+        },
+        "kept": false
+      },
+      {
+        "added": [
+          "free_kick"
+        ],
+        "log_loss": 0.275792,
+        "change": {
+          "value": -0.001001,
+          "low": -0.001435,
+          "high": -0.000565
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "first_time"
+        ],
+        "log_loss": 0.275432,
+        "change": {
+          "value": -0.00036,
+          "low": -0.000627,
+          "high": -8.6e-05
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "counter"
+        ],
+        "log_loss": 0.274664,
+        "change": {
+          "value": -0.000768,
+          "low": -0.001137,
+          "high": -0.000405
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "aerial_won"
+        ],
+        "log_loss": 0.27355,
+        "change": {
+          "value": -0.001114,
+          "low": -0.001529,
+          "high": -0.000689
+        },
+        "kept": true
+      },
+      {
+        "added": [
+          "dribble"
+        ],
+        "log_loss": 0.273558,
+        "change": {
+          "value": 8e-06,
+          "low": -1.4e-05,
+          "high": 2.7e-05
+        },
+        "kept": false
+      }
+    ],
+    "kept": [
+      "distance",
+      "angle",
+      "header",
+      "free_kick",
+      "first_time",
+      "counter",
+      "aerial_won"
+    ],
+    "final": {
+      "log_loss": 0.27355,
+      "brier": 0.078203
+    },
+    "final_minus_v0": {
+      "value": -0.013723,
+      "low": -0.015296,
+      "high": -0.012151
+    },
+    "cost_of_leaving_out": {
+      "distance": {
+        "value": 0.008952,
+        "low": 0.007862,
+        "high": 0.010083
+      },
+      "angle": {
+        "value": 0.003593,
+        "low": 0.002879,
+        "high": 0.004294
+      },
+      "header": {
+        "value": 0.003642,
+        "low": 0.002892,
+        "high": 0.004406
+      },
+      "free_kick": {
+        "value": 0.000975,
+        "low": 0.000542,
+        "high": 0.001408
+      },
+      "first_time": {
+        "value": 0.000251,
+        "low": 1.2e-05,
+        "high": 0.000485
+      },
+      "counter": {
+        "value": 0.000758,
+        "low": 0.000396,
+        "high": 0.001128
+      },
+      "aerial_won": {
+        "value": 0.001114,
+        "low": 0.000689,
+        "high": 0.001529
+      }
+    }
+  }
+}

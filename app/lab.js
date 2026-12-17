@@ -1,22 +1,59 @@
 import { FEW_SHOTS, RAMP_CSS, UNKNOWN, colour, draw, drawLines } from "./draw.js";
-import { metresToGoal, square } from "./model.js";
+import { chance, metresToGoal, square } from "./model.js";
 
 const pitch = document.getElementById("pitch");
 const byId = (id) => document.getElementById(id);
 
+const VERSIONS = ["v0", "v1", "v2"];
+const ABOUT = {
+  v0: "The average goal rate of shots from this spot. It knows only the position.",
+  v1: "A curve that knows only the distance to the goal. It is our 0% mark, and a little worse than v0.",
+  v2: "A curve that also knows the angle to the goal and how the ball is struck. Provisional: it has not passed our promotion test yet.",
+};
+const STRUCK = {
+  control: { label: "Foot, after a touch" },
+  first: { label: "Foot, first time", first_time: true },
+  header: { label: "Header", header: true },
+  duel: { label: "Header won in a duel", header: true, aerial_won: true },
+  kick: { label: "Direct free kick", free_kick: true },
+};
+
 const shooter = { x: 108, y: 40 };
-let model;
+const state = { version: "v0", struck: "control", counter: false };
+let models;
+let highest;
+const squares = [];
+
+const knowsTheStrike = () => state.version === "v2";
+const inTheBox = (x, y) => x > 102 && y > 18 && y < 62;
+
+function shotFrom(x, y) {
+  const counter = state.counter && state.struck !== "kick";
+  return { x, y, ...STRUCK[state.struck], counter };
+}
+
+// Why a number should not be trusted, or nothing.
+function doubt(x, y) {
+  const { shots } = square(models.v0, x, y);
+  if (knowsTheStrike() && state.struck === "kick" && inTheBox(x, y)) {
+    return "A foul in here gives a penalty, so direct free kicks are almost never taken from this spot.";
+  }
+  if (knowsTheStrike() && STRUCK[state.struck].header && metresToGoal(x, y) > models.v2.headers_within) {
+    return `99 of 100 headers in our training matches came from closer than ${Math.round(models.v2.headers_within)} metres.`;
+  }
+  if (shots < FEW_SHOTS) {
+    return `Our training matches have ${shots === 0 ? "no shots" : `only ${shots} shot${shots === 1 ? "" : "s"}`} from this square.`;
+  }
+  return "";
+}
 
 function drawPitch() {
-  const size = model.square;
-  const highest = Math.max(...model.rates.flat());
+  const size = models.v0.square;
+  highest = Math.max(...models.v0.rates.flat());
   for (let back = 0; back < 60; back += size) {
     for (let left = 0; left < 80; left += size) {
-      const { rate, shots } = square(model, 120 - back - size / 2, left + size / 2);
-      draw(pitch, "rect", {
-        x: left, y: back, width: size + 0.05, height: size + 0.05,
-        fill: shots < FEW_SHOTS ? UNKNOWN : colour(rate, highest),
-      });
+      const rect = draw(pitch, "rect", { x: left, y: back, width: size + 0.05, height: size + 0.05 });
+      squares.push({ rect, x: 120 - back - size / 2, y: left + size / 2 });
     }
   }
   drawLines(pitch);
@@ -30,33 +67,61 @@ function drawPitch() {
   byId("ramp").style.background = RAMP_CSS;
 }
 
-function evidence(shots) {
-  const count = `${shots.toLocaleString("en")} shot${shots === 1 ? "" : "s"}`;
-  if (shots < FEW_SHOTS) {
-    return `${shots === 0 ? "No shots" : `Only ${count}`} from this square in our training matches. ` +
-      "The number mostly repeats the average of a much bigger area, so do not trust it.";
+function paint() {
+  for (const { rect, x, y } of squares) {
+    rect.setAttribute("fill", doubt(x, y) ? UNKNOWN : colour(Math.min(chance(models[state.version], shotFrom(x, y)), highest), highest));
   }
-  return `${count} from this square and its mirror image, blended with the area around it.`;
+}
+
+const percent = (p) => `${(p * 100).toFixed(p < 0.0995 ? 1 : 0)}%`;
+
+function evidence(x, y) {
+  if (state.version !== "v0") {
+    return `${models[state.version].shots.toLocaleString("en")} shots from our training matches. One curve learns from all of them, ` +
+      "so nearby spots always get similar chances.";
+  }
+  const { shots } = square(models.v0, x, y);
+  return `${shots.toLocaleString("en")} shots from this square and its mirror image, blended with the area around it.`;
 }
 
 function update() {
-  const { rate, shots } = square(model, shooter.x, shooter.y);
-  const percent = rate * 100;
-  const shown = percent < 10 ? percent.toFixed(1) : percent.toFixed(0);
-  const goals = Math.round(percent);
+  const { x, y } = shooter;
+  const p = chance(models[state.version], shotFrom(x, y));
+  const warning = doubt(x, y);
+  const goals = Math.round(p * 100);
   const group = byId("shooter");
-  group.setAttribute("transform", `translate(${shooter.y} ${120 - shooter.x})`);
+  group.setAttribute("transform", `translate(${y} ${120 - x})`);
   group.setAttribute("aria-valuemin", 0);
   group.setAttribute("aria-valuemax", 100);
-  group.setAttribute("aria-valuenow", shown);
-  group.setAttribute("aria-valuetext", `${shown} percent chance of a goal`);
-  byId("chance").textContent = `${shown}%`;
-  const weak = shots < FEW_SHOTS;
-  byId("chance").classList.toggle("weak", weak);
-  byId("plain").textContent = weak ? "A weak guess: hardly anyone shoots from here." :
-    `From ${Math.round(metresToGoal(shooter.x, shooter.y))} metres, ` +
+  group.setAttribute("aria-valuenow", (p * 100).toFixed(1));
+  group.setAttribute("aria-valuetext", `${percent(p)} chance of a goal`);
+  byId("chance").textContent = percent(p);
+  byId("chance").classList.toggle("weak", Boolean(warning));
+  byId("plain").textContent = warning ? "A weak guess: hardly anyone shoots like this from here." :
+    `From ${Math.round(metresToGoal(x, y))} metres, ` +
     (goals < 1 ? "fewer than 1 in 100 shots go in." : `about ${goals} in 100 shots go in.`);
-  byId("evidence").textContent = evidence(shots);
+  byId("evidence").textContent = warning ? `${warning} Do not trust this number.` : evidence(x, y);
+
+  byId("stops").replaceChildren(...VERSIONS.map((name) => {
+    const stop = document.createElement("span");
+    stop.textContent = `${name}: ${percent(chance(models[name], shotFrom(x, y)))}`;
+    stop.className = name === state.version ? "chosen" : "";
+    return stop;
+  }));
+}
+
+function choose() {
+  const knows = knowsTheStrike();
+  for (const button of byId("struck").children) {
+    button.disabled = !knows;
+    button.setAttribute("aria-pressed", knows && button.dataset.struck === state.struck);
+  }
+  byId("counter").disabled = !knows || state.struck === "kick";
+  byId("about").textContent = ABOUT[state.version];
+  byId("version").setAttribute("aria-valuetext", state.version);
+  byId("ignored").textContent = knows ? "" : `${state.version} cannot see this. Slide to v2 to use it.`;
+  paint();
+  update();
 }
 
 function moveTo(x, y) {
@@ -71,6 +136,7 @@ function follow(event) {
 }
 
 pitch.addEventListener("pointerdown", (event) => {
+  if (!models) return;
   pitch.setPointerCapture(event.pointerId);
   follow(event);
 });
@@ -84,12 +150,29 @@ pitch.addEventListener("keydown", (event) => {
   moveTo(shooter.x + step[0], shooter.y + step[1]);
 });
 
-try {
-  const response = await fetch("data/v0.json");
+async function load(name) {
+  const response = await fetch(`data/${name}.json`);
   if (!response.ok) throw new Error(response.status);
-  model = await response.json();
+  return response.json();
+}
+
+try {
+  const loaded = await Promise.all(VERSIONS.map(load));
+  models = Object.fromEntries(VERSIONS.map((name, i) => [name, loaded[i]]));
+  for (const [name, { label }] of Object.entries(STRUCK)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = label;
+    button.dataset.struck = name;
+    button.addEventListener("click", () => { state.struck = name; choose(); });
+    byId("struck").append(button);
+  }
+  byId("version").value = VERSIONS.indexOf(state.version); // browsers remember the old position
+  byId("counter").checked = false;
+  byId("version").addEventListener("input", (event) => { state.version = VERSIONS[event.target.value]; choose(); });
+  byId("counter").addEventListener("change", (event) => { state.counter = event.target.checked; choose(); });
   drawPitch();
-  update();
+  choose();
 } catch {
   byId("plain").textContent = "The model could not be loaded. Please reload the page.";
 }

@@ -1,0 +1,70 @@
+{
+  "id": "E027",
+  "date": "2026-12-17",
+  "git_commit": "6f50e42",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Written after E026, where v2 scored better than StatsBomb on direct free kicks: our data is full of Barcelona matches. Without Barcelona's shots the free-kick odds fall from 2.6 to about 2, and the lead over StatsBomb is within the noise.",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "model": "logistic regression (v2) and StatsBomb",
+  "parameters": "ridge 0.0001, with and without Barcelona's shots",
+  "metrics": "free-kick odds: all shots 2.60 (2.16 to 3.12), without Barcelona's shots 2.56 (2.05 to 3.06); v2 minus StatsBomb on free kicks: all -0.0057 (-0.0198 to 0.0057), Barcelona -0.0140 (-0.0359 to 0.0044), everyone else 0.0009 (-0.0187 to 0.0146)",
+  "conclusion": "See D-033.",
+  "details": {
+    "training": {
+      "all shots": {
+        "free_kicks": 2608,
+        "goals": 168,
+        "odds": {
+          "odds_times": 2.60092,
+          "low": 2.16391,
+          "high": 3.11625
+        }
+      },
+      "without Barcelona's shots": {
+        "free_kicks": 2114,
+        "goals": 126,
+        "odds": {
+          "odds_times": 2.55621,
+          "low": 2.0462,
+          "high": 3.05856
+        }
+      }
+    },
+    "validation": {
+      "all": {
+        "free_kicks": 557,
+        "goals": 41,
+        "expected_by_v2": 40.00885,
+        "expected_by_statsbomb": 25.52778,
+        "v2_minus_statsbomb": {
+          "value": -0.0057,
+          "low": -0.01982,
+          "high": 0.00568
+        }
+      },
+      "Barcelona": {
+        "free_kicks": 246,
+        "goals": 24,
+        "expected_by_v2": 18.64091,
+        "expected_by_statsbomb": 12.17047,
+        "v2_minus_statsbomb": {
+          "value": -0.01399,
+          "low": -0.03593,
+          "high": 0.00444
+        }
+      },
+      "everyone else": {
+        "free_kicks": 311,
+        "goals": 17,
+        "expected_by_v2": 21.36794,
+        "expected_by_statsbomb": 13.35731,
+        "v2_minus_statsbomb": {
+          "value": 0.00086,
+          "low": -0.01869,
+          "high": 0.01461
+        }
+      }
+    }
+  }
+}

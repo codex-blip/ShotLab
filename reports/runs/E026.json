@@ -1,0 +1,294 @@
+{
+  "id": "E026",
+  "date": "2026-12-17",
+  "git_commit": "ec9a27b",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "v2 closes 30 to 40% of the gap and clearly beats v0. v1 is worse than v0.",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "model": "v0, v1, v2 and StatsBomb",
+  "parameters": "ridge 0.0001, trained on all training matches",
+  "metrics": "validation log loss v0 0.3019, v1 0.3067, v2 0.2918, statsbomb 0.2728; v2 closes 44.2% of the gap",
+  "conclusion": "Provisional until the gate of Step 5.",
+  "details": {
+    "shots": 10798,
+    "goals": 1139,
+    "versions": {
+      "v0": {
+        "log_loss": 0.3019,
+        "brier": 0.08638,
+        "interval": [
+          0.28891,
+          0.31525
+        ],
+        "goals_expected": 1160.603,
+        "gap_closed": {
+          "value": 0.14271,
+          "low": 0.08748,
+          "high": 0.19907
+        }
+      },
+      "v1": {
+        "log_loss": 0.30674,
+        "brier": 0.08783,
+        "interval": [
+          0.29386,
+          0.31991
+        ],
+        "goals_expected": 1168.06691,
+        "gap_closed": {
+          "value": 0.0,
+          "low": 0.0,
+          "high": 0.0
+        }
+      },
+      "v2": {
+        "log_loss": 0.29176,
+        "brier": 0.08372,
+        "interval": [
+          0.27873,
+          0.30447
+        ],
+        "goals_expected": 1197.21328,
+        "gap_closed": {
+          "value": 0.44175,
+          "low": 0.36547,
+          "high": 0.52253
+        }
+      },
+      "statsbomb": {
+        "log_loss": 0.27284,
+        "brier": 0.07791,
+        "interval": [
+          0.25998,
+          0.28538
+        ],
+        "goals_expected": 1079.13817
+      }
+    },
+    "differences": {
+      "v1 minus v0": {
+        "value": 0.00484,
+        "low": 0.00286,
+        "high": 0.00693
+      },
+      "v2 minus v1": {
+        "value": -0.01498,
+        "low": -0.01805,
+        "high": -0.01195
+      },
+      "v2 minus v0": {
+        "value": -0.01014,
+        "low": -0.0134,
+        "high": -0.00691
+      },
+      "statsbomb minus v2": {
+        "value": -0.01893,
+        "low": -0.02264,
+        "high": -0.0152
+      }
+    },
+    "groups": {
+      "World Cups and Euros": {
+        "shots": 5606,
+        "goals": 507,
+        "v0": {
+          "log_loss": 0.27238,
+          "goals_expected": 598.75631,
+          "too_many_per_100": {
+            "value": 1.63675,
+            "low": 0.88381,
+            "high": 2.392
+          }
+        },
+        "v1": {
+          "log_loss": 0.27673,
+          "goals_expected": 605.47631,
+          "too_many_per_100": {
+            "value": 1.75662,
+            "low": 0.98551,
+            "high": 2.52169
+          }
+        },
+        "v2": {
+          "log_loss": 0.26466,
+          "goals_expected": 599.3744,
+          "too_many_per_100": {
+            "value": 1.64778,
+            "low": 0.87841,
+            "high": 2.37068
+          }
+        },
+        "statsbomb": {
+          "log_loss": 0.24489,
+          "goals_expected": 519.39413,
+          "too_many_per_100": {
+            "value": 0.22109,
+            "low": -0.45327,
+            "high": 0.91388
+          }
+        }
+      },
+      "Bundesliga (Leverkusen)": {
+        "shots": 908,
+        "goals": 102,
+        "v0": {
+          "log_loss": 0.31337,
+          "goals_expected": 102.38549,
+          "too_many_per_100": {
+            "value": 0.04245,
+            "low": -1.87944,
+            "high": 1.8125
+          }
+        },
+        "v1": {
+          "log_loss": 0.32195,
+          "goals_expected": 100.6189,
+          "too_many_per_100": {
+            "value": -0.1521,
+            "low": -2.14303,
+            "high": 1.67964
+          }
+        },
+        "v2": {
+          "log_loss": 0.30704,
+          "goals_expected": 101.42861,
+          "too_many_per_100": {
+            "value": -0.06293,
+            "low": -1.93263,
+            "high": 1.61144
+          }
+        },
+        "statsbomb": {
+          "log_loss": 0.28913,
+          "goals_expected": 94.2346,
+          "too_many_per_100": {
+            "value": -0.85522,
+            "low": -2.52356,
+            "high": 0.64969
+          }
+        }
+      },
+      "La Liga (Barcelona)": {
+        "shots": 4284,
+        "goals": 530,
+        "v0": {
+          "log_loss": 0.33811,
+          "goals_expected": 459.4612,
+          "too_many_per_100": {
+            "value": -1.64656,
+            "low": -2.66362,
+            "high": -0.63181
+          }
+        },
+        "v1": {
+          "log_loss": 0.34279,
+          "goals_expected": 461.97171,
+          "too_many_per_100": {
+            "value": -1.58796,
+            "low": -2.59522,
+            "high": -0.58296
+          }
+        },
+        "v2": {
+          "log_loss": 0.32399,
+          "goals_expected": 496.41028,
+          "too_many_per_100": {
+            "value": -0.78407,
+            "low": -1.74775,
+            "high": 0.1773
+          }
+        },
+        "statsbomb": {
+          "log_loss": 0.30595,
+          "goals_expected": 465.50945,
+          "too_many_per_100": {
+            "value": -1.50538,
+            "low": -2.45364,
+            "high": -0.58171
+          }
+        }
+      },
+      "headers": {
+        "shots": 1681,
+        "goals": 172,
+        "v0": {
+          "log_loss": 0.3428,
+          "goals_expected": 339.17596,
+          "too_many_per_100": {
+            "value": 9.94503,
+            "low": 8.51774,
+            "high": 11.39361
+          }
+        },
+        "v1": {
+          "log_loss": 0.35279,
+          "goals_expected": 351.9101,
+          "too_many_per_100": {
+            "value": 10.70256,
+            "low": 9.23322,
+            "high": 12.20479
+          }
+        },
+        "v2": {
+          "log_loss": 0.29765,
+          "goals_expected": 190.74279,
+          "too_many_per_100": {
+            "value": 1.11498,
+            "low": -0.30765,
+            "high": 2.52129
+          }
+        },
+        "statsbomb": {
+          "log_loss": 0.28872,
+          "goals_expected": 191.95952,
+          "too_many_per_100": {
+            "value": 1.18736,
+            "low": -0.19621,
+            "high": 2.59317
+          }
+        }
+      },
+      "direct free kicks": {
+        "shots": 557,
+        "goals": 41,
+        "v0": {
+          "log_loss": 0.27458,
+          "goals_expected": 17.67023,
+          "too_many_per_100": {
+            "value": -4.18847,
+            "low": -6.5098,
+            "high": -2.06883
+          }
+        },
+        "v1": {
+          "log_loss": 0.271,
+          "goals_expected": 16.03014,
+          "too_many_per_100": {
+            "value": -4.48292,
+            "low": -6.80258,
+            "high": -2.33916
+          }
+        },
+        "v2": {
+          "log_loss": 0.24437,
+          "goals_expected": 40.00885,
+          "too_many_per_100": {
+            "value": -0.17794,
+            "low": -2.5068,
+            "high": 1.95368
+          }
+        },
+        "statsbomb": {
+          "log_loss": 0.25007,
+          "goals_expected": 25.52778,
+          "too_many_per_100": {
+            "value": -2.77778,
+            "low": -5.07168,
+            "high": -0.65268
+          }
+        }
+      }
+    }
+  }
+}

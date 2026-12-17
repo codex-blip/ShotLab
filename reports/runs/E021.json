@@ -1,0 +1,31 @@
+{
+  "id": "E021",
+  "date": "2026-12-17",
+  "git_commit": "d62dc22",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Newton needs fewer than 10 jumps. Gradient descent needs thousands of steps on raw metres and fewer than 100 when standardised. All agree with scikit-learn within 1e-4.",
+  "features": "distance",
+  "model": "logistic regression",
+  "parameters": "Newton and gradient descent, up to 5000 steps",
+  "metrics": "Newton 8 jumps; gradient descent None steps on raw metres, 38 standardised",
+  "conclusion": "Use Newton for our own fits.",
+  "details": {
+    "newton_jumps": 8,
+    "log_loss": 0.2898095,
+    "log_odds": {
+      "start": -0.1476216,
+      "per_metre": -0.1356944
+    },
+    "raw metres": {
+      "safe_rate": 0.0102284,
+      "steps_to_the_bottom": null,
+      "left_after_5000_steps": 3.12e-05
+    },
+    "standardised": {
+      "safe_rate": 4.0,
+      "steps_to_the_bottom": 38,
+      "left_after_5000_steps": 0.0
+    }
+  }
+}

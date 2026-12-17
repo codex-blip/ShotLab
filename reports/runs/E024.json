@@ -1,0 +1,266 @@
+{
+  "id": "E024",
+  "date": "2026-12-17",
+  "git_commit": "ec9a27b",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "With 48,000 shots no penalty below 0.001 matters. L1 drops the dribble and the random column first. On 20 matches a penalty helps clearly.",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won; for the paths all candidates and a random column",
+  "model": "logistic regression with L2 or L1",
+  "parameters": "ridge in [0.0, 1e-05, 0.0001, 0.001, 0.01, 0.1], lasso in [0.0001, 0.0003, 0.001, 0.003, 0.01, 0.03]",
+  "metrics": "cv log loss by ridge: 0.0: 0.27355, 1e-05: 0.27355, 0.0001: 0.27355, 0.001: 0.27365, 0.01: 0.27630, 0.1: 0.29421",
+  "conclusion": "Ridge 0.0001 for v1 and v2.",
+  "details": {
+    "all_matches": {
+      "0.0": 0.27355,
+      "1e-05": 0.27355,
+      "0.0001": 0.273551,
+      "0.001": 0.273646,
+      "0.01": 0.276298,
+      "0.1": 0.294213
+    },
+    "chosen": 0.0001,
+    "paths": {
+      "ridge": [
+        {
+          "penalty": 0.0001,
+          "log_loss": 0.273564,
+          "zeros": [],
+          "coefficients": {
+            "distance": -1.022429,
+            "angle": 0.390599,
+            "header": -0.321033,
+            "header_distance": -0.101838,
+            "free_kick": 0.215014,
+            "first_time": -0.097688,
+            "counter": 0.121451,
+            "aerial_won": -0.227322,
+            "dribble": 0.01029,
+            "random": -0.020551
+          }
+        },
+        {
+          "penalty": 0.0003,
+          "log_loss": 0.273571,
+          "zeros": [],
+          "coefficients": {
+            "distance": -0.999822,
+            "angle": 0.39617,
+            "header": -0.307299,
+            "header_distance": -0.110986,
+            "free_kick": 0.209184,
+            "first_time": -0.093147,
+            "counter": 0.121353,
+            "aerial_won": -0.226839,
+            "dribble": 0.010281,
+            "random": -0.020531
+          }
+        },
+        {
+          "penalty": 0.001,
+          "log_loss": 0.273654,
+          "zeros": [],
+          "coefficients": {
+            "distance": -0.931108,
+            "angle": 0.41326,
+            "header": -0.27294,
+            "header_distance": -0.130256,
+            "free_kick": 0.191359,
+            "first_time": -0.079411,
+            "counter": 0.120926,
+            "aerial_won": -0.224281,
+            "dribble": 0.010268,
+            "random": -0.020427
+          }
+        },
+        {
+          "penalty": 0.003,
+          "log_loss": 0.274117,
+          "zeros": [],
+          "coefficients": {
+            "distance": -0.794118,
+            "angle": 0.443391,
+            "header": -0.220554,
+            "header_distance": -0.146726,
+            "free_kick": 0.154779,
+            "first_time": -0.050647,
+            "counter": 0.119108,
+            "aerial_won": -0.214411,
+            "dribble": 0.01022,
+            "random": -0.01996
+          }
+        },
+        {
+          "penalty": 0.01,
+          "log_loss": 0.27612,
+          "zeros": [],
+          "coefficients": {
+            "distance": -0.574454,
+            "angle": 0.45889,
+            "header": -0.148025,
+            "header_distance": -0.138858,
+            "free_kick": 0.091031,
+            "first_time": 0.002525,
+            "counter": 0.110065,
+            "aerial_won": -0.180769,
+            "dribble": 0.009597,
+            "random": -0.017901
+          }
+        },
+        {
+          "penalty": 0.03,
+          "log_loss": 0.281282,
+          "zeros": [],
+          "coefficients": {
+            "distance": -0.378537,
+            "angle": 0.397324,
+            "header": -0.081422,
+            "header_distance": -0.100497,
+            "free_kick": 0.032225,
+            "first_time": 0.048329,
+            "counter": 0.086342,
+            "aerial_won": -0.122952,
+            "dribble": 0.007409,
+            "random": -0.013433
+          }
+        }
+      ],
+      "lasso": [
+        {
+          "penalty": 0.0001,
+          "log_loss": 0.273565,
+          "zeros": [],
+          "coefficients": {
+            "distance": -1.028084,
+            "angle": 0.387845,
+            "header": -0.326093,
+            "header_distance": -0.095835,
+            "free_kick": 0.215405,
+            "first_time": -0.097062,
+            "counter": 0.120807,
+            "aerial_won": -0.226319,
+            "dribble": 0.009352,
+            "random": -0.019292
+          }
+        },
+        {
+          "penalty": 0.0003,
+          "log_loss": 0.273571,
+          "zeros": [],
+          "coefficients": {
+            "distance": -1.01571,
+            "angle": 0.388081,
+            "header": -0.320366,
+            "header_distance": -0.095026,
+            "free_kick": 0.210055,
+            "first_time": -0.091005,
+            "counter": 0.119433,
+            "aerial_won": -0.223984,
+            "dribble": 0.007386,
+            "random": -0.016763
+          }
+        },
+        {
+          "penalty": 0.001,
+          "log_loss": 0.27364,
+          "zeros": [
+            "dribble"
+          ],
+          "coefficients": {
+            "distance": -0.973109,
+            "angle": 0.388901,
+            "header": -0.300251,
+            "header_distance": -0.092474,
+            "free_kick": 0.191212,
+            "first_time": -0.069992,
+            "counter": 0.114638,
+            "aerial_won": -0.215997,
+            "dribble": 0.0,
+            "random": -0.007975
+          }
+        },
+        {
+          "penalty": 0.003,
+          "log_loss": 0.274221,
+          "zeros": [
+            "dribble",
+            "random"
+          ],
+          "coefficients": {
+            "distance": -0.856768,
+            "angle": 0.39117,
+            "header": -0.242933,
+            "header_distance": -0.086536,
+            "free_kick": 0.134479,
+            "first_time": -0.01149,
+            "counter": 0.100842,
+            "aerial_won": -0.194677,
+            "dribble": 0.0,
+            "random": -0.0
+          }
+        },
+        {
+          "penalty": 0.01,
+          "log_loss": 0.27787,
+          "zeros": [
+            "free_kick",
+            "first_time",
+            "dribble",
+            "random"
+          ],
+          "coefficients": {
+            "distance": -0.600927,
+            "angle": 0.404122,
+            "header": -0.186272,
+            "header_distance": -0.031437,
+            "free_kick": 0.0,
+            "first_time": 0.0,
+            "counter": 0.037712,
+            "aerial_won": -0.133317,
+            "dribble": 0.0,
+            "random": -0.0
+          }
+        },
+        {
+          "penalty": 0.03,
+          "log_loss": 0.293625,
+          "zeros": [
+            "header",
+            "header_distance",
+            "free_kick",
+            "first_time",
+            "counter",
+            "aerial_won",
+            "dribble",
+            "random"
+          ],
+          "coefficients": {
+            "distance": -0.154779,
+            "angle": 0.390425,
+            "header": -0.0,
+            "header_distance": -0.0,
+            "free_kick": 0.0,
+            "first_time": 0.0,
+            "counter": 0.0,
+            "aerial_won": -0.0,
+            "dribble": 0.0,
+            "random": -0.0
+          }
+        }
+      ]
+    },
+    "twenty_matches": {
+      "samples": 200,
+      "shots_per_sample": 495.905593,
+      "samples_without_an_answer_at_penalty_0": 43,
+      "log_loss_where_all_answered": {
+        "0.0": 0.281692,
+        "1e-05": 0.281677,
+        "0.0001": 0.281554,
+        "0.001": 0.280711,
+        "0.01": 0.280521,
+        "0.1": 0.296248
+      }
+    }
+  }
+}

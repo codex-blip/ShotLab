@@ -1,0 +1,9 @@
+{
+ "version": "v1",
+ "shots": 48326,
+ "headers_within": 16.5,
+ "start": -0.154936,
+ "weights": {
+  "distance": -0.135117
+ }
+}
