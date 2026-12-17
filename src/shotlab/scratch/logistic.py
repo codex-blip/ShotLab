@@ -1,7 +1,8 @@
 """Logistic regression from scratch: a straight line bent so that it stays between 0% and 100%.
 
-The line predicts log-odds, ln(p / (1 - p)), which may be any number. The sigmoid turns log-odds back
-into a probability. The best line has the smallest average log loss. No formula gives it, so we walk.
+The line predicts log-odds, ln(p / (1 - p)), which may be any number. The sigmoid turns log-odds
+back into a probability. The best line has the smallest average log loss. No formula gives it, so we
+walk.
 
 `ridge` adds ridge * (sum of coef squared) to the average log loss, `lasso` adds
 lasso * (sum of |coef|). The intercept is never punished.
@@ -97,17 +98,26 @@ def shrink(values: np.ndarray, amount: float) -> np.ndarray:
 def lasso_regression(
     X: np.ndarray, y: np.ndarray, lasso: float, steps: int = 20_000, tolerance: float = 1e-9
 ) -> Curve:
-    """Walk downhill, then shrink, again and again. The shrinking is what creates exact zeros."""
+    """Walk downhill, then shrink, again and again. The shrinking is what creates exact zeros.
+
+    Related features make a long flat valley, and plain steps crawl along it. So every step starts a
+    little further along the last move, like a rolling ball. If that leads uphill, the ball stops.
+    """
     design, y = _design(X), np.asarray(y, dtype=float)
     # The log loss never bends more than a quarter of X'X / n, so this rate is always safe.
     rate = 4 / np.linalg.eigvalsh(design.T @ design / len(design))[-1]
     weights = np.zeros(design.shape[1])
     weights[0] = np.log(y.mean() / (1 - y.mean()))
+    ahead, speed = weights, 1.0
     for _ in range(steps):
-        new = weights - rate * slope(weights, design, y)
+        new = ahead - rate * slope(ahead, design, y)
         new[1:] = shrink(new[1:], rate * lasso)
-        moved = np.abs(new - weights).max()
-        weights = new
-        if moved < tolerance:
+        step_back = np.abs(new - ahead).max()
+        if (ahead - new) @ (new - weights) > 0:
+            speed = 1.0
+        faster = (1 + np.sqrt(1 + 4 * speed**2)) / 2
+        ahead = new + (speed - 1) / faster * (new - weights)
+        weights, speed = new, faster
+        if step_back < tolerance:
             return Curve(float(weights[0]), weights[1:])
     raise RuntimeError("The lasso did not settle.")
