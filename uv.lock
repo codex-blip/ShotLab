@@ -1163,13 +1163,13 @@ default-groups = ["dev", "learn"]
 dependencies = [
     { name = "numpy" },
     { name = "polars" },
+    { name = "scikit-learn" },
 ]
 
 [package.dev-dependencies]
 dev = [
     { name = "pytest" },
     { name = "ruff" },
-    { name = "scikit-learn" },
 ]
 learn = [
     { name = "ipykernel" },
@@ -1182,13 +1182,13 @@ learn = [
 requires-dist = [
     { name = "numpy", specifier = ">=2.5.5" },
     { name = "polars", specifier = ">=2.2.0" },
+    { name = "scikit-learn", specifier = ">=1.10.0" },
 ]
 
 [package.metadata.requires-dev]
 dev = [
     { name = "pytest" },
     { name = "ruff" },
-    { name = "scikit-learn", specifier = ">=1.10.0" },
 ]
 learn = [
     { name = "ipykernel" },
