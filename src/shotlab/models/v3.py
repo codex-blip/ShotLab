@@ -13,11 +13,12 @@ import numpy as np
 import polars as pl
 from sklearn.ensemble import RandomForestClassifier
 
-from shotlab.data.download import DATA_DIR
+from shotlab.data.download import DATA_DIR, MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_shots
 from shotlab.data.splits import ROOT
+from shotlab.evaluation.bootstrap import mean_interval
 from shotlab.evaluation.gate import gate
-from shotlab.evaluation.metrics import brier, log_loss, roc_auc
+from shotlab.evaluation.metrics import brier, log_loss, losses, roc_auc
 from shotlab.evaluation.tracking import record
 from shotlab.explore import rounded
 from shotlab.features.shot import feature_matrix
@@ -33,6 +34,11 @@ SETTINGS = CHOSEN["details"]["forest_settings"]
 EXPECTED = (
     "The published forest gives the same chance as scikit-learn to within 0.000001 for every "
     "validation shot, and passes the gate against v2 with the same numbers as E036."
+)
+
+EXPECTED_GROUPS = (
+    "v3 is no worse than v2 in any kind of match; most intervals include zero, because each group "
+    "is a slice of an already small gain."
 )
 
 
@@ -109,6 +115,36 @@ def export(model: RandomForestClassifier, shots: int) -> dict:
     return content
 
 
+def by_group(shots: pl.DataFrame, p: np.ndarray, v2: np.ndarray) -> dict:
+    """D-038: the gate's difference, v3 minus v2, inside each kind of match and shot."""
+    goal, matches = shots["goal"].to_numpy(), shots["match_id"].to_numpy()
+    competition = shots.join(
+        pl.read_parquet(MATCHES_PATH).select("match_id", "competition"),
+        on="match_id",
+        how="left",
+        maintain_order="left",
+    )["competition"].to_numpy()
+    la_liga, leverkusen = competition == "La Liga", competition == "1. Bundesliga"
+    groups = {
+        "World Cups and Euros": ~la_liga & ~leverkusen,
+        "Bundesliga (Leverkusen)": leverkusen,
+        "La Liga (Barcelona)": la_liga,
+        "headers": (shots["body_part"] == "Head").to_numpy(),
+        "direct free kicks": (shots["shot_type"] == "Free Kick").to_numpy(),
+    }
+    difference = losses(p, goal) - losses(v2, goal)
+    return {
+        name: {
+            "shots": int(rows.sum()),
+            "v3_minus_v2": mean_interval(difference[rows], matches[rows]),
+            "goals_expected_v3": float(p[rows].sum()),
+            "goals_expected_v2": float(v2[rows].sum()),
+            "goals_scored": int(goal[rows].sum()),
+        }
+        for name, rows in groups.items()
+    }
+
+
 def update_board(scores: dict, verdict: dict) -> None:
     path = ROOT / "scoreboard" / "versions.json"
     board = json.loads(path.read_text(encoding="utf-8"))
@@ -173,6 +209,23 @@ def main() -> None:
         conclusion="See D-041 and D-042.",
     )
     update_board(scores, verdict)
+    groups = by_group(validation, p, chances["v2"])
+    record(
+        "E038",
+        rounded(groups, 6),
+        seed=str(SEED),
+        features=", ".join(FEATURES),
+        expected_result=EXPECTED_GROUPS,
+        model="v3 against v2, as published",
+        parameters="validation matches, split by competition and kind of shot; intervals by match",
+        metrics="v3 minus v2: "
+        + ", ".join(
+            f"{n} {g['v3_minus_v2']['value']:.4f} "
+            f"({g['v3_minus_v2']['low']:.4f} to {g['v3_minus_v2']['high']:.4f})"
+            for n, g in groups.items()
+        ),
+        conclusion="See D-041.",
+    )
     real = pl.read_parquet(DATA_DIR / "three-chances.parquet")
     add_column(ROOT / "reports" / "three-chances.csv", "v3", forest_chances(published, real))
     guesses = forest_chances(published, invented_chances())
