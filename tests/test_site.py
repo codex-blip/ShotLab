@@ -70,3 +70,20 @@ def test_the_scoreboard_lists_every_version_the_app_offers():
         lead = versions["v1"]["log_loss"] - version["log_loss"]
         whole = versions["v1"]["log_loss"] - board["statsbomb"]["log_loss"]
         assert abs(lead / whole - version["gap_closed"]) < 0.001
+
+
+def test_the_chart_is_drawn_from_the_saved_results(tmp_path):
+    site.build(tmp_path / "site")
+    svg = (tmp_path / "site" / "img" / "progress.svg").read_text(encoding="utf-8")
+    board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
+    assert svg.count("<circle") == len(board["versions"])
+    for version in board["versions"]:
+        assert f"{version['gap_closed']:.0%}" in svg
+
+
+def test_a_version_is_live_only_if_it_passed_the_gate():
+    board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
+    for version in board["versions"]:
+        if version["status"] == "promoted":
+            gate = version["gate"]
+            assert gate["passed"] and gate["difference"]["high"] < 0

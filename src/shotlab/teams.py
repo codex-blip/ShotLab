@@ -22,6 +22,7 @@ from shotlab.evaluation.folds import match_folds
 from shotlab.evaluation.metrics import mae, r_squared, rmse
 from shotlab.evaluation.tracking import record
 from shotlab.explore import rounded
+from shotlab.features.shot import feature_matrix
 from shotlab.models.v0 import out_of_fold
 from shotlab.scratch.linear import (
     gradient_descent,
@@ -29,6 +30,13 @@ from shotlab.scratch.linear import (
     least_squares,
     poisson_regression,
     standardise,
+)
+from shotlab.scratch.logistic import newton
+
+# The Teams page shows the live version (D-024). Its features are read from the published model.
+LIVE = "v2"
+LIVE_FEATURES = list(
+    json.loads((ROOT / "app" / "data" / f"{LIVE}.json").read_text(encoding="utf-8"))["weights"]
 )
 
 LEAGUES = ["Premier League", "La Liga", "Serie A", "Ligue 1"]
@@ -55,10 +63,21 @@ EXPECTED = {
 }
 
 
+def live_chances(train: pl.DataFrame, folds: np.ndarray) -> np.ndarray:
+    """The live version's chances for every training shot, from fits that never saw its match."""
+    X, goal = feature_matrix(train, LIVE_FEATURES), train["goal"].to_numpy()
+    p = np.empty(len(goal))
+    for k in range(FOLDS):
+        Z, centre, spread = standardise(X[folds != k])
+        curve, _ = newton(Z, goal[folds != k], 1e-4)
+        p[folds == k] = curve.predict((X[folds == k] - centre) / spread)
+    return p
+
+
 def team_matches() -> pl.DataFrame:
     """One row per team and match: shots, goals and expected goals. Teams without a shot get 0.
 
-    v0's expected goals come from versions of v0 that never saw the match.
+    v0's and the live version's expected goals come from fits that never saw the match.
     """
     train = load_shots("train")
     x, y, goal = (train[c].to_numpy() for c in ("x", "y", "goal"))
@@ -67,18 +86,21 @@ def team_matches() -> pl.DataFrame:
     assert benchmark["shot_id"].equals(train["shot_id"])
     sums = (
         train.with_columns(
-            pl.Series("v0", out_of_fold(x, y, goal, folds, 2.5, 100)), benchmark["statsbomb_xg"]
+            pl.Series("v0", out_of_fold(x, y, goal, folds, 2.5, 100)),
+            pl.Series("live", live_chances(train, folds)),
+            benchmark["statsbomb_xg"],
         )
         .with_columns((pl.col("statsbomb_xg") * (1 - pl.col("statsbomb_xg"))).alias("noise"))
         .with_columns((pl.col("v0") * (1 - pl.col("v0"))).alias("v0_noise"))
+        .with_columns((pl.col("live") * (1 - pl.col("live"))).alias("live_noise"))
         .with_columns(pl.col("team").replace(SAME_CLUB))
         .group_by("match_id", "team")
         .agg(
             pl.len().alias("shots"),
             pl.col("goal").sum().alias("goals"),
-            pl.col("v0").sum(),
+            pl.col("v0", "live").sum(),
             pl.col("statsbomb_xg").sum().alias("statsbomb"),
-            pl.col("noise", "v0_noise").sum(),
+            pl.col("noise", "v0_noise", "live_noise").sum(),
         )
     )
     matches = pl.read_parquet(MATCHES_PATH).filter(
@@ -95,7 +117,9 @@ def team_matches() -> pl.DataFrame:
     if table["shots"].count() != len(inside):
         raise ValueError("Some shots belong to a team that is not in the match list.")
     return table.with_columns(
-        pl.col("shots", "goals", "v0", "statsbomb", "noise", "v0_noise").fill_null(0)
+        pl.col(
+            "shots", "goals", "v0", "live", "statsbomb", "noise", "v0_noise", "live_noise"
+        ).fill_null(0)
     ).sort("match_date", "match_id", "team")
 
 
@@ -326,22 +350,30 @@ def counts(table: pl.DataFrame) -> dict:
 
 
 def export(table: pl.DataFrame) -> None:
-    """Season totals per team for the Teams page: our own chances, never StatsBomb's.
+    """Season totals per team for the Teams page: the live version's chances, never StatsBomb's.
 
     If the chances were right, luck alone would give a team with C chances a variance of about
     noise_per_chance * C goals. The page draws its band from that.
     """
-    share = round(table["v0_noise"].sum() / table["v0"].sum(), 3)
+    share = round(table["live_noise"].sum() / table["live"].sum(), 3)
     season = (
         table.group_by("competition", "team")
-        .agg(pl.len().alias("matches"), *(pl.col(c).sum() for c in ("shots", "goals", "v0")))
+        .agg(pl.len().alias("matches"), *(pl.col(c).sum() for c in ("shots", "goals", "live")))
         .sort("competition", "team")
     )
     rows = [
         {**row, "chances": round(row["chances"], 1)}
-        for row in season.rename({"competition": "league", "v0": "chances"}).to_dicts()
+        for row in season.rename({"competition": "league", "live": "chances"}).to_dicts()
     ]
-    content = {"season": "2015/16", "leagues": LEAGUES, "noise_per_chance": share, "teams": rows}
+    content = {
+        "season": "2015/16",
+        "version": LIVE,
+        "leagues": LEAGUES,
+        "noise_per_chance": share,
+        "goals": int(table["goals"].sum()),
+        "expected": round(float(table["live"].sum()), 1),
+        "teams": rows,
+    }
     path = ROOT / "app" / "data" / "teams.json"
     path.write_text(json.dumps(content, indent=1) + "\n", encoding="utf-8", newline="\n")
 
