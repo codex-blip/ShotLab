@@ -145,7 +145,7 @@ def by_group(shots: pl.DataFrame, p: np.ndarray, v2: np.ndarray) -> dict:
     }
 
 
-def update_board(scores: dict, verdict: dict) -> None:
+def update_board(scores: dict, verdict: dict, groups: dict) -> None:
     path = ROOT / "scoreboard" / "versions.json"
     board = json.loads(path.read_text(encoding="utf-8"))
     board["versions"] = [v for v in board["versions"] if v["id"] != "v3"]
@@ -164,6 +164,19 @@ def update_board(scores: dict, verdict: dict) -> None:
                 "gap_closed": share["value"],
                 "gap_interval": [share["low"], share["high"]],
                 "gate": {"against": "v2", "run": "E037", **verdict},
+                # Kinds of shot where v3 is clearly worse than v2 (E038), shown in the Lab.
+                "worse_than_v2": [
+                    {
+                        "group": name,
+                        "run": "E038",
+                        "shots": g["shots"],
+                        "scored": g["goals_scored"],
+                        "expected": g["goals_expected_v3"],
+                        "expected_by_v2": g["goals_expected_v2"],
+                    }
+                    for name, g in groups.items()
+                    if g["v3_minus_v2"]["low"] > 0
+                ],
             },
             5,
         )
@@ -208,7 +221,6 @@ def main() -> None:
         f"({d['low']:.4f} to {d['high']:.4f}), passed {verdict['passed']}",
         conclusion="See D-041 and D-042.",
     )
-    update_board(scores, verdict)
     groups = by_group(validation, p, chances["v2"])
     record(
         "E038",
@@ -226,6 +238,7 @@ def main() -> None:
         ),
         conclusion="See D-041.",
     )
+    update_board(scores, verdict, groups)
     real = pl.read_parquet(DATA_DIR / "three-chances.parquet")
     add_column(ROOT / "reports" / "three-chances.csv", "v3", forest_chances(published, real))
     guesses = forest_chances(published, invented_chances())
