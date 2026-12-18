@@ -13,6 +13,7 @@ import numpy as np
 import polars as pl
 from sklearn.ensemble import RandomForestClassifier
 
+from shotlab.data.download import DATA_DIR
 from shotlab.data.load import load_benchmark, load_shots
 from shotlab.data.splits import ROOT
 from shotlab.evaluation.gate import gate
@@ -23,7 +24,7 @@ from shotlab.features.shot import feature_matrix
 from shotlab.judge import version_chances
 from shotlab.models.forest import FEATURES, SEED, TREES
 from shotlab.models.v0 import save_json, score_interval
-from shotlab.models.v2 import gap_closed
+from shotlab.models.v2 import add_column, gap_closed, invented_chances
 
 DATA = ROOT / "app" / "data"
 CHOSEN = json.loads((ROOT / "reports" / "runs" / "E036.json").read_text(encoding="utf-8"))
@@ -172,6 +173,10 @@ def main() -> None:
         conclusion="See D-041 and D-042.",
     )
     update_board(scores, verdict)
+    real = pl.read_parquet(DATA_DIR / "three-chances.parquet")
+    add_column(ROOT / "reports" / "three-chances.csv", "v3", forest_chances(published, real))
+    guesses = forest_chances(published, invented_chances())
+    add_column(ROOT / "learn" / "guesses-vs-models.csv", "v3", guesses)
     print(json.dumps(rounded(scores, 6), indent=1), verdict)
 
 
