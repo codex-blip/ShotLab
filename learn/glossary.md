@@ -72,3 +72,19 @@
 | Generalised linear model | A straight line plus a bend: linear, logistic and Poisson regression are all examples | 4 |
 | Pipeline | Preparing the data and fitting the model as one object, so nothing from new data leaks into the preparation | 4 |
 | Gap closed | How far we are from distance-only (0%) to StatsBomb (100%), in log loss | 4 |
+| Accuracy | The share of yes/no answers that were right; useless when one answer is rare | 5 |
+| ROC AUC | The chance that a random goal got a higher number than a random miss | 5 |
+| Precision | Of the shots we picked, the share that were goals | 5 |
+| Recall | Of all goals, the share we picked | 5 |
+| Average precision | The area under the precision-recall steps; guessing scores the goal rate | 5 |
+| Reliability plot | Predicted chance against the share that went in, in groups | 5 |
+| Calibrated | When a model says 20%, about 20% go in | 5 |
+| Proper scoring rule | A score that is best, on average, when you say exactly what you believe | 5 |
+| Promotion gate | Our rule for letting a new version go live: better on the same shots, with the whole interval | 5 |
+| Paired comparison | Comparing two models shot by shot on the same data, so shared noise cancels | 5 |
+| Bias | How far a model's average answer is from the truth | 5 |
+| Variance | How much a model's answer jumps between training sets | 5 |
+| Learning curve | Score on unseen data against the amount of training data | 5 |
+| Validation curve | Score on unseen data against one setting of the model | 5 |
+| Nested cross-validation | Choosing settings inside each outer fold, so the final score is not flattered by the choosing | 5 |
+| Double descent | Error falling again when a model has far more knobs than data points | 5 |

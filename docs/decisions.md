@@ -4,7 +4,7 @@
 |---|---|---|---|
 | D-001 | 0 | Predict the goal probability of a single shot | taken |
 | D-002 | 0 | Use StatsBomb Open Data | taken |
-| D-003 | 0 | Expect log loss to be the main metric, confirm in Step 5 | taken |
+| D-003 | 0 | Expect log loss to be the main metric, confirm in Step 5 | taken; confirmed by D-035 |
 | D-004 | 0 | Leave out penalties | taken |
 | D-005 | 0 | Use Python 3.13, not the machine's default 3.15 | taken |
 | D-006 | 0 | Invent the ten guess chances and give them full coordinates | taken |
@@ -36,6 +36,10 @@
 | D-032 | 4 | Use a small ridge penalty of 0.0001, not lasso | taken |
 | D-033 | 4 | Do not claim to beat StatsBomb on free kicks | taken |
 | D-034 | 4 | scikit-learn fits the official version, the browser repeats the sum, and a test compares them | taken |
+| D-035 | 5 | Log loss decides; accuracy is not used; AUC and Brier are reported | taken; confirms D-003 |
+| D-036 | 5 | Promote v2; open the app on the newest promoted version; Teams uses it | taken |
+| D-037 | 5 | No extra bends in distance; the next gain must come from new information | taken |
+| D-038 | 5 | Run the gate on all validation matches, with a breakdown beside it | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -467,3 +471,50 @@ Why not others:  (a) is slower to extend. (c) costs money and upkeep for a sum o
 Cost or risk:    A tree model (Step 6) will be more than eight numbers, so this must be looked at again.
 Would change if: A later model is too large for the browser.
 In simple words: One model, three calculators, and a test that shouts if they ever disagree.
+
+## D-035: Log loss decides; accuracy is not used; AUC and Brier are reported
+Step: 5          Status: taken; confirms D-003
+Question:        Which score decides whether a version is better?
+Options:         (a) accuracy; (b) ROC AUC; (c) Brier score; (d) log loss
+Chosen:          (d), with AUC, Brier and average precision shown beside it.
+Evidence:        Run E028. Accuracy: never a goal 0.895, v2 0.897, StatsBomb 0.902. Stretching v2's log-odds by 2 keeps AUC at 0.764 but raises log loss
+                 from 0.292 to 0.385.
+Why not others:  (a) cannot tell a model from "never a goal". (b) ignores whether the numbers are right, and the app shows numbers. (c) is proper
+                 too, but punishes a confident miss on a rare goal much less.
+Cost or risk:    Log loss is harder to explain than Brier, and one shot given almost 0% can dominate it.
+Would change if: The app showed only a ranking, never a number.
+In simple words: We show people a number, so we score whether the number is right, not only whether the order is.
+
+## D-036: Promote v2; open the app on the newest promoted version; Teams uses it
+Step: 5          Status: taken; carries out D-030 and D-024
+Question:        v2 faced the gate against v0. What changes if it passes?
+Options:         (a) keep v0 first anyway; (b) open on the newest promoted version, and use it on the Teams page
+Chosen:          (b)
+Evidence:        Run E029: v2 minus v0 -0.0101 (-0.0134 to -0.0069), passed.
+Why not others:  (a) would make the gate meaningless.
+Cost or risk:    Teams page numbers changed: v2 expects 3,731 goals in 2015/16 against 3,569 scored, v0 expected 3,785.
+Would change if: A later version passes the gate against v2.
+In simple words: v2 earned its place, so it is the one people see first.
+
+## D-037: No extra bends in distance; the next gain must come from new information
+Step: 5          Status: taken
+Question:        Would more data or a more flexible shape help v2?
+Options:         (a) collect more matches; (b) add distance squared and higher powers; (c) leave v2 and add new kinds of information
+Chosen:          (c)
+Evidence:        Run E031. Learning curve: 312 training matches 0.2739, 1,559 matches 0.2736. Extra powers of distance save at most 0.0003 (degree 6),
+                 measured once, without an interval.
+Why not others:  (a) would hardly move the score with these features. (b) is tiny, and trees (Step 6) find bends by themselves.
+Cost or risk:    We may leave 0.0003 behind.
+Would change if: A model with more knobs, such as one with defender positions, shows a learning curve that is still falling.
+In simple words: v2 has learned what these clues can tell it. To do better it needs to see more of the pitch.
+
+## D-038: Run the gate on all validation matches, with a breakdown beside it
+Step: 5          Status: taken; settles open question 3
+Question:        206 of the 436 validation matches are Barcelona's or Leverkusen's. Should the gate use a balanced subset?
+Options:         (a) all matches; (b) leave out La Liga; (c) weight competitions equally
+Chosen:          (a), and every result is also shown per kind of match (E026, E006).
+Evidence:        Judgement. v2 beats v0 in each of the three groups (E026: 0.2647 against 0.2724, 0.3070 against 0.3134, 0.3240 against 0.3381).
+Why not others:  (b) and (c) are choices made after seeing which groups are hard, and they shrink the data.
+Cost or risk:    A version that helps only Barcelona matches could pass.
+Would change if: A version passes overall but gets worse in one group, with an interval.
+In simple words: Score everything, but always look at the parts too.

@@ -1,7 +1,7 @@
 # Progress
 
-**Current step:** 4, built, tested and committed. Steps 3 and 4 are not pushed. Step 2 is live at <https://codex-blip.github.io/ShotLab/>.
-**Next action:** answer questions, push when the owner allows it. Step 5 starts only after the owner types `next`.
+**Current step:** 5, built, tested and committed. Live at <https://codex-blip.github.io/ShotLab/>.
+**Next action:** the owner asked (2026-12-18) for Steps 5 to 15 back to back, pushing after each step, and to stop before Step 13.
 
 ## Done
 
@@ -15,12 +15,14 @@
 - **Step 4:** logistic regression, Newton, ridge and lasso from scratch, checked against scikit-learn; v1 (distance) and v2 (seven
   clues, 44% of the gap closed) as pipelines, runs E021 to E027, version slider and shot controls in the app, decisions D-029 to
   D-034, notebook and debrief.
+- **Step 5:** AUC, precision-recall and reliability from scratch, the paired match-level gate, bias and variance, learning and
+  validation curves (runs E028 to E031). v2 passed the gate and is live. Scoreboard chart drawn from saved results. Decisions D-035
+  to D-038.
 
 ## Needed from the owner
 
 | What | Needed by |
 |---|---|
-| Allow the push that publishes the Teams page and the version slider | Now |
 | Register with StatsBomb at the address in their licence. They ask every user to. | Now |
 | Optional: replace Claude's guesses in `learn/my-guesses.csv` with your own (D-008) | Any time |
 
@@ -28,13 +30,13 @@
 
 | # | Issue | Proposal | Decide by |
 |---|---|---|---|
-| 3 | 206 of 436 validation matches are Barcelona's or Leverkusen's, and La Liga has the highest log loss (E006) | Keep the gate on all matches, and show a breakdown beside it | Step 5 |
 | 4 | Ligue 1 2022/23 in the final test is 32 matches, all PSG's | Call it a PSG test in every write-up | Step 13 |
 | 5 | May Match Story show StatsBomb's xG for single shots? (licence clause 1.2.1) | Show only match totals for StatsBomb, per-shot numbers for our own model | Step 11 |
 | 7 | Step 10.4 needs separate calibration data and no split provides it | Hold out whole matches from train | Step 10 |
 
 Settled: the 35 matches without a split (D-010), the 35 from before 2000 (D-011), StatsBomb xG for teams (D-023),
-v1 as a reference point (D-029), "provisional" until the gate (D-030).
+v1 as a reference point (D-029), "provisional" until the gate (D-030),
+the gate on all validation matches (D-038).
 
 ## Notes for the next session
 
@@ -49,7 +51,8 @@ v1 as a reference point (D-029), "provisional" until the gate (D-030).
   later version.
 - Join on club names only through `SAME_CLUB` in `src/shotlab/teams.py`: Marseille and Caen are spelled two ways.
 - v2 does not fix the World Cup and Euro error (still 1.6 too many, E026), and its total is 5% too high. Watch both in Step 5.
-- If v2 passes the gate: open the app on it (`state.version` in `app/lab.js`), and use its chances on the Teams page (D-024).
+- The app opens on the newest promoted version listed in `scoreboard/versions.json`. The Teams page uses `LIVE` in `teams.py`.
+- Order of runs: `models.v0`, `models.v2`, `judge` (it promotes), then `teams`.
 - `src/shotlab/models/v2.py` takes about 10 minutes. Run `models.v0` first: it rewrites `versions.json` with v0 only.
 - scikit-learn 1.10 replaces `C` by `alpha = 1 / C`.
 - `tests/test_app_model.py` needs Node. It is skipped without it, except in CI, where it must run.

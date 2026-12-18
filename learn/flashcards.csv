@@ -55,3 +55,13 @@ First-time shots score more often. Why does v2 lower their odds?,They are taken 
 How does our ridge penalty translate to scikit-learn?,alpha = 2 x shots x ridge. In older versions C = 1 / alpha.,4
 What does '44% of the gap closed' mean?,v2 covers 44% of the way in log loss from distance-only (0%) to StatsBomb (100%).,4
 v2 looked better than StatsBomb on free kicks. Why not announce it?,"The interval included zero, and it was one of five groups we looked at.",4
+'Never a goal' is 89.5% accurate. What does that tell you?,That accuracy is useless for rare events. Every model scores about the same.,5
+What does AUC measure?,The chance that a random goal got a higher number than a random miss.,5
+How do you compute AUC without a curve?,Rank all shots. (Sum of goals' ranks - G(G+1)/2) / (goals x misses). Ties share the average rank.,5
+Can two models with the same AUC differ a lot?,Yes. Stretching v2's log-odds kept AUC at 0.764 but raised log loss from 0.292 to 0.385.,5
+What is a proper scoring rule?,One where saying exactly what you believe gives the best expected score. Log loss and Brier are proper.,5
+Why compare versions shot by shot?,"Hard matches hurt both. The paired difference removes that shared noise, so its interval is much narrower.",5
+When does a version pass our gate?,"Lower log loss on the same shots, and the whole 95% interval of the difference below zero.",5
+What is the difference between bias and variance?,Bias: wrong on average. Variance: jumps between training sets.,5
+Would more matches help v2?,"Hardly. Its learning curve is flat after about 300 matches: 0.2739 against 0.2736 with 1,559.",5
+Why does the validation set wear out?,"Every decision made by looking at it fits it a little. With enough looks, something passes by luck.",5
