@@ -1,0 +1,75 @@
+{
+  "id": "E031",
+  "date": "2026-12-18",
+  "git_commit": "39bf19a",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Log loss still falls between 70% and 100% of the training matches, but by less than 0.001. Extra bends in distance do not help v2: degree 1 or 2 is best.",
+  "features": "v2's features; for the validation curve also distance to the power 2 to 6",
+  "model": "logistic regression",
+  "parameters": "ridge 0.0001, 5 folds of whole matches, shares [0.05, 0.1, 0.2, 0.4, 0.7, 1.0]",
+  "metrics": "cv log loss by share of matches: 0.05: 0.2772, 0.1: 0.2750, 0.2: 0.2739, 0.4: 0.2737, 0.7: 0.2736, 1.0: 0.2736; by degree: 1: 0.27355, 2: 0.27355, 3: 0.27338, 4: 0.27339, 6: 0.27329",
+  "conclusion": "See D-037.",
+  "details": {
+    "learning_curve": [
+      {
+        "share": 0.05,
+        "training_matches": 78,
+        "log_loss": 0.277244,
+        "spread": 0.001808
+      },
+      {
+        "share": 0.1,
+        "training_matches": 156,
+        "log_loss": 0.274964,
+        "spread": 0.000372
+      },
+      {
+        "share": 0.2,
+        "training_matches": 312,
+        "log_loss": 0.273852,
+        "spread": 7e-05
+      },
+      {
+        "share": 0.4,
+        "training_matches": 624,
+        "log_loss": 0.273651,
+        "spread": 7.3e-05
+      },
+      {
+        "share": 0.7,
+        "training_matches": 1091,
+        "log_loss": 0.2736,
+        "spread": 2.4e-05
+      },
+      {
+        "share": 1.0,
+        "training_matches": 1559,
+        "log_loss": 0.273551,
+        "spread": 0.0
+      }
+    ],
+    "validation_curve": [
+      {
+        "degree": 1,
+        "log_loss": 0.273551
+      },
+      {
+        "degree": 2,
+        "log_loss": 0.273546
+      },
+      {
+        "degree": 3,
+        "log_loss": 0.273384
+      },
+      {
+        "degree": 4,
+        "log_loss": 0.273389
+      },
+      {
+        "degree": 6,
+        "log_loss": 0.273293
+      }
+    ]
+  }
+}

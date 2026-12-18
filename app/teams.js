@@ -10,6 +10,13 @@ const difference = (team) => team.goals - team.chances;
 // Luck alone leaves about 95% of teams inside this many goals, if the chances were right.
 const luck = (chances) => 1.96 * Math.sqrt(data.noise_per_chance * chances);
 
+function describeModel() {
+  const extra = ((data.expected / data.goals - 1) * 100).toFixed(0);
+  byId("model").textContent = `The chances come from our live model, ${data.version}. It knows where each shot was taken and how ` +
+    `the ball was struck, but it sees no defenders and no goalkeeper yet. In these leagues it expects ${extra}% more goals than ` +
+    "were scored, so more teams sit below the line than above it.";
+}
+
 function describe(team) {
   const low = Math.round(team.chances - luck(team.chances));
   const high = Math.round(team.chances + luck(team.chances));
@@ -111,6 +118,7 @@ try {
   const response = await fetch("data/teams.json");
   if (!response.ok) throw new Error(response.status);
   data = await response.json();
+  describeModel();
   for (const league of ["All", ...data.leagues]) {
     const button = document.createElement("button");
     button.type = "button";

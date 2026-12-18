@@ -1,0 +1,21 @@
+{
+  "id": "E029",
+  "date": "2026-12-18",
+  "git_commit": "39bf19a",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "v2 passes the gate against v0: the interval is entirely below zero.",
+  "features": "published versions",
+  "model": "v2 against v0",
+  "parameters": "paired log loss, 2000 redraws of whole validation matches",
+  "metrics": "v2 minus v0 -0.0101 (-0.0134 to -0.0069), passed True",
+  "conclusion": "v2 is promoted.",
+  "details": {
+    "difference": {
+      "value": -0.01014,
+      "low": -0.013401,
+      "high": -0.006903
+    },
+    "passed": true
+  }
+}

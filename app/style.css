@@ -159,3 +159,7 @@ footer {
 }
 footer p { margin: 0; flex: 1 1 320px; }
 footer img { width: 170px; height: auto; }
+
+figure.board { margin: 0 0 24px; }
+figure.board img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--hairline); border-radius: 6px; }
+figure.board figcaption { margin-top: 8px; }

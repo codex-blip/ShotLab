@@ -1,0 +1,399 @@
+{
+  "id": "E028",
+  "date": "2026-12-18",
+  "git_commit": "39bf19a",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "Never saying goal is right about 89% of the time, the same as v2 at a 50% threshold. AUC: v1 0.73, v2 0.77, StatsBomb 0.80. Stretching v2's log-odds by 2 keeps its AUC exactly and makes its log loss clearly worse.",
+  "features": "published versions",
+  "model": "never a goal, v0, v1, v2, v2 stretched and squashed, StatsBomb",
+  "parameters": "validation matches; AUC intervals from 1000 redraws of matches",
+  "metrics": "accuracy / AUC / log loss: never a goal 0.895 / 0.500 / 3.6432, v0 0.897 / 0.727 / 0.3019, v1 0.895 / 0.722 / 0.3067, v2 0.897 / 0.764 / 0.2918, statsbomb 0.902 / 0.798 / 0.2728, v2 stretched 0.897 / 0.764 / 0.3851, v2 squashed 0.897 / 0.764 / 0.3598",
+  "conclusion": "Accuracy cannot tell the versions apart, and AUC ignores calibration. Log loss stays the main score.",
+  "details": {
+    "goal_rate": 0.10548,
+    "shots": 10798,
+    "versions": {
+      "never a goal": {
+        "accuracy": 0.89452,
+        "log_loss": 3.64324,
+        "brier": 0.10548,
+        "auc": 0.5,
+        "average_precision": 0.10548,
+        "share_said_goal": 0.0
+      },
+      "v0": {
+        "accuracy": 0.89655,
+        "log_loss": 0.3019,
+        "brier": 0.08638,
+        "auc": 0.72689,
+        "average_precision": 0.26111,
+        "share_said_goal": 0.01259,
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.01515,
+            "scored": 0.025
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.02726,
+            "scored": 0.0213
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.03705,
+            "scored": 0.04352
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.0516,
+            "scored": 0.0537
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.07334,
+            "scored": 0.05741
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.11078,
+            "scored": 0.11389
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.13476,
+            "scored": 0.15278
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.14684,
+            "scored": 0.13519
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.17419,
+            "scored": 0.15941
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.30411,
+            "scored": 0.29286
+          }
+        ]
+      },
+      "v1": {
+        "accuracy": 0.89452,
+        "log_loss": 0.30674,
+        "brier": 0.08783,
+        "auc": 0.72184,
+        "average_precision": 0.26833,
+        "share_said_goal": 0.0,
+        "auc_interval": [
+          0.70566,
+          0.73777
+        ],
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.01523,
+            "scored": 0.01759
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.02818,
+            "scored": 0.03519
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.03995,
+            "scored": 0.04907
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.05489,
+            "scored": 0.04537
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.07434,
+            "scored": 0.07685
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.09777,
+            "scored": 0.11111
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.12659,
+            "scored": 0.12778
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.16201,
+            "scored": 0.13796
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.20566,
+            "scored": 0.15941
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.27738,
+            "scored": 0.29472
+          }
+        ]
+      },
+      "v2": {
+        "accuracy": 0.89702,
+        "log_loss": 0.29176,
+        "brier": 0.08372,
+        "auc": 0.76372,
+        "average_precision": 0.32049,
+        "share_said_goal": 0.0201,
+        "auc_interval": [
+          0.74882,
+          0.77879
+        ],
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.01553,
+            "scored": 0.01759
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.0291,
+            "scored": 0.03056
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.03991,
+            "scored": 0.03796
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.05221,
+            "scored": 0.03611
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.06659,
+            "scored": 0.06019
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.08385,
+            "scored": 0.07037
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.10594,
+            "scored": 0.11296
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.13658,
+            "scored": 0.15
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.19035,
+            "scored": 0.19277
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.389,
+            "scored": 0.34662
+          }
+        ]
+      },
+      "statsbomb": {
+        "accuracy": 0.90174,
+        "log_loss": 0.27284,
+        "brier": 0.07791,
+        "auc": 0.79844,
+        "average_precision": 0.40715,
+        "share_said_goal": 0.02112,
+        "auc_interval": [
+          0.78387,
+          0.8132
+        ],
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.01059,
+            "scored": 0.01667
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.02267,
+            "scored": 0.02963
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.03119,
+            "scored": 0.02315
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.04115,
+            "scored": 0.03519
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.05198,
+            "scored": 0.04352
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.06492,
+            "scored": 0.07593
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.08302,
+            "scored": 0.0963
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.11169,
+            "scored": 0.11574
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.17321,
+            "scored": 0.20204
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.40931,
+            "scored": 0.41705
+          }
+        ]
+      },
+      "v2 stretched": {
+        "accuracy": 0.89702,
+        "log_loss": 0.38508,
+        "brier": 0.09036,
+        "auc": 0.76372,
+        "average_precision": 0.32049,
+        "share_said_goal": 0.0201,
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.00028,
+            "scored": 0.01759
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.00091,
+            "scored": 0.03056
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.00174,
+            "scored": 0.03796
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.00304,
+            "scored": 0.03611
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.00509,
+            "scored": 0.06019
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.00836,
+            "scored": 0.07037
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.01394,
+            "scored": 0.11296
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.02464,
+            "scored": 0.15
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.05369,
+            "scored": 0.19277
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.30723,
+            "scored": 0.34662
+          }
+        ]
+      },
+      "v2 squashed": {
+        "accuracy": 0.89702,
+        "log_loss": 0.35983,
+        "brier": 0.10135,
+        "auc": 0.76372,
+        "average_precision": 0.32049,
+        "share_said_goal": 0.0201,
+        "reliability": [
+          {
+            "shots": 1080,
+            "predicted": 0.10815,
+            "scored": 0.01759
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.14733,
+            "scored": 0.03056
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.16921,
+            "scored": 0.03796
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.18995,
+            "scored": 0.03611
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.21067,
+            "scored": 0.06019
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.23213,
+            "scored": 0.07037
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.25593,
+            "scored": 0.11296
+          },
+          {
+            "shots": 1080,
+            "predicted": 0.28434,
+            "scored": 0.15
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.326,
+            "scored": 0.19277
+          },
+          {
+            "shots": 1079,
+            "predicted": 0.44268,
+            "scored": 0.34662
+          }
+        ]
+      }
+    }
+  }
+}

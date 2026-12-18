@@ -21,6 +21,10 @@
   <main>
     <h1>Is the model getting better?</h1>
     <p class="lead" id="lead">Every version is scored on the same matches, which it never learned from.</p>
+    <figure class="board">
+      <img src="img/progress.svg" alt="Chart: how much of the gap between a distance-only model and StatsBomb each version closes. The table below has the same numbers." width="760" height="208">
+      <figcaption class="note">Each dot is one version, the line through it its 95% interval. Drawn automatically from the saved results.</figcaption>
+    </figure>
     <div class="table-wrap">
       <table>
         <thead>
@@ -34,7 +38,13 @@
       matches are harder to predict, so two models need a direct comparison on the same matches.</p>
     <p class="note">Gap closed puts the same scores on an easier scale: 0% is a model that knows only the distance (v1), 100% is
       StatsBomb's professional model. Its interval in brackets comes from that direct comparison. "Provisional" means that a
-      version has not passed our promotion test yet. The test and the chart arrive in Step 5.</p>
+      version has not passed our promotion test yet.</p>
+    <section class="finding">
+      <h2>How a version goes live</h2>
+      <p>A new version is scored on the same shots as the live one, shot by shot. We redraw whole matches 2,000 times to see how
+        much the difference could move by luck. It goes live only if it is better and the whole 95% interval of that
+        difference is better too. Versions that fail stay on this page, marked "Rejected".</p>
+    </section>
   </main>
   <footer>
     <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.

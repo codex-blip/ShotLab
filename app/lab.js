@@ -8,7 +8,12 @@ const VERSIONS = ["v0", "v1", "v2"];
 const ABOUT = {
   v0: "The average goal rate of shots from this spot. It knows only the position.",
   v1: "A curve that knows only the distance to the goal. It is our 0% mark, and a little worse than v0.",
-  v2: "A curve that also knows the angle to the goal and how the ball is struck. Provisional: it has not passed our promotion test yet.",
+  v2: "A curve that also knows the angle to the goal and how the ball is struck.",
+};
+const STATUS = {
+  promoted: "It passed our promotion test against the version before it.",
+  reference: "A fixed reference point, never live on its own.",
+  rejected: "It failed our promotion test.",
 };
 const STRUCK = {
   control: { label: "Foot, after a touch" },
@@ -21,6 +26,7 @@ const STRUCK = {
 const shooter = { x: 108, y: 40 };
 const state = { version: "v0", struck: "control", counter: false };
 let models;
+let status = {};
 let highest;
 const squares = [];
 
@@ -117,7 +123,7 @@ function choose() {
     button.setAttribute("aria-pressed", knows && button.dataset.struck === state.struck);
   }
   byId("counter").disabled = !knows || state.struck === "kick";
-  byId("about").textContent = ABOUT[state.version];
+  byId("about").textContent = `${ABOUT[state.version]} ${STATUS[status[state.version]] ?? ""}`;
   byId("version").setAttribute("aria-valuetext", state.version);
   byId("ignored").textContent = knows ? "" : `${state.version} cannot see this. Slide to v2 to use it.`;
   paint();
@@ -157,8 +163,11 @@ async function load(name) {
 }
 
 try {
-  const loaded = await Promise.all(VERSIONS.map(load));
+  const [board, ...loaded] = await Promise.all([load("versions"), ...VERSIONS.map(load)]);
   models = Object.fromEntries(VERSIONS.map((name, i) => [name, loaded[i]]));
+  status = Object.fromEntries(board.versions.map((v) => [v.id, v.status]));
+  // Open on the newest version that passed the promotion test (D-030, D-036).
+  state.version = VERSIONS.filter((name) => status[name] === "promoted").at(-1) ?? "v0";
   for (const [name, { label }] of Object.entries(STRUCK)) {
     const button = document.createElement("button");
     button.type = "button";

@@ -1,0 +1,53 @@
+{
+  "id": "E030",
+  "date": "2026-12-18",
+  "git_commit": "39bf19a",
+  "data_version": "4b73468",
+  "seed": "0",
+  "expected_result": "With 600 shots, the straight line (degree 1) has the most bias and degree 8 the most variance. Degree 2 has the smallest total error.",
+  "features": "distance and its powers",
+  "model": "logistic regression on simulated shots",
+  "parameters": "invented true curve (1.2, -0.35, 0.0045), 200 sets of 600 shots",
+  "metrics": "bias squared + variance: degree 1 0.00010 + 0.00036, degree 2 0.00003 + 0.00033, degree 3 0.00003 + 0.00034, degree 5 0.00002 + 0.00035, degree 8 0.00002 + 0.00035",
+  "conclusion": "Simulated data: shows the trade-off, says nothing about real shots.",
+  "details": {
+    "shots_per_training_set": 600,
+    "training_sets": 200,
+    "grid_metres": [
+      5.0660552,
+      34.1087747
+    ],
+    "degrees": [
+      {
+        "degree": 1,
+        "bias_squared": 0.0001011,
+        "variance": 0.0003606,
+        "total": 0.0004617
+      },
+      {
+        "degree": 2,
+        "bias_squared": 2.98e-05,
+        "variance": 0.0003325,
+        "total": 0.0003623
+      },
+      {
+        "degree": 3,
+        "bias_squared": 3.22e-05,
+        "variance": 0.0003373,
+        "total": 0.0003695
+      },
+      {
+        "degree": 5,
+        "bias_squared": 2.48e-05,
+        "variance": 0.0003472,
+        "total": 0.0003721
+      },
+      {
+        "degree": 8,
+        "bias_squared": 2.21e-05,
+        "variance": 0.0003514,
+        "total": 0.0003735
+      }
+    ]
+  }
+}

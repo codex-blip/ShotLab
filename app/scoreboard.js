@@ -1,4 +1,4 @@
-const STATUS = { reference: "Starting point", promoted: "Live", rejected: "Rejected", provisional: "Provisional" };
+const STATUS = { reference: "Starting point", promoted: "Passed the test", rejected: "Rejected", provisional: "Provisional" };
 const body = document.getElementById("versions");
 
 const range = (interval) => (interval ? interval.map((v) => v.toFixed(3)).join(" to ") : "not measured");

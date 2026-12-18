@@ -50,7 +50,7 @@
    "id": "v2",
    "name": "Distance, angle and how the shot is struck",
    "step": 4,
-   "status": "provisional",
+   "status": "promoted",
    "run": "E026",
    "log_loss": 0.29176,
    "brier": 0.08372,
@@ -62,7 +62,17 @@
    "gap_interval": [
     0.36547,
     0.52253
-   ]
+   ],
+   "gate": {
+    "against": "v0",
+    "run": "E029",
+    "difference": {
+     "value": -0.01014,
+     "low": -0.0134,
+     "high": -0.0069
+    },
+    "passed": true
+   }
   }
  ]
 }
