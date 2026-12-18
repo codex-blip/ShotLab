@@ -7,9 +7,11 @@ DATA_FILES = [
     "data/v0.json",
     "data/v1.json",
     "data/v2.json",
+    "data/v3.json",
     "data/explore.json",
     "data/teams.json",
     "data/versions.json",
+    "data/maps.json",
 ]
 RAW_FIELDS = ["statsbomb_xg", "freeze_frame", "end_location", "player", "match_id", "shot_id"]
 
@@ -23,6 +25,7 @@ def test_the_site_has_every_file_it_needs(tmp_path):
         "teams.html",
         "scoreboard.html",
         "draw.js",
+        "maps.js",
     ] + DATA_FILES:
         assert (built / name).exists()
 
@@ -62,7 +65,7 @@ def test_the_explore_page_shows_consistent_counts():
 def test_the_scoreboard_lists_every_version_the_app_offers():
     board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
     versions = {v["id"]: v for v in board["versions"]}
-    assert list(versions) == ["v0", "v1", "v2"]
+    assert list(versions) == ["v0", "v1", "v2", "v3"]
     assert versions["v1"]["gap_closed"] == 0
     for version in versions.values():
         low, high = version["interval"]
@@ -87,3 +90,14 @@ def test_a_version_is_live_only_if_it_passed_the_gate():
         if version["status"] == "promoted":
             gate = version["gate"]
             assert gate["passed"] and gate["difference"]["high"] < 0
+
+
+def test_the_pitch_maps_cover_the_attacking_half_with_probabilities():
+    content = json.loads((ROOT / "app" / "data" / "maps.json").read_text(encoding="utf-8"))
+    assert list(content["maps"]) == ["v2", "tree", "forest"]
+    for grid in content["maps"].values():
+        assert len(grid) * content["unit"] == 40
+        assert len(grid[0]) * content["unit"] == 80
+        assert all(0 <= p <= 1 for row in grid for p in row)
+    tree = content["maps"]["tree"]
+    assert len({p for row in tree for p in row}) < 100  # a tree paints a few blocks

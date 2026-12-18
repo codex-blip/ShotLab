@@ -1,0 +1,40 @@
+{
+  "id": "E037",
+  "date": "2026-12-18",
+  "git_commit": "c7b8ee5",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "The published forest gives the same chance as scikit-learn to within 0.000001 for every validation shot, and passes the gate against v2 with the same numbers as E036.",
+  "model": "random forest (scikit-learn), as published in app/data/v3.json",
+  "parameters": "{'max_features': 3, 'min_samples_leaf': 100}, 200 trees; fit on all training matches",
+  "metrics": "largest gap to scikit-learn 7.8e-08; validation log loss 0.2899; minus v2 -0.0019 (-0.0038 to -0.0002), passed True",
+  "conclusion": "See D-041 and D-042.",
+  "details": {
+    "largest_gap_to_scikit_learn": 0.0,
+    "log_loss": 0.289883,
+    "brier": 0.083417,
+    "auc": 0.766127,
+    "interval": [
+      0.27737,
+      0.30262
+    ],
+    "gap_closed": {
+      "value": 0.497227,
+      "low": 0.425246,
+      "high": 0.573811
+    },
+    "goals_expected": 1189.000298,
+    "goals_scored": 1139,
+    "file_bytes": 943394,
+    "nodes": 56090,
+    "gate_against_v2": {
+      "difference": {
+        "value": -0.001881,
+        "low": -0.003819,
+        "high": -0.000183
+      },
+      "passed": true
+    }
+  }
+}

@@ -13,6 +13,7 @@ from math import erf, exp
 
 import numpy as np
 import polars as pl
+from sklearn.ensemble import RandomForestClassifier
 
 from shotlab.data.download import MATCHES_PATH
 from shotlab.data.load import load_benchmark, load_shots
@@ -33,11 +34,11 @@ from shotlab.scratch.linear import (
 )
 from shotlab.scratch.logistic import newton
 
-# The Teams page shows the live version (D-024). Its features are read from the published model.
-LIVE = "v2"
-LIVE_FEATURES = list(
-    json.loads((ROOT / "app" / "data" / f"{LIVE}.json").read_text(encoding="utf-8"))["weights"]
-)
+# The Teams page shows the live version (D-024). Its kind, clues and settings are read from the
+# published model.
+LIVE = "v3"
+LIVE_MODEL = json.loads((ROOT / "app" / "data" / f"{LIVE}.json").read_text(encoding="utf-8"))
+LIVE_FEATURES = LIVE_MODEL.get("features") or list(LIVE_MODEL["weights"])
 
 LEAGUES = ["Premier League", "La Liga", "Serie A", "Ligue 1"]
 SEASON = "2015/2016"
@@ -67,6 +68,14 @@ def live_chances(train: pl.DataFrame, folds: np.ndarray) -> np.ndarray:
     """The live version's chances for every training shot, from fits that never saw its match."""
     X, goal = feature_matrix(train, LIVE_FEATURES), train["goal"].to_numpy()
     p = np.empty(len(goal))
+    if LIVE_MODEL.get("kind") == "forest":
+        settings = dict(LIVE_MODEL["settings"])
+        trees, seed = settings.pop("trees"), settings.pop("seed")
+        for k in range(FOLDS):
+            forest = RandomForestClassifier(trees, random_state=seed, n_jobs=-1, **settings)
+            forest.fit(X[folds != k], goal[folds != k])
+            p[folds == k] = forest.predict_proba(X[folds == k])[:, 1]
+        return p
     for k in range(FOLDS):
         Z, centre, spread = standardise(X[folds != k])
         curve, _ = newton(Z, goal[folds != k], 1e-4)

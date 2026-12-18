@@ -36,9 +36,28 @@ export function features(shot) {
   };
 }
 
+// One published tree: from the top, go left if the clue is at or below the threshold, until a leaf.
+// The clue is rounded to float32 first, as scikit-learn does (forest_chances in src/shotlab/models/v3.py).
+function leaf(tree, clues) {
+  let node = 0;
+  while (tree.feature[node] >= 0) {
+    const left = Math.fround(clues[tree.feature[node]]) <= Math.fround(tree.threshold[node]);
+    node = left ? node + 1 : tree.right[node];
+  }
+  return tree.value[node];
+}
+
+// A forest's chance is the average of its trees' leaves.
+function forestChance(model, shot) {
+  const known = features(shot);
+  const clues = model.features.map((name) => known[name]);
+  return model.trees.reduce((sum, tree) => sum + leaf(tree, clues), 0) / model.trees.length;
+}
+
 // A straight line in log-odds, bent by the sigmoid (Curve.predict in src/shotlab/scratch/logistic.py).
 export function chance(model, shot) {
   if (model.rates) return square(model, shot.x, shot.y).rate;
+  if (model.kind === "forest") return forestChance(model, shot);
   const known = features(shot);
   const logOdds = Object.entries(model.weights).reduce((sum, [name, weight]) => sum + weight * known[name], model.start);
   return 1 / (1 + Math.exp(-logOdds));

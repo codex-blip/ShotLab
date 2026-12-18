@@ -4,11 +4,12 @@ import { chance, metresToGoal, square } from "./model.js";
 const pitch = document.getElementById("pitch");
 const byId = (id) => document.getElementById(id);
 
-const VERSIONS = ["v0", "v1", "v2"];
+const VERSIONS = ["v0", "v1", "v2", "v3"];
 const ABOUT = {
   v0: "The average goal rate of shots from this spot. It knows only the position.",
   v1: "A curve that knows only the distance to the goal. It is our 0% mark, and a little worse than v0.",
   v2: "A curve that also knows the angle to the goal and how the ball is struck.",
+  v3: "200 decision trees that see the same clues as v2. Each asks yes/no questions; the chance is their average.",
 };
 const STATUS = {
   promoted: "It passed our promotion test against the version before it.",
@@ -30,7 +31,7 @@ let status = {};
 let highest;
 const squares = [];
 
-const knowsTheStrike = () => state.version === "v2";
+const knowsTheStrike = () => state.version !== "v0" && state.version !== "v1";
 const inTheBox = (x, y) => x > 102 && y > 18 && y < 62;
 
 function shotFrom(x, y) {
@@ -82,6 +83,10 @@ function paint() {
 const percent = (p) => `${(p * 100).toFixed(p < 0.0995 ? 1 : 0)}%`;
 
 function evidence(x, y) {
+  if (state.version === "v3") {
+    return `${models.v3.shots.toLocaleString("en")} shots from our training matches. Each tree learns from a random redraw of them, ` +
+      "and every leaf holds at least 100 shots, so no single shot can set a number.";
+  }
   if (state.version !== "v0") {
     return `${models[state.version].shots.toLocaleString("en")} shots from our training matches. One curve learns from all of them, ` +
       "so nearby spots always get similar chances.";
@@ -125,7 +130,7 @@ function choose() {
   byId("counter").disabled = !knows || state.struck === "kick";
   byId("about").textContent = `${ABOUT[state.version]} ${STATUS[status[state.version]] ?? ""}`;
   byId("version").setAttribute("aria-valuetext", state.version);
-  byId("ignored").textContent = knows ? "" : `${state.version} cannot see this. Slide to v2 to use it.`;
+  byId("ignored").textContent = knows ? "" : `${state.version} cannot see this. Slide to v2 or v3 to use it.`;
   paint();
   update();
 }
@@ -176,6 +181,7 @@ try {
     button.addEventListener("click", () => { state.struck = name; choose(); });
     byId("struck").append(button);
   }
+  byId("version").max = VERSIONS.length - 1;
   byId("version").value = VERSIONS.indexOf(state.version); // browsers remember the old position
   byId("counter").checked = false;
   byId("version").addEventListener("input", (event) => { state.version = VERSIONS[event.target.value]; choose(); });

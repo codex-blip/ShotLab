@@ -73,6 +73,34 @@
     },
     "passed": true
    }
+  },
+  {
+   "id": "v3",
+   "name": "A random forest of 200 trees, same clues as v2",
+   "step": 6,
+   "status": "promoted",
+   "run": "E037",
+   "log_loss": 0.28988,
+   "brier": 0.08342,
+   "interval": [
+    0.27737,
+    0.30262
+   ],
+   "gap_closed": 0.49723,
+   "gap_interval": [
+    0.42525,
+    0.57381
+   ],
+   "gate": {
+    "against": "v2",
+    "run": "E037",
+    "difference": {
+     "value": -0.00188,
+     "low": -0.00382,
+     "high": -0.00018
+    },
+    "passed": true
+   }
   }
  ]
 }

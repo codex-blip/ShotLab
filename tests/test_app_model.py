@@ -11,6 +11,7 @@ import pytest
 
 from shotlab.data.splits import ROOT
 from shotlab.features.shot import feature_matrix
+from shotlab.models.v3 import forest_chances
 from shotlab.models.zones import square_index
 from shotlab.scratch.logistic import sigmoid
 
@@ -43,7 +44,7 @@ def test_the_browser_and_python_agree(tmp_path):
         pytest.skip("Node is not installed.")
     shutil.copy(ROOT / "app" / "model.js", tmp_path / "model.mjs")
     (tmp_path / "run.mjs").write_text(SCRIPT, encoding="utf-8")
-    models, shots = [published(v) for v in ("v0", "v1", "v2")], invented_shots()
+    models, shots = [published(v) for v in ("v0", "v1", "v2", "v3")], invented_shots()
     done = subprocess.run(
         [NODE, "run.mjs"],
         cwd=tmp_path,
@@ -66,7 +67,9 @@ def test_the_browser_and_python_agree(tmp_path):
         shot_type=pl.when("free_kick").then(pl.lit("Free Kick")).otherwise(pl.lit("Open Play")),
         play_pattern=pl.when("counter").then(pl.lit("From Counter")).otherwise(pl.lit("Other")),
     )
-    for model, browser in zip(models[1:], curves, strict=True):
+    *lines, forest = models[1:]
+    assert curves[-1] == pytest.approx(forest_chances(forest, table), abs=1e-9)
+    for model, browser in zip(lines, curves[:-1], strict=True):
         names, weights = zip(*model["weights"].items(), strict=True)
         python = sigmoid(model["start"] + feature_matrix(table, list(names)) @ np.array(weights))
         assert browser == pytest.approx(python, abs=1e-9)
