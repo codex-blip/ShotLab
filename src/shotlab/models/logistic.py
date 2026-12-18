@@ -42,3 +42,11 @@ def plain_weights(model: Pipeline) -> tuple[float, np.ndarray]:
     scale, curve = model["standardise"], model["curve"]
     coef = curve.coef_[0] / scale.scale_
     return float(curve.intercept_[0] - scale.mean_ @ coef), coef
+
+
+def published_chances(model: dict, shots: pl.DataFrame) -> np.ndarray:
+    """Chances from the weights the app uses (app/data/v1.json, v2.json): what visitors see."""
+    names = list(model["weights"])
+    weights = np.array([model["weights"][n] for n in names])
+    z = model["start"] + feature_matrix(shots, names) @ weights
+    return 1 / (1 + np.exp(-z))
