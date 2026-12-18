@@ -314,10 +314,12 @@ def main() -> None:
         **common,
         expected_result=EXPECTED["E036"],
         model="best tree and best forest against v2",
-        parameters=f"tree {tree_settings}; forest {settings}, {TREES} trees; fit on all training matches",
+        parameters=f"tree {tree_settings}; forest {settings}, {TREES} trees; "
+        "fit on all training matches",
         metrics=f"validation log loss tree {result['log_loss']['tree']:.4f}, forest "
-        f"{result['log_loss']['forest']:.4f}, v2 {result['log_loss']['v2']:.4f}; forest minus v2 "
-        f"{d['value']:.4f} ({d['low']:.4f} to {d['high']:.4f}), passed {verdict['passed']}",
+        f"{result['log_loss']['forest']:.4f}, v2 {result['log_loss']['v2']:.4f}; "
+        f"forest minus v2 {d['value']:.4f} ({d['low']:.4f} to {d['high']:.4f}), "
+        f"passed {verdict['passed']}",
         conclusion="See D-041.",
     )
     v2 = json.loads((ROOT / "app" / "data" / "v2.json").read_text(encoding="utf-8"))

@@ -1,0 +1,25 @@
+{
+  "id": "E032",
+  "date": "2026-12-18",
+  "git_commit": "1b6ac09",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "Our tree and scikit-learn's give the same chance to more than 99% of validation shots, and their AUCs differ by less than 0.005. Any difference comes from tied splits.",
+  "model": "decision tree, ours and scikit-learn's",
+  "parameters": "gini, max_depth 8, min_samples_leaf 100",
+  "metrics": "same chance for 99.78% of validation shots; AUC ours 0.7597, scikit-learn 0.7597",
+  "conclusion": "Our tree is the same algorithm. Ties are broken differently.",
+  "details": {
+    "settings": "gini, max_depth 8, min_samples_leaf 100",
+    "same_chance": 0.997777,
+    "auc": {
+      "ours": 0.759724,
+      "scikit_learn": 0.759718
+    },
+    "log_loss": {
+      "ours": 0.2969,
+      "scikit_learn": 0.296901
+    }
+  }
+}

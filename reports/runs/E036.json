@@ -1,0 +1,69 @@
+{
+  "id": "E036",
+  "date": "2026-12-18",
+  "git_commit": "1b6ac09",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "On validation the forest is better than v2 by about 0.001, but the interval includes zero, so it is rejected.",
+  "model": "best tree and best forest against v2",
+  "parameters": "tree {'max_depth': 6, 'min_samples_leaf': 200}; forest {'max_features': 3, 'min_samples_leaf': 100}, 200 trees; fit on all training matches",
+  "metrics": "validation log loss tree 0.2919, forest 0.2899, v2 0.2918; forest minus v2 -0.0019 (-0.0038 to -0.0002), passed True",
+  "conclusion": "See D-041.",
+  "details": {
+    "log_loss": {
+      "v0": 0.301903,
+      "v1": 0.306742,
+      "v2": 0.291764,
+      "tree": 0.291946,
+      "forest": 0.289883,
+      "statsbomb": 0.272836
+    },
+    "auc": {
+      "v0": 0.726895,
+      "v1": 0.721838,
+      "v2": 0.763724,
+      "tree": 0.762568,
+      "forest": 0.766127,
+      "statsbomb": 0.798442
+    },
+    "gap_closed": {
+      "v2": {
+        "value": 0.441753,
+        "low": 0.365473,
+        "high": 0.522535
+      },
+      "tree": {
+        "value": 0.436371,
+        "low": 0.348308,
+        "high": 0.528655
+      },
+      "forest": {
+        "value": 0.497227,
+        "low": 0.425246,
+        "high": 0.57381
+      }
+    },
+    "tree_minus_v2": {
+      "value": 0.000182,
+      "low": -0.002179,
+      "high": 0.0023
+    },
+    "gate_forest_against_v2": {
+      "difference": {
+        "value": -0.001881,
+        "low": -0.003819,
+        "high": -0.000183
+      },
+      "passed": true
+    },
+    "tree_settings": {
+      "max_depth": 6,
+      "min_samples_leaf": 200
+    },
+    "forest_settings": {
+      "max_features": 3,
+      "min_samples_leaf": 100
+    }
+  }
+}

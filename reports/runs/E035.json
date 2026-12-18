@@ -1,0 +1,37 @@
+{
+  "id": "E035",
+  "date": "2026-12-18",
+  "git_commit": "1b6ac09",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "Impurity importance gives a random number column a clear share (more than 5%). Permutation importance gives it about nothing. Distance is first in both.",
+  "model": "random forest (scikit-learn)",
+  "parameters": "{'max_features': 3, 'min_samples_leaf': 100}, plus a random number and a random yes/no column",
+  "metrics": "impurity share / permutation increase: distance 0.377 / 0.02623, angle 0.414 / 0.03329, header 0.077 / 0.01147, free_kick 0.004 / 0.00131, first_time 0.029 / 0.00185, counter 0.011 / 0.00087, aerial_won 0.044 / 0.00266, random number 0.036 / 0.00008, random yes/no 0.007 / 0.00012",
+  "conclusion": "See D-040.",
+  "details": {
+    "impurity_share": {
+      "distance": 0.377435,
+      "angle": 0.414129,
+      "header": 0.07747,
+      "free_kick": 0.003872,
+      "first_time": 0.02914,
+      "counter": 0.010883,
+      "aerial_won": 0.044017,
+      "random number": 0.036015,
+      "random yes/no": 0.00704
+    },
+    "permutation_log_loss_increase": {
+      "distance": 0.02623,
+      "angle": 0.033291,
+      "header": 0.011468,
+      "free_kick": 0.001314,
+      "first_time": 0.001852,
+      "counter": 0.000872,
+      "aerial_won": 0.002656,
+      "random number": 7.7e-05,
+      "random yes/no": 0.000117
+    }
+  }
+}

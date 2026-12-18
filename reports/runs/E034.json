@@ -1,0 +1,118 @@
+{
+  "id": "E034",
+  "date": "2026-12-18",
+  "git_commit": "1b6ac09",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "The best forest looks at 2 or 3 features per question with leaves of 50 to 100 shots, and beats v2 by about 0.001 in cross-validation. Out-of-bag log loss is within 0.001 of cross-validation. Fewer features per question make the trees less alike.",
+  "model": "random forest (scikit-learn)",
+  "parameters": "200 trees, grid {'max_features': [1, 2, 3, 7], 'min_samples_leaf': [25, 50, 100, 200]}",
+  "metrics": "best cv log loss 0.27384 with {'max_features': 3, 'min_samples_leaf': 100}; out-of-bag 0.27372",
+  "conclusion": "See D-039.",
+  "details": {
+    "search": [
+      {
+        "max_features": 1,
+        "min_samples_leaf": 25,
+        "log_loss": 0.276693
+      },
+      {
+        "max_features": 1,
+        "min_samples_leaf": 50,
+        "log_loss": 0.275604
+      },
+      {
+        "max_features": 1,
+        "min_samples_leaf": 100,
+        "log_loss": 0.2753
+      },
+      {
+        "max_features": 1,
+        "min_samples_leaf": 200,
+        "log_loss": 0.275762
+      },
+      {
+        "max_features": 2,
+        "min_samples_leaf": 25,
+        "log_loss": 0.27555
+      },
+      {
+        "max_features": 2,
+        "min_samples_leaf": 50,
+        "log_loss": 0.274602
+      },
+      {
+        "max_features": 2,
+        "min_samples_leaf": 100,
+        "log_loss": 0.274468
+      },
+      {
+        "max_features": 2,
+        "min_samples_leaf": 200,
+        "log_loss": 0.274932
+      },
+      {
+        "max_features": 3,
+        "min_samples_leaf": 25,
+        "log_loss": 0.275931
+      },
+      {
+        "max_features": 3,
+        "min_samples_leaf": 50,
+        "log_loss": 0.27437
+      },
+      {
+        "max_features": 3,
+        "min_samples_leaf": 100,
+        "log_loss": 0.273838
+      },
+      {
+        "max_features": 3,
+        "min_samples_leaf": 200,
+        "log_loss": 0.273851
+      },
+      {
+        "max_features": 7,
+        "min_samples_leaf": 25,
+        "log_loss": 0.283425
+      },
+      {
+        "max_features": 7,
+        "min_samples_leaf": 50,
+        "log_loss": 0.278713
+      },
+      {
+        "max_features": 7,
+        "min_samples_leaf": 100,
+        "log_loss": 0.275977
+      },
+      {
+        "max_features": 7,
+        "min_samples_leaf": 200,
+        "log_loss": 0.274712
+      }
+    ],
+    "best": {
+      "max_features": 3,
+      "min_samples_leaf": 100,
+      "log_loss": 0.273838
+    },
+    "out_of_bag_log_loss": 0.273718,
+    "cross_validated_log_loss_by_trees": {
+      "1": 0.307718,
+      "5": 0.275344,
+      "10": 0.274421,
+      "25": 0.27417,
+      "50": 0.274019,
+      "100": 0.273857,
+      "200": 0.273838
+    },
+    "correlation_between_trees_by_max_features": {
+      "1": 0.791938,
+      "2": 0.823491,
+      "3": 0.85931,
+      "7": 0.858562
+    }
+  }
+}

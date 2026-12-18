@@ -1,0 +1,167 @@
+{
+  "id": "E033",
+  "date": "2026-12-18",
+  "git_commit": "1b6ac09",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "A tree grown until every leaf is pure scores almost 0 on its own shots and worse than 0.4 on other matches. The best single tree is still worse than v2 (0.2736).",
+  "model": "decision tree (scikit-learn)",
+  "parameters": "max_depth [1, 2, 4, 6, 8, 10, 14, 20, None]; then grid {'max_depth': [4, 6, 8, 10], 'min_samples_leaf': [50, 100, 200, 400]}",
+  "metrics": "own shots / other matches by depth: 1: 0.301 / 0.304, 2: 0.291 / 0.292, 4: 0.276 / 0.280, 6: 0.270 / 0.298, 8: 0.263 / 0.387, 10: 0.250 / 0.586, 14: 0.207 / 1.455, 20: 0.129 / 3.089, None: 0.032 / 5.048; best tree 0.2758",
+  "conclusion": "See D-039.",
+  "details": {
+    "growing": [
+      {
+        "max_depth": 1,
+        "leaves": 2,
+        "own_shots": 0.301344,
+        "other_matches": 0.303728,
+        "chances_of_exactly_0_or_1": 0.0
+      },
+      {
+        "max_depth": 2,
+        "leaves": 4,
+        "own_shots": 0.290638,
+        "other_matches": 0.292285,
+        "chances_of_exactly_0_or_1": 0.0
+      },
+      {
+        "max_depth": 4,
+        "leaves": 16,
+        "own_shots": 0.276095,
+        "other_matches": 0.280132,
+        "chances_of_exactly_0_or_1": 2.1e-05
+      },
+      {
+        "max_depth": 6,
+        "leaves": 62,
+        "own_shots": 0.269557,
+        "other_matches": 0.298004,
+        "chances_of_exactly_0_or_1": 0.002276
+      },
+      {
+        "max_depth": 8,
+        "leaves": 204,
+        "own_shots": 0.262755,
+        "other_matches": 0.387284,
+        "chances_of_exactly_0_or_1": 0.016658
+      },
+      {
+        "max_depth": 10,
+        "leaves": 483,
+        "own_shots": 0.249638,
+        "other_matches": 0.585573,
+        "chances_of_exactly_0_or_1": 0.057298
+      },
+      {
+        "max_depth": 14,
+        "leaves": 1521,
+        "own_shots": 0.206732,
+        "other_matches": 1.454835,
+        "chances_of_exactly_0_or_1": 0.234015
+      },
+      {
+        "max_depth": 20,
+        "leaves": 3692,
+        "own_shots": 0.129102,
+        "other_matches": 3.088835,
+        "chances_of_exactly_0_or_1": 0.575467
+      },
+      {
+        "max_depth": null,
+        "leaves": 6729,
+        "own_shots": 0.032168,
+        "other_matches": 5.047548,
+        "chances_of_exactly_0_or_1": 0.979618
+      }
+    ],
+    "search": [
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 50,
+        "log_loss": 0.279186
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 100,
+        "log_loss": 0.279051
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 200,
+        "log_loss": 0.279283
+      },
+      {
+        "max_depth": 4,
+        "min_samples_leaf": 400,
+        "log_loss": 0.279455
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 50,
+        "log_loss": 0.277362
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 100,
+        "log_loss": 0.277641
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 200,
+        "log_loss": 0.275798
+      },
+      {
+        "max_depth": 6,
+        "min_samples_leaf": 400,
+        "log_loss": 0.276567
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 50,
+        "log_loss": 0.306905
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 100,
+        "log_loss": 0.295725
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 200,
+        "log_loss": 0.280317
+      },
+      {
+        "max_depth": 8,
+        "min_samples_leaf": 400,
+        "log_loss": 0.27945
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 50,
+        "log_loss": 0.361027
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 100,
+        "log_loss": 0.314676
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 200,
+        "log_loss": 0.285761
+      },
+      {
+        "max_depth": 10,
+        "min_samples_leaf": 400,
+        "log_loss": 0.27995
+      }
+    ],
+    "best": {
+      "max_depth": 6,
+      "min_samples_leaf": 200,
+      "log_loss": 0.275798
+    }
+  }
+}
