@@ -35,11 +35,16 @@
 | D-031 | 4 | Add clues one at a time; drop "after a dribble" and the separate distance effect for headers | taken |
 | D-032 | 4 | Use a small ridge penalty of 0.0001, not lasso | taken |
 | D-033 | 4 | Do not claim to beat StatsBomb on free kicks | taken |
-| D-034 | 4 | scikit-learn fits the official version, the browser repeats the sum, and a test compares them | taken |
+| D-034 | 4 | scikit-learn fits the official version, the browser repeats the sum, and a test compares them | taken; extended by D-042 |
 | D-035 | 5 | Log loss decides; accuracy is not used; AUC and Brier are reported | taken; confirms D-003 |
 | D-036 | 5 | Promote v2; open the app on the newest promoted version; Teams uses it | taken |
 | D-037 | 5 | No extra bends in distance; the next gain must come from new information | taken |
 | D-038 | 5 | Run the gate on all validation matches, with a breakdown beside it | taken |
+| D-039 | 6 | The forest candidate: 3 clues per question, at least 100 shots per leaf, 200 trees, chosen by grouped cross-validation | taken |
+| D-040 | 6 | Report permutation importance on unseen matches; show impurity importance only beside a random decoy | taken |
+| D-041 | 6 | Promote the forest as v3, and say where it is worse | taken |
+| D-042 | 6 | The browser walks the published trees; float32 thresholds keep it exact | taken; revisits D-034 |
+| D-043 | 6 | From Step 7, a version also fails the gate if it is clearly worse in one of the five D-038 groups | taken; extends D-038 |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -518,3 +523,70 @@ Why not others:  (b) and (c) are choices made after seeing which groups are hard
 Cost or risk:    A version that helps only Barcelona matches could pass.
 Would change if: A version passes overall but gets worse in one group, with an interval.
 In simple words: Score everything, but always look at the parts too.
+
+## D-039: The forest candidate: 3 clues per question, at least 100 shots per leaf, 200 trees, chosen by grouped cross-validation
+Step: 6          Status: taken
+Question:        Which single tree or forest should face the gate against v2, and how do we choose its settings?
+Options:         (a) the best single tree; (b) a forest tuned by out-of-bag error; (c) a forest tuned by grouped cross-validation on training matches
+Chosen:          (c), with max_features 3, min_samples_leaf 100 and 200 trees. The single tree is shown but not a candidate.
+Evidence:        Runs E033 and E034. Best single tree 0.2758 against v2's 0.2736 in the same folds (E031). Best forest 0.27384 out of 16 settings; 100 and 200 trees
+                 differ by 0.00002. Out-of-bag 0.27372.
+Why not others:  (a) is clearly worse and jumpy. (b) redraws shots, not matches, so two shots from one match can sit on both sides; here it agreed, but we
+                 keep one rule for all models.
+Cost or risk:    16 settings were tried, so the winner's cross-validated score flatters it slightly. The gate on validation is the honest test.
+Would change if: The forest is used with clues where matches matter more, such as team strength.
+In simple words: Grow many trees, let each see only a few clues at a time, and choose the settings on matches the forest did not learn from.
+
+## D-040: Report permutation importance on unseen matches; show impurity importance only beside a random decoy
+Step: 6          Status: taken
+Question:        How do we say which clues a tree model leans on?
+Options:         (a) impurity importance, which scikit-learn gives for free; (b) permutation importance on held-out matches; (c) SHAP (Step 10)
+Chosen:          (b) now, (c) from Step 10. (a) only next to a random column, to show its trap.
+Evidence:        Run E035. A random number gets 3.6% impurity importance, more than counter-attacks (1.1%) and free kicks (0.4%). Shuffling it on unseen matches
+                 costs +0.00008 log loss; shuffling the angle costs +0.033.
+Why not others:  (a) rewards clues with many cut points, even pure noise. (c) comes later and also says in which direction a clue pushes.
+Cost or risk:    Permutation importance splits the credit between related clues: distance and angle share it.
+Would change if: Nothing in this project. SHAP adds to it.
+In simple words: To see if a clue matters, scramble it and watch how much worse the model gets.
+
+## D-041: Promote the forest as v3, and say where it is worse
+Step: 6          Status: taken; carries out D-030
+Question:        The forest passed the gate against v2. It is clearly worse on direct free kicks. Does it go live?
+Options:         (a) keep v2 live; (b) promote v3 and warn about free kicks; (c) a mix: v3 for open play, v2 for free kicks
+Chosen:          (b). The app opens on v3, the Lab warns when v3 is used for a direct free kick, the Scoreboard lists the weakness, and Teams uses v3.
+Evidence:        Run E036: forest minus v2 -0.0019 (-0.0038 to -0.0002), passed. E037: the published copy gives the same chances as scikit-learn and the same
+                 verdict. E038: free kicks +0.0087 (0.0008 to 0.0171); v3 expects 35 goals from 557, 41 scored, v2 expected 40. Other groups ahead or level.
+Why not others:  (a) would change the rule after seeing the result. (c) is a new model designed by looking at validation, so it would need its own test on
+                 fresh matches.
+Cost or risk:    The gain is small and only just clears the line. In cross-validation on training matches the forest was level with v2 (0.27384 against 0.2736).
+                 Five groups were looked at, so one could be off by luck.
+Would change if: A boosted model (Step 7) passes the gate, including the new group check (D-043).
+In simple words: v3 won by the rules we set before the match, so it plays. But we tell everyone it is weak at free kicks.
+
+## D-042: The browser walks the published trees; float32 thresholds keep it exact
+Step: 6          Status: taken; revisits D-034
+Question:        D-034 said a tree model would need a new plan for the browser. How does the app compute v3's chances?
+Options:         (a) publish all 200 trees as JSON and walk them in app/model.js; (b) publish a grid of chances for every position and kind of shot;
+                 (c) a server; (d) fewer trees
+Chosen:          (a). Each tree is four lists (clue, threshold, right child, leaf chance); the left child is always the next node. Thresholds are stored as the
+                 largest float32 at or below scikit-learn's, so "clue <= threshold" gives the same answer with 9 digits.
+Evidence:        Run E037: 56,090 nodes, 0.94 MB (about a third of that over the network, compressed). Largest gap to scikit-learn 7.8e-08, from rounding the leaf chances to 6 decimals.
+                 tests/test_app_model.py: browser within 0.000000001 of Python on 505 invented shots. tests/test_v3.py checks the float32 rule.
+                 The Lab repaints 768 squares in about 0.1 s.
+Why not others:  (b) is only exact at the grid points. (c) costs money and upkeep. (d) would be a different model that has not faced the gate.
+Cost or risk:    The page loads 1 MB more. A boosted model with thousands of trees might be too big.
+Would change if: A later model is over about 5 MB, or the Lab gets slow on a phone.
+In simple words: We send the whole forest to your browser, and a test checks that it gives exactly the same answers as Python.
+
+## D-043: From Step 7, a version also fails the gate if it is clearly worse in one of the five D-038 groups
+Step: 6          Status: taken; extends D-038 and D-030
+Question:        v3 passed overall but is clearly worse on free kicks. Should the gate look at groups?
+Options:         (a) no change; (b) fail a version that is clearly worse (whole interval above zero) in any of the five groups; (c) require a gain in every group
+Chosen:          (b), for every candidate from Step 7 on. Written down here, before any Step 7 result exists. Groups: World Cups and Euros, Bundesliga
+                 (Leverkusen), La Liga (Barcelona), headers, direct free kicks.
+Evidence:        Judgement, prompted by E038.
+Why not others:  (a) would let a version get clearly worse at something visitors can choose in the Lab. (c) is too strict: small groups rarely show a clear gain.
+Cost or risk:    With five looks, a fine version fails by luck now and then (each look has about a 2.5% chance of a false "clearly worse").
+                 Applying it to v3 now would mean changing the rule after seeing the result, so v3 is not judged by it.
+Would change if: The groups change, for example when the final test set is opened in Step 13.
+In simple words: From now on, a new version must not be clearly worse at any of the five kinds of shots we check.

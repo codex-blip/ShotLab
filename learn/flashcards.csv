@@ -65,3 +65,10 @@ When does a version pass our gate?,"Lower log loss on the same shots, and the wh
 What is the difference between bias and variance?,Bias: wrong on average. Variance: jumps between training sets.,5
 Would more matches help v2?,"Hardly. Its learning curve is flat after about 300 matches: 0.2739 against 0.2736 with 1,559.",5
 Why does the validation set wear out?,"Every decision made by looking at it fits it a little. With enough looks, something passes by luck.",5
+What is Gini impurity?,"The chance that two shots drawn from a group disagree: 2p(1-p). 0 when all are goals or all are misses.",6
+Why does a tree with no depth limit fail on new matches?,"It splits until every leaf is pure, so it says exactly 0% or 100%. One goal from a 0% leaf costs as much as hundreds of shots. Ours: 0.032 on its own shots, 5.05 on other matches.",6
+What two tricks make a random forest's trees different?,"Each tree learns from a bootstrap redraw of the shots, and each question may only look at a few random clues.",6
+Why does averaging many trees help?,"Their wobbles partly cancel. The average wobbles by ρσ² + (1-ρ)σ²/B: more trees shrink the second part, less alike trees the first.",6
+What is out-of-bag error?,"Each tree misses about 37% of shots. Scoring each shot only with the trees that never saw it gives a free test.",6
+Why can a random column look important?,"Impurity importance rewards clues with many cut points. Ours gave a random number 3.6%. Permutation importance gave it almost nothing.",6
+Why is v3 worse on direct free kicks?,"Free kicks are about 5% of shots, and a forest that sees only 3 random clues per question rarely gets to ask about them. E038: +0.0087 (0.0008 to 0.0171).",6

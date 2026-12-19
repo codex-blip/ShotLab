@@ -88,3 +88,16 @@
 | Validation curve | Score on unseen data against one setting of the model | 5 |
 | Nested cross-validation | Choosing settings inside each outer fold, so the final score is not flattered by the choosing | 5 |
 | Double descent | Error falling again when a model has far more knobs than data points | 5 |
+| Decision tree | A model that asks yes/no questions about the clues and gives each final group its own goal rate | 6 |
+| Leaf | A final group of a tree; its chance is the share of its training shots that went in | 6 |
+| Gini impurity | The chance that two shots drawn from a group disagree, 2p(1-p); 0 for a pure group | 6 |
+| Entropy | How mixed a group is, in bits; 1 at 50%, 0 for a pure group | 6 |
+| Greedy search | Taking the best step now and never going back | 6 |
+| Tied split | Two questions that remove exactly the same impurity; which one wins depends on the order they are tried | 6 |
+| Bagging | Training each model on a bootstrap redraw of the data and averaging them | 6 |
+| Random forest | Many trees, each on a redraw and each question limited to a few random clues, averaged | 6 |
+| max_features | How many clues, chosen at random, each question of a forest's tree may look at | 6 |
+| Out-of-bag (OOB) | Scoring each shot only with the trees that did not see it during training | 6 |
+| Impurity importance | How much each clue lowered the impurity across all trees; flatters clues with many cut points | 6 |
+| Permutation importance | How much worse the model gets on unseen data when one clue is shuffled | 6 |
+| Extrapolation | Predicting outside the range of the training data; trees cannot, they repeat the nearest leaf | 6 |

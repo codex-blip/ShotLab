@@ -1,6 +1,6 @@
 # Progress
 
-**Current step:** 5, built, tested and committed. Live at <https://codex-blip.github.io/ShotLab/>.
+**Current step:** 6, built, tested and committed. Live at <https://codex-blip.github.io/ShotLab/>.
 **Next action:** the owner asked (2026-12-18) for Steps 5 to 15 back to back, pushing after each step, and to stop before Step 13.
 
 ## Done
@@ -18,6 +18,9 @@
 - **Step 5:** AUC, precision-recall and reliability from scratch, the paired match-level gate, bias and variance, learning and
   validation curves (runs E028 to E031). v2 passed the gate and is live. Scoreboard chart drawn from saved results. Decisions D-035
   to D-038.
+- **Step 6:** decision tree and random forest from scratch, checked against scikit-learn (runs E032 to E038). The forest passed the
+  gate against v2 and is live as v3, with all 200 trees running in the browser. It is clearly worse on direct free kicks, and the
+  app says so. Pitch maps on Explore. Decisions D-039 to D-043.
 
 ## Needed from the owner
 
@@ -52,7 +55,11 @@ the gate on all validation matches (D-038).
 - Join on club names only through `SAME_CLUB` in `src/shotlab/teams.py`: Marseille and Caen are spelled two ways.
 - v2 does not fix the World Cup and Euro error (still 1.6 too many, E026), and its total is 5% too high. Watch both in Step 5.
 - The app opens on the newest promoted version listed in `scoreboard/versions.json`. The Teams page uses `LIVE` in `teams.py`.
-- Order of runs: `models.v0`, `models.v2`, `judge` (it promotes), then `teams`.
+- Order of runs: `models.v0`, `models.v2`, `judge` (it promotes v2), `models.forest`, `models.v3` (it publishes and promotes v3),
+  then `teams`. `models.forest` takes about 15 minutes, `teams` more than 10.
+- From Step 7, the gate also checks the five D-038 groups (D-043). Add that to `src/shotlab/evaluation/gate.py` before the first
+  Step 7 run.
+- v3 expects 35 goals from 557 direct free kicks, 41 were scored (E038). Watch free kicks in Step 7.
 - `src/shotlab/models/v2.py` takes about 10 minutes. Run `models.v0` first: it rewrites `versions.json` with v0 only.
 - scikit-learn 1.10 replaces `C` by `alpha = 1 / C`.
 - `tests/test_app_model.py` needs Node. It is skipped without it, except in CI, where it must run.
