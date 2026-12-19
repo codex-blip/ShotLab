@@ -84,3 +84,14 @@ def test_pairing_makes_the_interval_narrower(season):
 
     alone = mean_interval(losses(truth, goal), matches)
     assert paired["high"] - paired["low"] < (alone["high"] - alone["low"]) / 3
+
+
+def test_a_version_clearly_worse_in_one_group_fails(season):
+    truth, goal, matches = season
+    blurred = 0.5 * truth + 0.5 * truth.mean()
+    group = matches < 10  # 10 of the 200 matches
+    candidate = np.where(group, 0.25, truth)  # silly in the group, perfect elsewhere
+    assert gate(candidate, blurred, goal, matches)["passed"]
+    result = gate(candidate, blurred, goal, matches, {"small group": group, "rest": ~group})
+    assert not result["passed"] and result["clearly_worse_in"] == ["small group"]
+    assert gate(truth, blurred, goal, matches, {"small group": group})["passed"]
