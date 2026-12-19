@@ -1,15 +1,15 @@
 {
  "season": "2015/16",
- "version": "v2",
+ "version": "v3",
  "leagues": [
   "Premier League",
   "La Liga",
   "Serie A",
   "Ligue 1"
  ],
- "noise_per_chance": 0.776,
+ "noise_per_chance": 0.792,
  "goals": 3569,
- "expected": 3730.9,
+ "expected": 3730.6,
  "teams": [
   {
    "league": "La Liga",
@@ -17,7 +17,7 @@
    "matches": 38,
    "shots": 460,
    "goals": 54,
-   "chances": 48.9
+   "chances": 49.3
   },
   {
    "league": "La Liga",
@@ -25,7 +25,7 @@
    "matches": 38,
    "shots": 481,
    "goals": 61,
-   "chances": 50.8
+   "chances": 51.1
   },
   {
    "league": "La Liga",
@@ -33,7 +33,7 @@
    "matches": 38,
    "shots": 585,
    "goals": 98,
-   "chances": 81.4
+   "chances": 81.5
   },
   {
    "league": "La Liga",
@@ -41,7 +41,7 @@
    "matches": 38,
    "shots": 441,
    "goals": 47,
-   "chances": 45.6
+   "chances": 45.1
   },
   {
    "league": "La Liga",
@@ -49,7 +49,7 @@
    "matches": 38,
    "shots": 416,
    "goals": 42,
-   "chances": 48.0
+   "chances": 47.7
   },
   {
    "league": "La Liga",
@@ -57,7 +57,7 @@
    "matches": 38,
    "shots": 396,
    "goals": 37,
-   "chances": 46.7
+   "chances": 46.6
   },
   {
    "league": "La Liga",
@@ -65,7 +65,7 @@
    "matches": 38,
    "shots": 434,
    "goals": 35,
-   "chances": 42.2
+   "chances": 41.9
   },
   {
    "league": "La Liga",
@@ -73,7 +73,7 @@
    "matches": 38,
    "shots": 427,
    "goals": 38,
-   "chances": 36.7
+   "chances": 36.8
   },
   {
    "league": "La Liga",
@@ -81,7 +81,7 @@
    "matches": 38,
    "shots": 418,
    "goals": 38,
-   "chances": 35.8
+   "chances": 36.4
   },
   {
    "league": "La Liga",
@@ -97,7 +97,7 @@
    "matches": 38,
    "shots": 452,
    "goals": 35,
-   "chances": 44.3
+   "chances": 44.5
   },
   {
    "league": "La Liga",
@@ -105,7 +105,7 @@
    "matches": 38,
    "shots": 456,
    "goals": 40,
-   "chances": 41.3
+   "chances": 41.7
   },
   {
    "league": "La Liga",
@@ -113,7 +113,7 @@
    "matches": 38,
    "shots": 498,
    "goals": 50,
-   "chances": 51.8
+   "chances": 50.1
   },
   {
    "league": "La Liga",
@@ -121,7 +121,7 @@
    "matches": 38,
    "shots": 401,
    "goals": 31,
-   "chances": 38.6
+   "chances": 39.0
   },
   {
    "league": "La Liga",
@@ -129,7 +129,7 @@
    "matches": 38,
    "shots": 708,
    "goals": 102,
-   "chances": 75.0
+   "chances": 75.6
   },
   {
    "league": "La Liga",
@@ -137,7 +137,7 @@
    "matches": 38,
    "shots": 465,
    "goals": 43,
-   "chances": 48.2
+   "chances": 47.7
   },
   {
    "league": "La Liga",
@@ -145,7 +145,7 @@
    "matches": 38,
    "shots": 465,
    "goals": 44,
-   "chances": 58.3
+   "chances": 58.9
   },
   {
    "league": "La Liga",
@@ -153,7 +153,7 @@
    "matches": 38,
    "shots": 378,
    "goals": 38,
-   "chances": 40.9
+   "chances": 40.4
   },
   {
    "league": "La Liga",
@@ -161,7 +161,7 @@
    "matches": 38,
    "shots": 405,
    "goals": 39,
-   "chances": 45.4
+   "chances": 44.7
   },
   {
    "league": "La Liga",
@@ -169,7 +169,7 @@
    "matches": 38,
    "shots": 344,
    "goals": 39,
-   "chances": 32.6
+   "chances": 33.0
   },
   {
    "league": "Ligue 1",
@@ -177,7 +177,7 @@
    "matches": 38,
    "shots": 420,
    "goals": 48,
-   "chances": 52.1
+   "chances": 50.4
   },
   {
    "league": "Ligue 1",
@@ -185,7 +185,7 @@
    "matches": 38,
    "shots": 402,
    "goals": 36,
-   "chances": 35.0
+   "chances": 34.8
   },
   {
    "league": "Ligue 1",
@@ -193,7 +193,7 @@
    "matches": 37,
    "shots": 325,
    "goals": 30,
-   "chances": 26.4
+   "chances": 27.1
   },
   {
    "league": "Ligue 1",
@@ -201,7 +201,7 @@
    "matches": 37,
    "shots": 428,
    "goals": 44,
-   "chances": 42.8
+   "chances": 43.3
   },
   {
    "league": "Ligue 1",
@@ -209,7 +209,7 @@
    "matches": 37,
    "shots": 426,
    "goals": 32,
-   "chances": 34.9
+   "chances": 36.6
   },
   {
    "league": "Ligue 1",
@@ -217,7 +217,7 @@
    "matches": 38,
    "shots": 393,
    "goals": 44,
-   "chances": 41.3
+   "chances": 41.6
   },
   {
    "league": "Ligue 1",
@@ -225,7 +225,7 @@
    "matches": 38,
    "shots": 486,
    "goals": 35,
-   "chances": 41.0
+   "chances": 41.4
   },
   {
    "league": "Ligue 1",
@@ -233,7 +233,7 @@
    "matches": 38,
    "shots": 414,
    "goals": 39,
-   "chances": 38.7
+   "chances": 38.4
   },
   {
    "league": "Ligue 1",
@@ -241,7 +241,7 @@
    "matches": 38,
    "shots": 556,
    "goals": 63,
-   "chances": 57.8
+   "chances": 58.7
   },
   {
    "league": "Ligue 1",
@@ -257,7 +257,7 @@
    "matches": 38,
    "shots": 440,
    "goals": 30,
-   "chances": 37.6
+   "chances": 38.0
   },
   {
    "league": "Ligue 1",
@@ -265,7 +265,7 @@
    "matches": 38,
    "shots": 395,
    "goals": 50,
-   "chances": 41.1
+   "chances": 41.2
   },
   {
    "league": "Ligue 1",
@@ -273,7 +273,7 @@
    "matches": 38,
    "shots": 481,
    "goals": 46,
-   "chances": 49.4
+   "chances": 49.9
   },
   {
    "league": "Ligue 1",
@@ -281,7 +281,7 @@
    "matches": 37,
    "shots": 546,
    "goals": 93,
-   "chances": 67.5
+   "chances": 67.7
   },
   {
    "league": "Ligue 1",
@@ -289,7 +289,7 @@
    "matches": 38,
    "shots": 419,
    "goals": 46,
-   "chances": 41.3
+   "chances": 41.4
   },
   {
    "league": "Ligue 1",
@@ -297,7 +297,7 @@
    "matches": 37,
    "shots": 431,
    "goals": 36,
-   "chances": 43.7
+   "chances": 42.8
   },
   {
    "league": "Ligue 1",
@@ -305,7 +305,7 @@
    "matches": 38,
    "shots": 475,
    "goals": 33,
-   "chances": 40.2
+   "chances": 40.4
   },
   {
    "league": "Ligue 1",
@@ -313,7 +313,7 @@
    "matches": 38,
    "shots": 437,
    "goals": 41,
-   "chances": 43.1
+   "chances": 43.8
   },
   {
    "league": "Ligue 1",
@@ -321,7 +321,7 @@
    "matches": 38,
    "shots": 429,
    "goals": 39,
-   "chances": 48.5
+   "chances": 48.2
   },
   {
    "league": "Ligue 1",
@@ -329,7 +329,7 @@
    "matches": 37,
    "shots": 430,
    "goals": 23,
-   "chances": 32.9
+   "chances": 32.5
   },
   {
    "league": "Premier League",
@@ -337,7 +337,7 @@
    "matches": 38,
    "shots": 474,
    "goals": 40,
-   "chances": 45.2
+   "chances": 45.4
   },
   {
    "league": "Premier League",
@@ -345,7 +345,7 @@
    "matches": 38,
    "shots": 581,
    "goals": 61,
-   "chances": 70.2
+   "chances": 71.4
   },
   {
    "league": "Premier League",
@@ -353,7 +353,7 @@
    "matches": 38,
    "shots": 390,
    "goals": 23,
-   "chances": 32.4
+   "chances": 32.6
   },
   {
    "league": "Premier League",
@@ -361,7 +361,7 @@
    "matches": 38,
    "shots": 530,
    "goals": 51,
-   "chances": 55.8
+   "chances": 54.6
   },
   {
    "league": "Premier League",
@@ -369,7 +369,7 @@
    "matches": 38,
    "shots": 472,
    "goals": 34,
-   "chances": 48.3
+   "chances": 47.8
   },
   {
    "league": "Premier League",
@@ -377,7 +377,7 @@
    "matches": 38,
    "shots": 493,
    "goals": 52,
-   "chances": 53.9
+   "chances": 54.0
   },
   {
    "league": "Premier League",
@@ -385,7 +385,7 @@
    "matches": 38,
    "shots": 512,
    "goals": 57,
-   "chances": 63.0
+   "chances": 61.6
   },
   {
    "league": "Premier League",
@@ -393,7 +393,7 @@
    "matches": 38,
    "shots": 633,
    "goals": 60,
-   "chances": 59.4
+   "chances": 59.9
   },
   {
    "league": "Premier League",
@@ -401,7 +401,7 @@
    "matches": 38,
    "shots": 606,
    "goals": 66,
-   "chances": 64.4
+   "chances": 63.1
   },
   {
    "league": "Premier League",
@@ -409,7 +409,7 @@
    "matches": 38,
    "shots": 428,
    "goals": 43,
-   "chances": 44.0
+   "chances": 43.8
   },
   {
    "league": "Premier League",
@@ -417,7 +417,7 @@
    "matches": 38,
    "shots": 401,
    "goals": 40,
-   "chances": 41.8
+   "chances": 42.6
   },
   {
    "league": "Premier League",
@@ -425,7 +425,7 @@
    "matches": 38,
    "shots": 423,
    "goals": 37,
-   "chances": 44.7
+   "chances": 43.5
   },
   {
    "league": "Premier League",
@@ -433,7 +433,7 @@
    "matches": 38,
    "shots": 523,
    "goals": 54,
-   "chances": 55.8
+   "chances": 57.8
   },
   {
    "league": "Premier League",
@@ -441,7 +441,7 @@
    "matches": 38,
    "shots": 420,
    "goals": 35,
-   "chances": 37.3
+   "chances": 38.1
   },
   {
    "league": "Premier League",
@@ -457,7 +457,7 @@
    "matches": 38,
    "shots": 443,
    "goals": 36,
-   "chances": 43.1
+   "chances": 43.3
   },
   {
    "league": "Premier League",
@@ -465,7 +465,7 @@
    "matches": 38,
    "shots": 651,
    "goals": 63,
-   "chances": 61.6
+   "chances": 60.9
   },
   {
    "league": "Premier League",
@@ -473,7 +473,7 @@
    "matches": 38,
    "shots": 443,
    "goals": 30,
-   "chances": 42.3
+   "chances": 42.5
   },
   {
    "league": "Premier League",
@@ -481,7 +481,7 @@
    "matches": 38,
    "shots": 391,
    "goals": 31,
-   "chances": 43.4
+   "chances": 43.3
   },
   {
    "league": "Premier League",
@@ -489,7 +489,7 @@
    "matches": 38,
    "shots": 555,
    "goals": 60,
-   "chances": 60.2
+   "chances": 60.0
   },
   {
    "league": "Serie A",
@@ -497,7 +497,7 @@
    "matches": 38,
    "shots": 558,
    "goals": 43,
-   "chances": 53.7
+   "chances": 52.4
   },
   {
    "league": "Serie A",
@@ -505,7 +505,7 @@
    "matches": 38,
    "shots": 588,
    "goals": 79,
-   "chances": 58.6
+   "chances": 59.6
   },
   {
    "league": "Serie A",
@@ -513,7 +513,7 @@
    "matches": 38,
    "shots": 464,
    "goals": 34,
-   "chances": 39.9
+   "chances": 39.6
   },
   {
    "league": "Serie A",
@@ -521,7 +521,7 @@
    "matches": 38,
    "shots": 392,
    "goals": 31,
-   "chances": 33.5
+   "chances": 34.5
   },
   {
    "league": "Serie A",
@@ -529,7 +529,7 @@
    "matches": 38,
    "shots": 425,
    "goals": 28,
-   "chances": 39.8
+   "chances": 39.6
   },
   {
    "league": "Serie A",
@@ -537,7 +537,7 @@
    "matches": 38,
    "shots": 423,
    "goals": 37,
-   "chances": 38.8
+   "chances": 38.4
   },
   {
    "league": "Serie A",
@@ -545,7 +545,7 @@
    "matches": 38,
    "shots": 487,
    "goals": 38,
-   "chances": 38.0
+   "chances": 38.4
   },
   {
    "league": "Serie A",
@@ -553,7 +553,7 @@
    "matches": 38,
    "shots": 573,
    "goals": 50,
-   "chances": 51.3
+   "chances": 50.3
   },
   {
    "league": "Serie A",
@@ -561,7 +561,7 @@
    "matches": 38,
    "shots": 489,
    "goals": 31,
-   "chances": 35.1
+   "chances": 35.9
   },
   {
    "league": "Serie A",
@@ -569,7 +569,7 @@
    "matches": 38,
    "shots": 469,
    "goals": 40,
-   "chances": 43.8
+   "chances": 42.8
   },
   {
    "league": "Serie A",
@@ -577,7 +577,7 @@
    "matches": 38,
    "shots": 462,
    "goals": 28,
-   "chances": 44.8
+   "chances": 45.3
   },
   {
    "league": "Serie A",
@@ -585,7 +585,7 @@
    "matches": 38,
    "shots": 527,
    "goals": 47,
-   "chances": 52.5
+   "chances": 52.1
   },
   {
    "league": "Serie A",
@@ -593,7 +593,7 @@
    "matches": 38,
    "shots": 599,
    "goals": 64,
-   "chances": 58.8
+   "chances": 58.0
   },
   {
    "league": "Serie A",
@@ -609,7 +609,7 @@
    "matches": 38,
    "shots": 656,
    "goals": 71,
-   "chances": 59.5
+   "chances": 59.8
   },
   {
    "league": "Serie A",
@@ -617,7 +617,7 @@
    "matches": 38,
    "shots": 415,
    "goals": 36,
-   "chances": 40.1
+   "chances": 39.4
   },
   {
    "league": "Serie A",
@@ -625,7 +625,7 @@
    "matches": 38,
    "shots": 436,
    "goals": 42,
-   "chances": 39.5
+   "chances": 39.7
   },
   {
    "league": "Serie A",
@@ -633,7 +633,7 @@
    "matches": 38,
    "shots": 488,
    "goals": 44,
-   "chances": 43.9
+   "chances": 44.8
   },
   {
    "league": "Serie A",
@@ -641,7 +641,7 @@
    "matches": 38,
    "shots": 467,
    "goals": 40,
-   "chances": 45.9
+   "chances": 45.1
   },
   {
    "league": "Serie A",
@@ -649,7 +649,7 @@
    "matches": 38,
    "shots": 450,
    "goals": 32,
-   "chances": 49.1
+   "chances": 48.8
   }
  ]
 }

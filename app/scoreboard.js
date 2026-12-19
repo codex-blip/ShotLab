@@ -33,6 +33,9 @@ try {
     ...board.versions.map((v) => row([v.id, v.name, v.log_loss.toFixed(4), range(v.interval), gap(v), STATUS[v.status]])),
     row(["StatsBomb", "Professional model, far more detail", board.statsbomb.log_loss.toFixed(4), range(board.statsbomb.interval), "100%", "Target"], "target"),
   );
+  document.getElementById("caveats").textContent = board.versions.flatMap((v) => (v.worse_than_v2 ?? []).map((w) =>
+    `${v.id} passed overall but is clearly worse than v2 at ${w.group}: it expected ${w.expected.toFixed(1)} goals from ` +
+    `${w.shots} of them, ${w.scored} went in, and v2 expected ${w.expected_by_v2.toFixed(1)} (run ${w.run}).`)).join(" ");
 } catch {
   body.replaceChildren(row(["The results could not be loaded. Please reload the page.", "", "", "", "", ""]));
 }

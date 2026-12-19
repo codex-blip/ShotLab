@@ -163,3 +163,13 @@ footer img { width: 170px; height: auto; }
 figure.board { margin: 0 0 24px; }
 figure.board img { display: block; width: 100%; max-width: 760px; height: auto; border: 1px solid var(--hairline); border-radius: 6px; }
 figure.board figcaption { margin-top: 8px; }
+
+.maps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 12px; }
+@media (max-width: 760px) { .maps { grid-template-columns: minmax(0, 1fr); } }
+.maps figure { margin: 0; }
+.maps svg { display: block; width: 100%; height: auto; cursor: crosshair; touch-action: none; }
+.maps rect { shape-rendering: crispEdges; }
+.maps .mark { fill: none; stroke: #ffffff; stroke-width: 0.3; }
+.maps .edge { fill: none; stroke: var(--line); stroke-width: 0.3; }
+.maps .goal { stroke: var(--ink); stroke-width: 1; }
+.maps figcaption { font-weight: 600; margin-top: 6px; }

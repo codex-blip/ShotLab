@@ -101,3 +101,20 @@ def test_the_pitch_maps_cover_the_attacking_half_with_probabilities():
         assert all(0 <= p <= 1 for row in grid for p in row)
     tree = content["maps"]["tree"]
     assert len({p for row in tree for p in row}) < 100  # a tree paints a few blocks
+
+
+def test_the_chart_keeps_its_shape_on_the_page(tmp_path):
+    site.build(tmp_path / "site")
+    svg = (tmp_path / "site" / "img" / "progress.svg").read_text(encoding="utf-8")
+    width, height = svg.split('viewBox="0 0 ')[1].split('"')[0].split()
+    page = (ROOT / "app" / "scoreboard.html").read_text(encoding="utf-8")
+    assert 'src="img/progress.svg"' in page
+    assert f'width="{width}" height="{height}"' in page
+
+
+def test_the_scoreboard_names_every_kind_of_shot_where_v3_is_clearly_worse():
+    board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
+    v3 = next(v for v in board["versions"] if v["id"] == "v3")
+    run = json.loads((ROOT / "reports" / "runs" / "E038.json").read_text(encoding="utf-8"))
+    worse = {n for n, g in run["details"].items() if g["v3_minus_v2"]["low"] > 0}
+    assert {w["group"] for w in v3["worse_than_v2"]} == worse

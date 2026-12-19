@@ -69,6 +69,19 @@
         </table></div>
       </details>
     </section>
+
+    <section class="finding">
+      <h2>The same pitch, as three models see it</h2>
+      <p>Each map shows the chance of a goal for a shot with the foot after a touch, in open play, from every
+        spot in the attacking half. A straight-line model draws smooth rings. One tree can only ask yes/no
+        questions such as "closer than 12 m?", so it paints blocks. A forest averages hundreds of trees, and
+        the blocks blur together.</p>
+      <div class="maps" id="maps"></div>
+      <div class="legend"><span>Low</span><span class="ramp" id="map-ramp"></span><span>High chance</span></div>
+      <p class="note" id="map-readout" aria-live="polite">Point at a map to read the chance at that spot.</p>
+      <p class="note">The colours come in seven steps, so even the smooth model shows bands. Same seven clues and the same training matches for all three. Only the kind of model
+        changes. Which one went live is on the <a href="scoreboard.html">Scoreboard</a>.</p>
+    </section>
   </main>
   <footer>
     <p>Data: StatsBomb Open Data. The analysis is ours, not StatsBomb's.
@@ -76,5 +89,6 @@
     <img src="img/statsbomb.png" alt="StatsBomb" width="640" height="103">
   </footer>
   <script type="module" src="explore.js"></script>
+  <script type="module" src="maps.js"></script>
 </body>
 </html>

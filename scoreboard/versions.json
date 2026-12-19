@@ -100,7 +100,17 @@
      "high": -0.00018
     },
     "passed": true
-   }
+   },
+   "worse_than_v2": [
+    {
+     "group": "direct free kicks",
+     "run": "E038",
+     "shots": 557,
+     "scored": 41,
+     "expected": 34.68079,
+     "expected_by_v2": 40.00896
+    }
+   ]
   }
  ]
 }

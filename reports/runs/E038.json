@@ -1,0 +1,70 @@
+{
+  "id": "E038",
+  "date": "2026-12-18",
+  "git_commit": "4d5b12c",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "v3 is no worse than v2 in any kind of match; most intervals include zero, because each group is a slice of an already small gain.",
+  "model": "v3 against v2, as published",
+  "parameters": "validation matches, split by competition and kind of shot; intervals by match",
+  "metrics": "v3 minus v2: World Cups and Euros -0.0025 (-0.0052 to -0.0000), Bundesliga (Leverkusen) -0.0036 (-0.0111 to 0.0034), La Liga (Barcelona) -0.0007 (-0.0035 to 0.0020), headers -0.0002 (-0.0035 to 0.0032), direct free kicks 0.0087 (0.0008 to 0.0171)",
+  "conclusion": "See D-041.",
+  "details": {
+    "World Cups and Euros": {
+      "shots": 5606,
+      "v3_minus_v2": {
+        "value": -0.002541,
+        "low": -0.005215,
+        "high": -2e-05
+      },
+      "goals_expected_v3": 594.759422,
+      "goals_expected_v2": 599.373657,
+      "goals_scored": 507
+    },
+    "Bundesliga (Leverkusen)": {
+      "shots": 908,
+      "v3_minus_v2": {
+        "value": -0.003573,
+        "low": -0.011133,
+        "high": 0.003409
+      },
+      "goals_expected_v3": 101.476574,
+      "goals_expected_v2": 101.428482,
+      "goals_scored": 102
+    },
+    "La Liga (Barcelona)": {
+      "shots": 4284,
+      "v3_minus_v2": {
+        "value": -0.000659,
+        "low": -0.003465,
+        "high": 0.001983
+      },
+      "goals_expected_v3": 492.764302,
+      "goals_expected_v2": 496.409792,
+      "goals_scored": 530
+    },
+    "headers": {
+      "shots": 1681,
+      "v3_minus_v2": {
+        "value": -0.000172,
+        "low": -0.003545,
+        "high": 0.00322
+      },
+      "goals_expected_v3": 195.105585,
+      "goals_expected_v2": 190.742087,
+      "goals_scored": 172
+    },
+    "direct free kicks": {
+      "shots": 557,
+      "v3_minus_v2": {
+        "value": 0.008715,
+        "low": 0.000752,
+        "high": 0.017082
+      },
+      "goals_expected_v3": 34.680787,
+      "goals_expected_v2": 40.008963,
+      "goals_scored": 41
+    }
+  }
+}

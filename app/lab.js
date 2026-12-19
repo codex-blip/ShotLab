@@ -28,8 +28,18 @@ const shooter = { x: 108, y: 40 };
 const state = { version: "v0", struck: "control", counter: false };
 let models;
 let status = {};
+let weaker = {}; // kinds of shot where a version is clearly worse than the one before (E038)
 let highest;
 const squares = [];
+
+const GROUP = { kick: "direct free kicks", header: "headers", duel: "headers" };
+
+function caveat() {
+  const found = (weaker[state.version] ?? []).find((w) => w.group === GROUP[state.struck]);
+  if (!found) return "";
+  return `Careful: ${state.version} is worse than v2 at ${found.group}. On matches it never saw, it expected ` +
+    `${Math.round(found.expected)} goals from ${found.shots} of them; ${found.scored} went in, and v2 expected ${Math.round(found.expected_by_v2)}.`;
+}
 
 const knowsTheStrike = () => state.version !== "v0" && state.version !== "v1";
 const inTheBox = (x, y) => x > 102 && y > 18 && y < 62;
@@ -130,7 +140,7 @@ function choose() {
   byId("counter").disabled = !knows || state.struck === "kick";
   byId("about").textContent = `${ABOUT[state.version]} ${STATUS[status[state.version]] ?? ""}`;
   byId("version").setAttribute("aria-valuetext", state.version);
-  byId("ignored").textContent = knows ? "" : `${state.version} cannot see this. Slide to v2 or v3 to use it.`;
+  byId("ignored").textContent = knows ? caveat() : `${state.version} cannot see this. Slide to v2 or v3 to use it.`;
   paint();
   update();
 }
@@ -171,6 +181,7 @@ try {
   const [board, ...loaded] = await Promise.all([load("versions"), ...VERSIONS.map(load)]);
   models = Object.fromEntries(VERSIONS.map((name, i) => [name, loaded[i]]));
   status = Object.fromEntries(board.versions.map((v) => [v.id, v.status]));
+  weaker = Object.fromEntries(board.versions.map((v) => [v.id, v.worse_than_v2 ?? []]));
   // Open on the newest version that passed the promotion test (D-030, D-036).
   state.version = VERSIONS.filter((name) => status[name] === "promoted").at(-1) ?? "v0";
   for (const [name, { label }] of Object.entries(STRUCK)) {
