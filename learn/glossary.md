@@ -101,3 +101,12 @@
 | Impurity importance | How much each clue lowered the impurity across all trees; flatters clues with many cut points | 6 |
 | Permutation importance | How much worse the model gets on unseen data when one clue is shuffled | 6 |
 | Extrapolation | Predicting outside the range of the training data; trees cannot, they repeat the nearest leaf | 6 |
+| Boosting | Adding small models one after another, each fitted to what the sum so far gets wrong | 7 |
+| Stump | A tree with a single question | 7 |
+| Gradient (g) | The slope of the loss for one shot; for log loss p - y | 7 |
+| Hessian (h) | How fast that slope changes; for log loss p(1-p) | 7 |
+| Learning rate (eta), shrinkage | The share of each new tree that is kept | 7 |
+| Early stopping | Stopping when the score on held-out data has not improved for a while | 7 |
+| Subsample | The share of shots each tree sees, drawn at random | 7 |
+| Monotonic constraint | A promise that a clue only pushes one way, e.g. further away is never better | 7 |
+| Histogram splits | Sorting each clue into bins before searching for questions; faster than exact | 7 |

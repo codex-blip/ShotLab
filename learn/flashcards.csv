@@ -72,3 +72,8 @@ Why does averaging many trees help?,"Their wobbles partly cancel. The average wo
 What is out-of-bag error?,"Each tree misses about 37% of shots. Scoring each shot only with the trees that never saw it gives a free test.",6
 Why can a random column look important?,"Impurity importance rewards clues with many cut points. Ours gave a random number 3.6%. Permutation importance gave it almost nothing.",6
 Why is v3 worse on direct free kicks?,"Free kicks are about 5% of shots, and a forest that sees only 3 random clues per question rarely gets to ask about them. E038: +0.0087 (0.0008 to 0.0171).",6
+What does each new tree in boosting learn?,"What the trees before it still get wrong: the negative gradient of the loss.",7
+What do g and h mean for log loss?,"g = p - y, the slope; h = p(1 - p), the curvature. A leaf moves the log-odds by -G / (H + lambda).",7
+Why use a small learning rate?,"Each tree's mistakes stay small. With eta 1 and depth 10 our booster was best after 3 trees and then got worse fast.",7
+Forest or booster: which cuts bias and which variance?,"The forest averages trees side by side (less variance). The booster adds them one after another (less bias).",7
+Why is the booster not live?,"It beat v3 by only 0.0006 on validation, and the interval (-0.0017 to +0.0005) includes zero.",7

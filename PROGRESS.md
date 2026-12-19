@@ -1,6 +1,6 @@
 # Progress
 
-**Current step:** 6, built, tested and committed. Live at <https://codex-blip.github.io/ShotLab/>.
+**Current step:** 7, built, tested and committed. Live at <https://codex-blip.github.io/ShotLab/>.
 **Next action:** the owner asked (2026-12-18) for Steps 5 to 15 back to back, pushing after each step, and to stop before Step 13.
 
 ## Done
@@ -21,6 +21,9 @@
 - **Step 6:** decision tree and random forest from scratch, checked against scikit-learn (runs E032 to E038). The forest passed the
   gate against v2 and is live as v3, with all 200 trees running in the browser. It is clearly worse on direct free kicks, and the
   app says so. Pitch maps on Explore. Decisions D-039 to D-043.
+- **Step 7:** gradient booster from scratch, matching XGBoost exact within 1e-7 (E039); then XGBoost only, at the owner's request
+  (D-044). Best setting cross-validated 0.27239, but on validation not clearly better than v3 (E042): rejected, listed on the
+  Scoreboard. Decisions D-044 and D-045.
 
 ## Needed from the owner
 
@@ -56,9 +59,10 @@ the gate on all validation matches (D-038).
 - v2 does not fix the World Cup and Euro error (still 1.6 too many, E026), and its total is 5% too high. Watch both in Step 5.
 - The app opens on the newest promoted version listed in `scoreboard/versions.json`. The Teams page uses `LIVE` in `teams.py`.
 - Order of runs: `models.v0`, `models.v2`, `judge` (it promotes v2), `models.forest`, `models.v3` (it publishes and promotes v3),
-  then `teams`. `models.forest` takes about 15 minutes, `teams` more than 10.
-- From Step 7, the gate also checks the five D-038 groups (D-043). Add that to `src/shotlab/evaluation/gate.py` before the first
-  Step 7 run.
+  then `teams`, then `models.boosted` (about 20 minutes) and `models.boosted board`. `models.forest` takes about 15 minutes,
+  `teams` more than 10.
+- From Step 7, the gate also checks the five D-038 groups (D-043): pass `kinds_of_shot(shots)` to `gate`.
+- The owner asked to skip from-scratch models (D-044). From Step 8, use libraries.
 - v3 expects 35 goals from 557 direct free kicks, 41 were scored (E038). Watch free kicks in Step 7.
 - `src/shotlab/models/v2.py` takes about 10 minutes. Run `models.v0` first: it rewrites `versions.json` with v0 only.
 - scikit-learn 1.10 replaces `C` by `alpha = 1 / C`.

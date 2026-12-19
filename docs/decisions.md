@@ -45,6 +45,8 @@
 | D-041 | 6 | Promote the forest as v3, and say where it is worse | taken |
 | D-042 | 6 | The browser walks the published trees; float32 thresholds keep it exact | taken; revisits D-034 |
 | D-043 | 6 | From Step 7, a version also fails the gate if it is clearly worse in one of the five D-038 groups | taken; extends D-038 |
+| D-044 | 7 | Stop building models from scratch; libraries do the work from Step 7 on | taken; the owner's choice |
+| D-045 | 7 | Reject the XGBoost candidate; v3 stays live | taken |
 
 ## D-001: Predict the goal probability of a single shot
 Step: 0          Status: taken
@@ -590,3 +592,27 @@ Cost or risk:    With five looks, a fine version fails by luck now and then (eac
                  Applying it to v3 now would mean changing the rule after seeing the result, so v3 is not judged by it.
 Would change if: The groups change, for example when the final test set is opened in Step 13.
 In simple words: From now on, a new version must not be clearly worse at any of the five kinds of shots we check.
+
+## D-044: Stop building models from scratch; libraries do the work from Step 7 on
+Step: 7          Status: taken; the owner's choice (2026-12-19)
+Question:        The plan has the from-scratch booster face the gate and run in the app. Is that still worth the time?
+Options:         (a) keep using our booster for the candidate and the app; (b) keep it only as the check, use XGBoost for everything else
+Chosen:          (b). The owner asked: "skip xgboost from scratch". Our booster stays in src/shotlab/scratch/boost.py with its tests.
+Evidence:        Run E039: our booster and XGBoost's exact method differ by at most 9.3e-08 on 48,326 training shots; ours took 10.1 s, XGBoost 0.8 s.
+Why not others:  (a) is slower and adds nothing once the two are shown to agree.
+Cost or risk:    The plan's line "the live model runs on our own algorithm" is dropped.
+Would change if: The owner asks for it back.
+In simple words: We proved our version works the same, then switched to the fast library.
+
+## D-045: Reject the XGBoost candidate; v3 stays live
+Step: 7          Status: taken; carries out D-030 and D-043
+Question:        The best XGBoost setting faced the gate against v3. Does it go live?
+Options:         (a) promote it; (b) reject it and list it on the Scoreboard
+Chosen:          (b)
+Evidence:        Run E041: chosen setting eta 0.1, depth 3, subsample 0.5, 88 trees; cross-validated 0.27239 (v2 0.2736, forest 0.27384). Run E042 on
+                 validation: 0.2893 against v3's 0.2899; difference -0.0006 (-0.0017 to +0.0005), so not clearly better. Clearly worse in no group;
+                 clearly better than v3 on direct free kicks (-0.0058). Against v2 it would pass (-0.0025, -0.0039 to -0.0011).
+Why not others:  (a) breaks the rule: the interval includes zero.
+Cost or risk:    v3's free-kick weakness stays live, although the booster fixes it.
+Would change if: A later candidate (Step 8 or 9) beats v3 clearly. Free kicks are the first thing to check.
+In simple words: Slightly better is not proven better, so the forest keeps its place.

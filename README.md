@@ -5,7 +5,7 @@ StatsBomb's professional model?
 
 **Live page:** <https://codex-blip.github.io/ShotLab/>
 
-**Status:** Step 6 of 15. The live version, v3, is a random forest of 200 trees that knows the distance, the angle and how the ball
+**Status:** Step 7 of 15. The live version, v3, is a random forest of 200 trees that knows the distance, the angle and how the ball
 is struck. On 436 matches it never saw, it closes 50% (43% to 57%) of the gap between a distance-only model and StatsBomb's, against
 v2's 44%. It passed our promotion test against v2, but is worse than v2 on direct free kicks. See [PROGRESS.md](PROGRESS.md).
 
@@ -30,6 +30,8 @@ uv run python -m shotlab.judge           # about 10 minutes; promotes a version 
 uv run python -m shotlab.models.forest   # about 15 minutes; trees, forests, pitch maps
 uv run python -m shotlab.models.v3       # publishes the forest and promotes it if it passes
 uv run python -m shotlab.teams           # more than 10 minutes
+uv run python -m shotlab.models.boosted  # about 20 minutes; Step 7, XGBoost
+uv run python -m shotlab.models.boosted board
 uv run python -m shotlab.site            # then: uv run python -m http.server --directory _site
 ```
 
