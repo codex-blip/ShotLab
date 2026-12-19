@@ -29,6 +29,7 @@ from shotlab.evaluation.tracking import record
 from shotlab.explore import rounded
 from shotlab.features.shot import feature_matrix
 from shotlab.judge import version_chances
+from shotlab.models.v0 import save_json, score_interval
 from shotlab.models.v2 import gap_closed
 from shotlab.models.v3 import forest_chances
 from shotlab.scratch.boost import Settings, boost  # only for the check, E039
@@ -279,5 +280,48 @@ def main() -> None:
     print(json.dumps(rounded({"check": same, "search": searched, "result": result}, 5))[:5000])
 
 
+def board() -> None:
+    """Put the Step 7 candidate on the Scoreboard with its verdict (E042), passed or not.
+
+    Run: uv run python -m shotlab.models.boosted board
+    """
+    run = json.loads((ROOT / "reports" / "runs" / "E042.json").read_text(encoding="utf-8"))
+    found = run["details"]
+    settings = dict(found["settings"])
+    rounds = settings.pop("rounds")
+    train, validation = load_shots("train"), load_shots("validation")
+    X, goal = feature_matrix(train, FEATURES).astype(np.float32), train["goal"].to_numpy()
+    VX = feature_matrix(validation, FEATURES).astype(np.float32)
+    vgoal, matches = validation["goal"].to_numpy(), validation["match_id"].to_numpy()
+    p = fit(X, goal, {"settings": settings, "rounds": rounds}).predict(xgb.DMatrix(VX))
+    if abs(log_loss(p, vgoal) - found["log_loss"]["boosted"]) > 1e-6:
+        raise ValueError("The refitted candidate does not repeat E042.")
+    verdict = found["gate_against_v3"]
+    path = ROOT / "scoreboard" / "versions.json"
+    content = json.loads(path.read_text(encoding="utf-8"))
+    content["versions"] = [v for v in content["versions"] if v["id"] != "boosted"]
+    content["versions"].append(
+        rounded(
+            {
+                "id": "boosted",
+                "name": "Boosted trees (XGBoost), same clues as v2",
+                "step": 7,
+                "status": "promoted" if verdict["passed"] else "rejected",
+                "run": "E042",
+                "log_loss": found["log_loss"]["boosted"],
+                "brier": found["brier"],
+                "interval": score_interval(p, vgoal, matches),
+                "gap_closed": found["gap_closed"]["value"],
+                "gap_interval": [found["gap_closed"]["low"], found["gap_closed"]["high"]],
+                "gate": {"against": "v3", "run": "E042", **verdict},
+            },
+            5,
+        )
+    )
+    save_json(path, content)
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+
+    board() if sys.argv[1:] == ["board"] else main()

@@ -1,0 +1,202 @@
+{
+  "id": "E041",
+  "date": "2026-12-19",
+  "git_commit": "4d5372f",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "Best around eta 0.1 or 0.03 and depth 3 or 4, with 300 to 800 rounds. Lambda, gamma and min_child_weight each move the score by less than 0.0005. Subsampling helps by about 0.0002. Monotone constraints cost less than 0.0002. Best cross-validated log loss about 0.2735, level with v2 and the forest.",
+  "model": "xgboost (exact)",
+  "parameters": "one knob at a time from {'eta': 0.1, 'max_depth': 3, 'reg_lambda': 1.0, 'gamma': 0.0, 'min_child_weight': 1.0}: {'eta': [0.3, 0.1, 0.03], 'max_depth': [1, 2, 3, 4, 6, 8], 'reg_lambda': [0.0, 1.0, 10.0, 100.0], 'gamma': [0.0, 0.5, 2.0, 5.0], 'min_child_weight': [1.0, 5.0, 20.0, 50.0], 'subsample': [1.0, 0.8, 0.5], 'colsample_bytree': [1.0, 0.6], 'monotone': ['none', 'distance down, angle up']}",
+  "metrics": "best per knob: eta 0.1 (0.27261), max_depth 3 (0.27261), reg_lambda 1.0 (0.27261), gamma 0.0 (0.27261), min_child_weight 1.0 (0.27261), subsample 0.5 (0.27239), colsample_bytree 1.0 (0.27261), monotone distance down, angle up (0.27254); base 0.27261; chosen {'eta': 0.1, 'max_depth': 3, 'reg_lambda': 1.0, 'gamma': 0.0, 'min_child_weight': 1.0, 'subsample': 0.5} with 88 rounds, 0.27239",
+  "conclusion": "See D-044.",
+  "details": {
+    "base": {
+      "value": 0.1,
+      "rounds": 110,
+      "log_loss": 0.272611
+    },
+    "sweeps": {
+      "eta": [
+        {
+          "value": 0.3,
+          "rounds": 26,
+          "log_loss": 0.272978
+        },
+        {
+          "value": 0.1,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 0.03,
+          "rounds": 340,
+          "log_loss": 0.27264
+        }
+      ],
+      "max_depth": [
+        {
+          "value": 1,
+          "rounds": 375,
+          "log_loss": 0.272799
+        },
+        {
+          "value": 2,
+          "rounds": 160,
+          "log_loss": 0.272723
+        },
+        {
+          "value": 3,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 4,
+          "rounds": 63,
+          "log_loss": 0.272792
+        },
+        {
+          "value": 6,
+          "rounds": 52,
+          "log_loss": 0.273843
+        },
+        {
+          "value": 8,
+          "rounds": 43,
+          "log_loss": 0.275817
+        }
+      ],
+      "reg_lambda": [
+        {
+          "value": 0.0,
+          "rounds": 98,
+          "log_loss": 0.272622
+        },
+        {
+          "value": 1.0,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 10.0,
+          "rounds": 103,
+          "log_loss": 0.272653
+        },
+        {
+          "value": 100.0,
+          "rounds": 178,
+          "log_loss": 0.272635
+        }
+      ],
+      "gamma": [
+        {
+          "value": 0.0,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 0.5,
+          "rounds": 97,
+          "log_loss": 0.272659
+        },
+        {
+          "value": 2.0,
+          "rounds": 111,
+          "log_loss": 0.272658
+        },
+        {
+          "value": 5.0,
+          "rounds": 90,
+          "log_loss": 0.273015
+        }
+      ],
+      "min_child_weight": [
+        {
+          "value": 1.0,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 5.0,
+          "rounds": 111,
+          "log_loss": 0.272707
+        },
+        {
+          "value": 20.0,
+          "rounds": 95,
+          "log_loss": 0.272755
+        },
+        {
+          "value": 50.0,
+          "rounds": 81,
+          "log_loss": 0.272725
+        }
+      ],
+      "subsample": [
+        {
+          "value": 1.0,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 0.8,
+          "rounds": 85,
+          "log_loss": 0.272449
+        },
+        {
+          "value": 0.5,
+          "rounds": 88,
+          "log_loss": 0.27239
+        }
+      ],
+      "colsample_bytree": [
+        {
+          "value": 1.0,
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": 0.6,
+          "rounds": 108,
+          "log_loss": 0.272635
+        }
+      ],
+      "monotone": [
+        {
+          "value": "none",
+          "rounds": 110,
+          "log_loss": 0.272611
+        },
+        {
+          "value": "distance down, angle up",
+          "rounds": 100,
+          "log_loss": 0.272539
+        }
+      ]
+    },
+    "combined": {
+      "settings": {
+        "eta": 0.1,
+        "max_depth": 3,
+        "reg_lambda": 1.0,
+        "gamma": 0.0,
+        "min_child_weight": 1.0,
+        "subsample": 0.5
+      },
+      "rounds": 88,
+      "log_loss": 0.27239
+    },
+    "chosen": {
+      "settings": {
+        "eta": 0.1,
+        "max_depth": 3,
+        "reg_lambda": 1.0,
+        "gamma": 0.0,
+        "min_child_weight": 1.0,
+        "subsample": 0.5
+      },
+      "rounds": 88,
+      "log_loss": 0.27239
+    }
+  }
+}

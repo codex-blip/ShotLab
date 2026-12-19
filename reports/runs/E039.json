@@ -1,0 +1,22 @@
+{
+  "id": "E039",
+  "date": "2026-12-19",
+  "git_commit": "ec3db1d",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "Our booster and XGBoost's exact method give the same chance to within 0.000001 on real training shots (float32 clues, 30 rounds, depth 4).",
+  "model": "our booster and xgboost (tree_method exact)",
+  "parameters": "30 rounds, max_depth 4, eta 0.3, lambda 1, base_score 0.5",
+  "metrics": "largest gap 9.3e-08 over 48326 training shots",
+  "conclusion": "Our booster is the same algorithm as XGBoost's exact method.",
+  "details": {
+    "settings": "30 rounds, max_depth 4, eta 0.3, lambda 1, base_score 0.5",
+    "shots": 48326,
+    "largest_gap": 9.3e-08,
+    "seconds": {
+      "ours": 10.1046381,
+      "xgboost": 0.8303374
+    }
+  }
+}

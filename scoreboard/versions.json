@@ -111,6 +111,62 @@
      "expected_by_v2": 40.00896
     }
    ]
+  },
+  {
+   "id": "boosted",
+   "name": "Boosted trees (XGBoost), same clues as v2",
+   "step": 7,
+   "status": "rejected",
+   "run": "E042",
+   "log_loss": 0.28929,
+   "brier": 0.08331,
+   "interval": [
+    0.27647,
+    0.30209
+   ],
+   "gap_closed": 0.51473,
+   "gap_interval": [
+    0.44234,
+    0.59289
+   ],
+   "gate": {
+    "against": "v3",
+    "run": "E042",
+    "difference": {
+     "value": -0.00059,
+     "low": -0.00166,
+     "high": 0.00053
+    },
+    "passed": false,
+    "groups": {
+     "World Cups and Euros": {
+      "value": 0.00016,
+      "low": -0.00126,
+      "high": 0.00164
+     },
+     "Bundesliga (Leverkusen)": {
+      "value": -0.00126,
+      "low": -0.004,
+      "high": 0.00152
+     },
+     "La Liga (Barcelona)": {
+      "value": -0.00144,
+      "low": -0.00315,
+      "high": 0.00036
+     },
+     "headers": {
+      "value": 0.00047,
+      "low": -0.00232,
+      "high": 0.00336
+     },
+     "direct free kicks": {
+      "value": -0.00578,
+      "low": -0.01113,
+      "high": -0.00063
+     }
+    },
+    "clearly_worse_in": []
+   }
   }
  ]
 }

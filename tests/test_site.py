@@ -65,7 +65,8 @@ def test_the_explore_page_shows_consistent_counts():
 def test_the_scoreboard_lists_every_version_the_app_offers():
     board = json.loads((ROOT / "scoreboard" / "versions.json").read_text(encoding="utf-8"))
     versions = {v["id"]: v for v in board["versions"]}
-    assert list(versions) == ["v0", "v1", "v2", "v3"]
+    offered = [v for v in versions if versions[v]["status"] != "rejected"]
+    assert offered == ["v0", "v1", "v2", "v3"]
     assert versions["v1"]["gap_closed"] == 0
     for version in versions.values():
         low, high = version["interval"]
@@ -107,7 +108,7 @@ def test_the_chart_keeps_its_shape_on_the_page(tmp_path):
     site.build(tmp_path / "site")
     svg = (tmp_path / "site" / "img" / "progress.svg").read_text(encoding="utf-8")
     width, height = svg.split('viewBox="0 0 ')[1].split('"')[0].split()
-    page = (ROOT / "app" / "scoreboard.html").read_text(encoding="utf-8")
+    page = (tmp_path / "site" / "scoreboard.html").read_text(encoding="utf-8")
     assert 'src="img/progress.svg"' in page
     assert f'width="{width}" height="{height}"' in page
 
@@ -118,3 +119,9 @@ def test_the_scoreboard_names_every_kind_of_shot_where_v3_is_clearly_worse():
     run = json.loads((ROOT / "reports" / "runs" / "E038.json").read_text(encoding="utf-8"))
     worse = {n for n, g in run["details"].items() if g["v3_minus_v2"]["low"] > 0}
     assert {w["group"] for w in v3["worse_than_v2"]} == worse
+
+
+def test_only_the_newest_promoted_version_is_called_live(tmp_path):
+    site.build(tmp_path / "site")
+    svg = (tmp_path / "site" / "img" / "progress.svg").read_text(encoding="utf-8")
+    assert svg.count("· Live") == 1 and "v3 · Live" in svg

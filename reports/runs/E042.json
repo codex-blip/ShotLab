@@ -1,0 +1,115 @@
+{
+  "id": "E042",
+  "date": "2026-12-19",
+  "git_commit": "4d5372f",
+  "data_version": "4b73468",
+  "seed": "0",
+  "features": "distance, angle, header, free_kick, first_time, counter, aerial_won",
+  "expected_result": "XGBoost beats v3 by less than 0.001 and the interval includes zero, so it is rejected. It is no longer clearly worse than v2 on free kicks.",
+  "model": "xgboost (exact) against v3, with the group check (D-043)",
+  "parameters": "{'eta': 0.1, 'max_depth': 3, 'reg_lambda': 1.0, 'gamma': 0.0, 'min_child_weight': 1.0, 'subsample': 0.5, 'rounds': 88}; fit on all training matches",
+  "metrics": "validation log loss 0.2893 against v3 0.2899; minus v3 -0.0006 (-0.0017 to 0.0005); clearly worse in none; passed False",
+  "conclusion": "See D-045.",
+  "details": {
+    "settings": {
+      "eta": 0.1,
+      "max_depth": 3,
+      "reg_lambda": 1.0,
+      "gamma": 0.0,
+      "min_child_weight": 1.0,
+      "subsample": 0.5,
+      "rounds": 88
+    },
+    "log_loss": {
+      "v2": 0.291764,
+      "v3": 0.289883,
+      "boosted": 0.289289,
+      "statsbomb": 0.272836
+    },
+    "auc": {
+      "v3": 0.766127,
+      "boosted": 0.768039
+    },
+    "brier": 0.083314,
+    "gap_closed": {
+      "value": 0.514727,
+      "low": 0.44234,
+      "high": 0.59289
+    },
+    "goals_expected": 1196.273193,
+    "goals_scored": 1139,
+    "gate_against_v3": {
+      "difference": {
+        "value": -0.000593,
+        "low": -0.001662,
+        "high": 0.000527
+      },
+      "passed": false,
+      "groups": {
+        "World Cups and Euros": {
+          "value": 0.000158,
+          "low": -0.001256,
+          "high": 0.001636
+        },
+        "Bundesliga (Leverkusen)": {
+          "value": -0.001262,
+          "low": -0.003998,
+          "high": 0.001522
+        },
+        "La Liga (Barcelona)": {
+          "value": -0.001435,
+          "low": -0.003155,
+          "high": 0.00036
+        },
+        "headers": {
+          "value": 0.000466,
+          "low": -0.002319,
+          "high": 0.003357
+        },
+        "direct free kicks": {
+          "value": -0.005779,
+          "low": -0.011126,
+          "high": -0.000633
+        }
+      },
+      "clearly_worse_in": []
+    },
+    "against_v2": {
+      "difference": {
+        "value": -0.002474,
+        "low": -0.003946,
+        "high": -0.001088
+      },
+      "passed": true,
+      "groups": {
+        "World Cups and Euros": {
+          "value": -0.002382,
+          "low": -0.004389,
+          "high": -0.000469
+        },
+        "Bundesliga (Leverkusen)": {
+          "value": -0.004835,
+          "low": -0.012166,
+          "high": 0.001758
+        },
+        "La Liga (Barcelona)": {
+          "value": -0.002094,
+          "low": -0.004158,
+          "high": 5.5e-05
+        },
+        "headers": {
+          "value": 0.000294,
+          "low": -0.001786,
+          "high": 0.002417
+        },
+        "direct free kicks": {
+          "value": 0.002936,
+          "low": -0.002758,
+          "high": 0.008299
+        }
+      },
+      "clearly_worse_in": []
+    },
+    "nodes": 1284
+  }
+}

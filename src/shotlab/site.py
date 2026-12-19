@@ -5,6 +5,7 @@ and nobody edits it by hand.
 """
 
 import json
+import re
 import shutil
 from html import escape
 from pathlib import Path
@@ -12,7 +13,7 @@ from pathlib import Path
 from shotlab.data.splits import ROOT
 
 SITE = ROOT / "_site"
-STATUS = {"reference": "Starting point", "promoted": "Live", "rejected": "Rejected"}
+STATUS = {"reference": "Starting point", "promoted": "Passed", "rejected": "Rejected"}
 COLOURS = {"reference": "#8a8a8a", "promoted": "#1757ac", "rejected": "#c2c2c2"}
 
 WIDTH, LEFT, RIGHT, ROW, TOP = 760, 170, 40, 44, 40
@@ -60,10 +61,12 @@ def chart(board: dict) -> str:
         f'<text x="{_x(0):.1f}" y="{TOP - 20}" text-anchor="middle" fill="#191919">'
         "Distance only</text>"
     )
+    live = [v["id"] for v in versions if v["status"] == "promoted"][-1:]
     for i, v in enumerate(versions):
         y = TOP + ROW * i + ROW / 2
         colour = COLOURS.get(v["status"], "#8a8a8a")
-        label = f"{v['id']} · {STATUS.get(v['status'], v['status'])}"
+        shown = "Live" if v["id"] in live else STATUS.get(v["status"], v["status"])
+        label = f"{v['id']} · {shown}"
         parts.append(f'<text x="12" y="{y + 4:.1f}" fill="#191919">{escape(label)}</text>')
         if v.get("gap_interval"):
             low, high = (_x(s) for s in v["gap_interval"])
@@ -90,7 +93,15 @@ def build(target: Path = SITE) -> None:
     board_path = ROOT / "scoreboard" / "versions.json"
     shutil.copy(board_path, target / "data" / "versions.json")
     board = json.loads(board_path.read_text(encoding="utf-8"))
-    (target / "img" / "progress.svg").write_text(chart(board), encoding="utf-8", newline="\n")
+    svg = chart(board)
+    (target / "img" / "progress.svg").write_text(svg, encoding="utf-8", newline="\n")
+    # The page reserves the chart's space before it loads, so give it the chart's real height.
+    height = svg.split('viewBox="0 0 ')[1].split('"')[0].split()[1]
+    page = target / "scoreboard.html"
+    html = re.sub(
+        r'(src="img/progress.svg"[^>]*height=")\d+(")', rf"\g<1>{height}\2", page.read_text("utf-8")
+    )
+    page.write_text(html, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
