@@ -2,14 +2,16 @@
 
 Run: uv run python -m shotlab.models.boosted
 
-Same seven clues as v2 and v3, so that only the kind of model changes. XGBoost's exact method runs
-the setting searches, because it is fast; E039 shows that our booster gives the same chances. The
-candidate that faces the gate is our own booster (src/shotlab/scratch/boost.py).
+Same seven clues as v2 and v3, so that only the kind of model changes. E039 shows that our own
+booster (src/shotlab/scratch/boost.py) gives the same chances as XGBoost's exact method. After that
+the library does all the work: the setting searches and the candidate that faces the gate. The
+owner asked on 2026-12-19 to stop building models from scratch (D-044).
 
 Settings are chosen on training matches with grouped cross-validation. Validation is used once,
 in E042, with the group check of D-043.
 
-EXPECTED was written before the first run.
+EXPECTED was written before the first run. E042's text was changed before E042 ever ran, when the
+candidate became XGBoost instead of our booster.
 """
 
 import json
@@ -29,7 +31,7 @@ from shotlab.features.shot import feature_matrix
 from shotlab.judge import version_chances
 from shotlab.models.v2 import gap_closed
 from shotlab.models.v3 import forest_chances
-from shotlab.scratch.boost import Settings, boost
+from shotlab.scratch.boost import Settings, boost  # only for the check, E039
 
 SEED, FOLDS = 0, 5
 FEATURES = list(
@@ -47,15 +49,7 @@ SWEEPS = {
     "colsample_bytree": [1.0, 0.6],
     "monotone": ["none", "distance down, angle up"],
 }
-OUR_KNOBS = (
-    "eta",
-    "max_depth",
-    "reg_lambda",
-    "gamma",
-    "min_child_weight",
-    "subsample",
-    "colsample_bytree",
-)
+KNOBS = tuple(SWEEPS)
 
 EXPECTED = {
     "E039": "Our booster and XGBoost's exact method give the same chance to within 0.000001 on "
@@ -67,9 +61,8 @@ EXPECTED = {
     "and min_child_weight each move the score by less than 0.0005. Subsampling helps by about "
     "0.0002. Monotone constraints cost less than 0.0002. Best cross-validated log loss about "
     "0.2735, level with v2 and the forest.",
-    "E042": "Our booster beats v3 by less than 0.001 and the interval includes zero, so it is "
-    "rejected. It is no longer clearly worse than v2 on free kicks. Our booster and XGBoost give "
-    "the same validation chances within 0.0001.",
+    "E042": "XGBoost beats v3 by less than 0.001 and the interval includes zero, so it is "
+    "rejected. It is no longer clearly worse than v2 on free kicks.",
 }
 
 
@@ -92,6 +85,11 @@ def xgb_params(settings: dict) -> dict:
         else:
             params[name] = value
     return params
+
+
+def fit(X, goal, chosen: dict) -> xgb.Booster:
+    """The candidate: chosen settings and rounds, all training matches."""
+    return xgb.train(xgb_params(chosen["settings"]), xgb.DMatrix(X, label=goal), chosen["rounds"])
 
 
 def cv_curve(X, goal, folds, settings: dict, rounds: int) -> np.ndarray:
@@ -169,7 +167,7 @@ def sweeps(X, goal, folds) -> dict:
             )
     base = next(r for r in results["eta"] if r["value"] == BASE["eta"])
     combined = dict(BASE)
-    for knob in OUR_KNOBS:
+    for knob in KNOBS:
         best = min(results[knob], key=lambda r: r["log_loss"])
         if best["log_loss"] < base["log_loss"] - 0.0001:
             combined[knob] = best["value"]
@@ -238,12 +236,8 @@ def main() -> None:
         conclusion="See D-044.",
     )
 
-    settings = Settings(rounds=chosen["rounds"], seed=SEED, **chosen["settings"])
-    ours = boost(X, goal, settings)
-    p = ours.predict(VX)
-    theirs = xgb.train(
-        xgb_params(chosen["settings"]), xgb.DMatrix(X, label=goal), chosen["rounds"]
-    ).predict(xgb.DMatrix(VX))
+    model = fit(X, goal, chosen)
+    p = model.predict(xgb.DMatrix(VX))
     chances = version_chances(validation)
     v3 = json.loads((ROOT / "app" / "data" / "v3.json").read_text(encoding="utf-8"))
     chances["v3"] = forest_chances(v3, validation)
@@ -253,7 +247,6 @@ def main() -> None:
     against_v2 = gate(p, chances["v2"], vgoal, matches, kinds_of_shot(validation))
     result = {
         "settings": {**chosen["settings"], "rounds": chosen["rounds"]},
-        "largest_gap_to_xgboost": float(np.max(np.abs(p - theirs))),
         "log_loss": {
             "v2": log_loss(chances["v2"], vgoal),
             "v3": log_loss(chances["v3"], vgoal),
@@ -267,7 +260,7 @@ def main() -> None:
         "goals_scored": int(vgoal.sum()),
         "gate_against_v3": verdict,
         "against_v2": against_v2,
-        "nodes": int(sum(len(t.feature) for t in ours.trees)),
+        "nodes": int(sum(tree.count("\n") for tree in model.get_dump())),
     }
     d = verdict["difference"]
     record(
@@ -275,12 +268,12 @@ def main() -> None:
         rounded(result, 6),
         **common,
         expected_result=EXPECTED["E042"],
-        model="our booster against v3, with the group check (D-043)",
+        model="xgboost (exact) against v3, with the group check (D-043)",
         parameters=f"{result['settings']}; fit on all training matches",
         metrics=f"validation log loss {result['log_loss']['boosted']:.4f} against v3 "
         f"{result['log_loss']['v3']:.4f}; minus v3 {d['value']:.4f} ({d['low']:.4f} to "
         f"{d['high']:.4f}); clearly worse in {verdict['clearly_worse_in'] or 'none'}; passed "
-        f"{verdict['passed']}; largest gap to xgboost {result['largest_gap_to_xgboost']:.1e}",
+        f"{verdict['passed']}",
         conclusion="See D-045.",
     )
     print(json.dumps(rounded({"check": same, "search": searched, "result": result}, 5))[:5000])
